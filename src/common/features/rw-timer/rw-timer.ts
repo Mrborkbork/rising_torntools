@@ -20,7 +20,7 @@ async function showTimer() {
 	await addInformationSection();
 	showInformationSection();
 
-	const hasRWPlanned = factiondata.rankedwars.some((w) => w.end === 0);
+	const hasRWPlanned = factiondata.rankedwars?.some((w) => w.end === 0);
 	if (!hasRWPlanned) return;
 
 	findElement(".tt-sidebar-information").appendChild(

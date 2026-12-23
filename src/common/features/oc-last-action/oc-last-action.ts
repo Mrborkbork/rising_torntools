@@ -26,7 +26,7 @@ function showLastAction() {
 
 	for (const row of findAllElements(".organize-wrap .crimes-list .details-list > li:not(:first-child) > ul")) {
 		const id = Number(new URL(findElement<HTMLAnchorElement>(".member a", row).href).searchParams.get("XID"));
-		const member = factiondata.members.find((m) => m.id === id);
+		const member = factiondata.members?.find((m) => m.id === id);
 
 		let relative: string, hours: number | string;
 		if (member) {

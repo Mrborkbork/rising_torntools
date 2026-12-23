@@ -43,7 +43,8 @@
 				{ "message": "Avoid displaying errors from userscripts as if they were our own.", "contributor": "DeKleineKobini" },
 				{ "message": "Handle an invalid country in the travel table response gracefully.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run shops features in the recycling center as you can't buy items there anyway.", "contributor": "DeKleineKobini" },
-				{ "message": "Don't log an education error the first time your data is loaded.", "contributor": "The Rising" }
+				{ "message": "Don't log an education error the first time your data is loaded.", "contributor": "The Rising" },
+				{ "message": "Don't let the ranked war timer fail when the faction data has no wars in it yet.", "contributor": "The Rising" }
 			],
 			"changes": [
 				{ "message": "Update our list of static items.", "contributor": "DeKleineKobini" },
