@@ -1,5 +1,5 @@
 import { browser } from "wxt/browser";
-import { applyAnswer, askMembership, hasAccess, isCheckDue } from "./membership";
+import { applyAnswer, askMembership, hasAccess, isCheckDue, isUpdateAvailable } from "./membership";
 import type { MembershipLink } from "./membership";
 
 /** Kept outside the database, so the token never ends up in an export. */
@@ -27,6 +27,11 @@ export function onMembershipChange(callback: (link: MembershipLink | null) => vo
 	browser.storage.onChanged.addListener(listener);
 
 	return () => browser.storage.onChanged.removeListener(listener);
+}
+
+/** Store installs update by themselves (the store adds `update_url`), so only the zip needs a reminder. */
+export function needsManualUpdate(link: MembershipLink | null): boolean {
+	return !browser.runtime.getManifest().update_url && isUpdateAvailable(link);
 }
 
 /** Re-checks the membership with the faction site when that's due. Returns whether the extension may be used. */

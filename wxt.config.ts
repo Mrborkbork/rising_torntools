@@ -98,15 +98,17 @@ export default defineConfig({
 			}
 
 			manifest.version_name = `Rising ${RISING_RELEASE} (TornTools ${manifest.version})`;
+			// The Chrome Web Store only takes an upload with a higher version than the last one.
+			manifest.version += `.${RISING_RELEASE}`;
 			appendCommitHashToVersion(manifest);
 		},
 	},
 	manifest: ({ browser }): UserManifest => {
 		// noinspection JSDeprecatedSymbols
 		const manifest: UserManifest = {
-			name: "The Rising",
+			name: "The Rising for Torn",
 			short_name: "The Rising",
-			description: "The Rising faction's toolkit for Torn. Members only. Built on TornTools.",
+			description: "Faction tools for members of The Rising in the browser game Torn. A modified version of TornTools.",
 			/* oxlint-disable typescript/no-deprecated -- Firefox still supports the `author` key; only Chrome/Chrome Web Store ignore it */
 			// @ts-expect-error Discouraged notation, but supported.
 			author: "The Rising, based on TornTools by Mephiles [2087524] and contributors",

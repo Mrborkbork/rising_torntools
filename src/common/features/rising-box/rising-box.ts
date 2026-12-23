@@ -8,8 +8,7 @@ import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
 import { getNeeds, hitNext, siteUrl } from "@features/rising-shared/site-client";
 import type { Need } from "@/membership/faction-site";
-import { isUpdateAvailable } from "@/membership/membership";
-import { getMembershipLink } from "@/membership/membership-storage";
+import { getMembershipLink, needsManualUpdate } from "@/membership/membership-storage";
 import styles from "./rising-box.module.css";
 import sharedStyles from "@features/rising-shared/rising-shared.module.css";
 
@@ -68,7 +67,7 @@ async function refresh(needs: HTMLElement) {
 	const [answer, link] = await Promise.all([getNeeds(), getMembershipLink()]);
 
 	const lines: HTMLElement[] = [];
-	if (isUpdateAvailable(link)) {
+	if (needsManualUpdate(link)) {
 		lines.push(buildNeed({ tone: "warn", text: "A new version of this extension is ready", href: "/extension", action: "Download it" }));
 	}
 	if (answer.ok) lines.push(...answer.data.needs.map(buildNeed));

@@ -83,7 +83,8 @@ const ExtensionRuntimeInformation: RuntimeInformation = {
 	},
 
 	getVersion(): string {
-		return browser.runtime.getManifest().version;
+		// Without our release number: the database and its migrations go by TornTools' own three-part version.
+		return browser.runtime.getManifest().version.split(".").slice(0, 3).join(".");
 	},
 
 	isUserscript(): boolean {

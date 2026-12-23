@@ -4,6 +4,7 @@
 	import * as Table from "@svelte/components/ui/table";
 	import { ModeWatcher, setMode } from "mode-watcher";
 	import { onMount } from "svelte";
+	import { RISING_LINK_PAGE } from "@/membership/membership";
 	import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
 	onMount(() => {
@@ -94,6 +95,12 @@
 			<br />
 
 			<p class="text-muted-foreground text-sm">Unlinking, here or on the faction site, stops those checks and switches the extension off.</p>
+			<br />
+
+			<p class="text-muted-foreground text-sm">
+				The full privacy policy is on
+				<a class="text-primary underline" target="_blank" rel="noreferrer" href={`${RISING_LINK_PAGE}/privacy`}>the faction site</a>.
+			</p>
 		</div>
 	</section>
 </main>
