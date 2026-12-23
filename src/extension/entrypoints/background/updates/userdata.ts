@@ -422,7 +422,7 @@ export async function updateUserdata(forceUpdate = false) {
 		if (current === "Okay") {
 			if (previous === "Hospital") {
 				await dispatchNotification({
-					title: "TornTools - Status",
+					title: "The Rising - Status",
 					message: "You are out of the hospital.",
 					url: LINKS.home,
 					type: "status",
@@ -431,7 +431,7 @@ export async function updateUserdata(forceUpdate = false) {
 				});
 			} else if (previous === "Jail") {
 				await dispatchNotification({
-					title: "TornTools - Status",
+					title: "The Rising - Status",
 					message: "You are out of the jail.",
 					url: LINKS.home,
 					date: Date.now(),
@@ -439,7 +439,7 @@ export async function updateUserdata(forceUpdate = false) {
 			}
 		} else {
 			await dispatchNotification({
-				title: "TornTools - Status",
+				title: "The Rising - Status",
 				message: newUserdata.profile.status.description,
 				url: LINKS.home,
 				date: Date.now(),
@@ -455,7 +455,7 @@ export async function updateUserdata(forceUpdate = false) {
 			if (newUserdata.cooldowns[type] || !oldUserdata.cooldowns[type]) continue;
 
 			await dispatchNotification({
-				title: "TornTools - Cooldown",
+				title: "The Rising - Cooldown",
 				message: `Your ${type} cooldown has ended.`,
 				url: LINKS.items,
 				date: Date.now(),
@@ -468,7 +468,7 @@ export async function updateUserdata(forceUpdate = false) {
 		if (newUserdata.travel.time_left !== 0 || oldUserdata.travel.time_left === 0) return;
 
 		await dispatchNotification({
-			title: "TornTools - Traveling",
+			title: "The Rising - Traveling",
 			message: `You have landed in ${newUserdata.travel.destination}.`,
 			url: LINKS.home,
 			date: Date.now(),
@@ -486,7 +486,7 @@ export async function updateUserdata(forceUpdate = false) {
 			return;
 
 		await dispatchNotification({
-			title: "TornTools - Education",
+			title: "The Rising - Education",
 			message: "You have finished your education course.",
 			url: LINKS.education,
 			date: Date.now(),

@@ -64,6 +64,7 @@ export const CORE_TEAM: CoreTeamMember[] = [
  * `contributor` value used in `src/extension/assets/changelog.json` exactly.
  */
 export const CONTRIBUTORS: Record<string, number | null> = {
+	"The Rising": null,
 	Acarya: 2243227,
 	aHunterGatherer: 2657909,
 	Aida: 4294353,

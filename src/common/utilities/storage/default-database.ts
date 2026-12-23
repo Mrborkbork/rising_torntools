@@ -138,7 +138,7 @@ export const DEFAULT_STORAGE = {
 			},
 		},
 		apiUsage: {
-			comment: new DefaultSetting("string", "TornTools"),
+			comment: new DefaultSetting("string", "The Rising"),
 			delayEssential: new DefaultSetting("number", 30),
 			delayBasic: new DefaultSetting("number", 120),
 			delayPassive: new DefaultSetting("number", 3_600),
@@ -191,6 +191,9 @@ export const DEFAULT_STORAGE = {
 		userAlias: new DefaultSetting<UserAlias[]>("array", []),
 		csvDelimiter: new DefaultSetting("string", ";"),
 		pages: {
+			christmasTown: {
+				helper: new DefaultSetting("boolean", true),
+			},
 			global: {
 				alignLeft: new DefaultSetting("boolean", false),
 				hideLevelUpgrade: new DefaultSetting("boolean", false),

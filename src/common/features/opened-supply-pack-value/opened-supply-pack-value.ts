@@ -65,7 +65,7 @@ async function showTotalValue(totalOpenedValue: number, itemID: number) {
 		id: "ttOpenedValueText",
 		type: "strong",
 		class: "tt-opened-supply-pack-value-text",
-		text: `TornTools total value: ${formatNumber(totalOpenedValue, { currency: true })}`,
+		text: `The Rising total value: ${formatNumber(totalOpenedValue, { currency: true })}`,
 	});
 
 	greenMsg.insertAdjacentElement("beforeend", openedValueTextElement);
@@ -81,7 +81,7 @@ export function calculateAndShowTotalValueInQuickItems(response: TornInternalUse
 		id: "ttOpenedValueText",
 		type: "strong",
 		class: "tt-opened-supply-pack-value-text",
-		text: `TornTools total value: ${formatNumber(totalOpenedValue, { currency: true })}`,
+		text: `The Rising total value: ${formatNumber(totalOpenedValue, { currency: true })}`,
 	});
 
 	responseWrap.appendChild(openedValueTextElement);

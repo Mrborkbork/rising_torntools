@@ -357,14 +357,14 @@ async function showHints() {
 			hintClarification = mission.hintClarification;
 		} else if (title.includes("{name}")) {
 			task = "You are using a conflicting script.";
-			hint = "Please remove the script that changes the mission title or contact the TornTools developers.";
+			hint = "Please remove the script that changes the mission title or contact The Rising leadership.";
 		} else {
 			task = "Couldn't find information for this mission. One known cause would be a conflicting script.";
-			hint = "Please remove the script that changes the mission title or contact the TornTools developers. Otherwise, contact the TornTools developers.";
+			hint = "Please remove the script that changes the mission title or contact The Rising leadership. Otherwise, contact The Rising leadership.";
 		}
 
 		const children = [
-			elementBuilder({ type: "h6", class: "tt-mission-title", text: "TornTools Mission Information" }),
+			elementBuilder({ type: "h6", class: "tt-mission-title", text: "The Rising Mission Information" }),
 			elementBuilder({ type: "span", children: [elementBuilder({ type: "b", text: "Task: " }), task] }),
 		];
 		if (hint) {

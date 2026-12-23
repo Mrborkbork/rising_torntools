@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { changeAPIKey, checkAPIPermission } from "@common/utilities/connections/torn-api/api-key";
 	import { loadDatabase } from "@common/utilities/storage/database";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
 	import { sleep, TO_MILLIS } from "@common/utilities/utilities";
 	import { Button } from "@svelte/components/ui/button";
 	import { Card, CardContent, CardHeader, CardTitle } from "@svelte/components/ui/card";
@@ -24,7 +23,7 @@
 		try {
 			const { access } = await checkAPIPermission(apiKey.trim());
 			if (!access) {
-				permissionError = "TornTools needs a Limited Access key. This key does not have the correct API level.";
+				permissionError = "The Rising needs a Limited Access key. This key does not have the correct API level.";
 				setTimeout(() => {
 					permissionError = "";
 				}, 10 * TO_MILLIS.SECONDS);
@@ -54,7 +53,7 @@
 
 <Card size="sm" class="rounded-lg">
 	<CardHeader class="px-4">
-		<CardTitle class="text-base">Welcome to Torn<span class="text-primary">Tools</span></CardTitle>
+		<CardTitle class="text-base">Welcome to <span class="text-primary">The Rising</span></CardTitle>
 	</CardHeader>
 	<CardContent class="space-y-3 px-4">
 		<div class="space-y-1.5">
@@ -74,7 +73,7 @@
 			<Button size="sm" variant="secondary" class="h-8 flex-1" onclick={openApiPage}>Key page</Button>
 		</div>
 
-		<div class="text-muted-foreground text-xs">TornTools needs a <span class="text-amber-600 dark:text-amber-300">Limited Access</span> key.</div>
+		<div class="text-muted-foreground text-xs">The Rising needs a <span class="text-amber-600 dark:text-amber-300">Limited Access</span> key.</div>
 
 		<Button size="sm" variant="outline" class="h-8 w-full" onclick={openImport}>Import previous settings</Button>
 		<a
@@ -84,9 +83,6 @@
 			href={browser.runtime.getURL("/tos.html")}
 		>
 			Terms of Service
-		</a>
-		<a class="text-muted-foreground hover:text-foreground block text-xs hover:underline" target="_blank" rel="noreferrer" href={TORNTOOLS_PRIVACY_POLICY}>
-			Privacy policy
 		</a>
 	</CardContent>
 </Card>

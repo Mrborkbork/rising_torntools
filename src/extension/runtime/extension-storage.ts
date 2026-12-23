@@ -15,12 +15,13 @@ import { bumpNotesVersion, FALLBACK_NOTES_KEY, getNotes, NOTES_VERSION_KEY, remo
 import { TornToolsStorage } from "@common/utilities/storage/storage";
 import { SCRIPT_TYPE } from "@common/utilities/utilities";
 import { browser } from "wxt/browser";
+import { getMembershipLink, MEMBERSHIP_KEY, setMembershipLink } from "@/membership/membership-storage";
 import { getRemoteLoggingState } from "@/runtime/remote-logging-state";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
 const isContentScript = SCRIPT_TYPE === "CONTENT";
 
-const BOOKKEEPING_KEYS = [CACHE_VERSION_KEY, FALLBACK_CACHE_KEY, NOTES_VERSION_KEY, FALLBACK_NOTES_KEY];
+const BOOKKEEPING_KEYS = [CACHE_VERSION_KEY, FALLBACK_CACHE_KEY, NOTES_VERSION_KEY, FALLBACK_NOTES_KEY, MEMBERSHIP_KEY];
 const IDB_KEYS = ["cache", "notes"];
 
 function flattenCache(cache: DatabaseCache): CacheEntry[] {
@@ -180,7 +181,10 @@ export class TTExtensionStorage extends TornToolsStorage {
 			const apiKey = api ? api.torn.key : undefined;
 			const installId = (await getRemoteLoggingState()).installId;
 
+			const membership = await getMembershipLink();
+
 			await this.clear();
+			await setMembershipLink(membership);
 			await this.set(getDefaultStorage(DEFAULT_STORAGE));
 			await this.change({ api: { torn: { key: apiKey } }, settings: { logging: { remote: { installId } } } });
 

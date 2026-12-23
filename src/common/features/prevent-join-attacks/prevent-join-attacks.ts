@@ -71,7 +71,7 @@ async function disableAttackButton() {
 	const warning = elementBuilder({
 		type: "div",
 		class: styles.ttPreventJoinAttack,
-		text: "Blocked by TornTools. You are about to join an attack. Click here if you are sure to attack.",
+		text: "Blocked by The Rising. You are about to join an attack. Click here if you are sure to attack.",
 	});
 	warning.addEventListener("click", (event) => {
 		// if (confirm("Are you sure you want to attack this ally?")) {

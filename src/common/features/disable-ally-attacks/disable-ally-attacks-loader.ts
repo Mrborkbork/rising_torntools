@@ -42,7 +42,7 @@ async function disableAttackButton(factionID: number | null) {
 	const warning = elementBuilder({
 		type: "div",
 		class: styles.disableAllyAttack,
-		text: "Blocked by TornTools. This player is an ally. Click here if you are sure to attack.",
+		text: "Blocked by The Rising. This player is an ally. Click here if you are sure to attack.",
 	});
 	warning.addEventListener("click", (event) => {
 		if (confirm("Are you sure you want to attack this ally?")) {

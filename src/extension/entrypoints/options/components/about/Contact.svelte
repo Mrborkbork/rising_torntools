@@ -1,44 +1,35 @@
 <script lang="ts">
-	import { TORNTOOLS_FORUM_POST, TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
-	import { Kbd, KbdGroup } from "@svelte/components/ui/kbd";
-	import { Separator } from "@svelte/components/ui/separator";
+	import { Button } from "@svelte/components/ui/button";
+	import { onMount } from "svelte";
 	import { browser } from "wxt/browser";
+	import { RISING_LINK_PAGE, RISING_SITE } from "@/membership/membership";
+	import { getMembershipLink, setMembershipLink } from "@/membership/membership-storage";
 	import ContactLink from "./ContactLink.svelte";
+
+	let linkedAs = $state("");
+
+	onMount(async () => {
+		linkedAs = (await getMembershipLink())?.name ?? "";
+	});
 </script>
 
 <section class="border-border bg-card rounded-lg border px-3 py-2">
-	<h2 class="text-lg font-bold">Contact</h2>
+	<h2 class="text-lg font-bold">The Rising</h2>
 
-	<div class="mt-2 space-y-1">
+	<div class="mt-2 space-y-2">
 		<p>
-			Our source code is available on <ContactLink href="https://github.com/Mephiles/torntools_extension">GitHub</ContactLink>
-			and licensed under the GNU General Public Licence. Our terms of service can be found
-			<ContactLink href={browser.runtime.getURL("/tos.html")}>here</ContactLink>
-			and our privacy policy <ContactLink href={TORNTOOLS_PRIVACY_POLICY}>here</ContactLink>.
+			Linked to the <ContactLink href={RISING_SITE}>faction site</ContactLink> as <b>{linkedAs}</b>. New versions and install help are on the
+			<ContactLink href={RISING_LINK_PAGE}>extension page</ContactLink>.
+		</p>
+		<Button size="sm" variant="outline" onclick={() => setMembershipLink(null)}>Unlink this browser</Button>
+		<p>
+			Something broken? Tell The Rising's leadership, not the TornTools team: this is our own modified version and they can't support it. A screenshot of
+			the problem helps.
 		</p>
 		<p>
-			We can be contacted through our <ContactLink href="https://discord.gg/ukyK6f6">Discord</ContactLink> or
-			<ContactLink href={TORNTOOLS_FORUM_POST}>our forum post</ContactLink>.
+			Built on <ContactLink href="https://github.com/Mephiles/torntools_extension">TornTools</ContactLink> and licensed under the GNU General Public
+			Licence. Our source code is on <ContactLink href="https://github.com/Mrborkbork/rising_torntools">GitHub</ContactLink>. How your data is handled is
+			described <ContactLink href={browser.runtime.getURL("/tos.html")}>here</ContactLink>.
 		</p>
-		<Separator class="my-1" />
-		<div>
-			<p>Suggestions and bug reports are important to keep improving TornTools. When reporting a bug, include:</p>
-			<ul class="text-muted-foreground mt-1 list-disc pl-4">
-				<li>Screenshots of the bug in action.</li>
-				<li>
-					Screenshots of the console output.
-					<ul class="list-disc pl-4">
-						<li>
-							Console access via
-							<KbdGroup>
-								<Kbd>Ctrl + Shift + J</Kbd>
-								<Kbd>F12</Kbd>
-							</KbdGroup>
-							, or right click -> inspect -> console.
-						</li>
-					</ul>
-				</li>
-			</ul>
-		</div>
 	</div>
 </section>

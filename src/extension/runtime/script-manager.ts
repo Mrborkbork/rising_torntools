@@ -270,8 +270,11 @@ import WarReportHighlightFeature from "@features/war-report-highlight/war-report
 import WarnCrimeFeature from "@features/warn-crime/warn-crime";
 import WeaponBonusInformationFeature from "@features/weapon-bonus-information/weapon-bonus-information";
 import WeaponExperienceFeature from "@features/weapon-experience/weapon-experience";
+import { isLinkedMember } from "@/membership/membership-storage";
 
 export async function scriptManager() {
+	if (!(await isLinkedMember())) return;
+
 	void initializeDatabase();
 
 	const title = await requireElement("title");

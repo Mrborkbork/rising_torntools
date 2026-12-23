@@ -69,8 +69,8 @@
 		<Button type="button" variant="outline" size="sm" class="mt-2 cursor-pointer" disabled={isBusy} onclick={refresh}>Check again</Button>
 	{:else}
 		<p class="text-muted-foreground mt-1">
-			These sections couldn't be read. TornTools keeps running on defaults for them, and nothing else is touched until you decide what to do. Discarding a
-			section deletes it for good, so a copy of everything still readable is downloaded first.
+			These sections couldn't be read. The Rising keeps running on defaults for them, and nothing else is touched until you decide what to do. Discarding
+			a section deletes it for good, so a copy of everything still readable is downloaded first.
 			<a class="text-primary underline-offset-1 hover:underline" href={TORNTOOLS_STORAGE_RECOVERY_DOC} target="_blank" rel="noreferrer">
 				What does this mean?
 			</a>
@@ -115,7 +115,7 @@
 			<Dialog.Title>{dialogTitle}</Dialog.Title>
 			<Dialog.Description>
 				{#if pendingAction?.kind === "reset"}
-					Everything except your API key is deleted and TornTools starts from scratch. This can't be undone.
+					Everything except your API key is deleted and The Rising starts from scratch. This can't be undone.
 				{:else if pendingAction}
 					{getStorageLabel(pendingAction.key)} is deleted and reset to its default. This can't be undone.
 				{/if}

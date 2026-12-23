@@ -18,6 +18,7 @@ import { getSourceService } from "@extension/services/SourceService";
 import { registerService } from "@webext-core/proxy-service";
 import { browser } from "wxt/browser";
 import type { Browser } from "wxt/browser";
+import { RISING_LINK_PAGE } from "@/membership/membership";
 import { BackgroundService } from "@/services/BackgroundService";
 
 type Alarm = Browser.alarms.Alarm;
@@ -59,12 +60,14 @@ async function noticeStorageProblems() {
 	await browser.notifications.create("torntools-storage-problems", {
 		type: "basic",
 		iconUrl: browser.runtime.getURL("/images/icon_128.png"),
-		title: "TornTools couldn't read your saved data",
+		title: "The Rising couldn't read your saved data",
 		message: "Some settings or data may be missing. Open Settings, then About, to repair it.",
 	});
 }
 
-async function onInstall() {
+async function onInstall({ reason }: Browser.runtime.InstalledDetails) {
+	if (reason === "install") void browser.tabs.create({ url: RISING_LINK_PAGE });
+
 	await migrateDatabase(true);
 	void initializeDatabase();
 	void noticeStorageProblems().catch(noop);

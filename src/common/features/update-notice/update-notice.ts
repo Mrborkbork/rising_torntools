@@ -32,7 +32,7 @@ async function showNotice() {
 							type: "a",
 							href: browser.runtime.getURL("/options.html#/changelog"),
 							attributes: { target: "_blank" },
-							children: [elementBuilder({ type: "span", text: `TornTools updated: ${currentVersion}` })],
+							children: [elementBuilder({ type: "span", text: `The Rising updated: ${currentVersion}` })],
 						}),
 					],
 				}),

@@ -8,5 +8,5 @@
 	},
 	"sortTailwindcss": true,
 	"svelte": true,
-	"ignorePatterns": [".github/**", "bun.lock", "LICENSE.md"]
+	"ignorePatterns": [".github/**", "bun.lock", "LICENSE.md", "public/rising/**"]
 }

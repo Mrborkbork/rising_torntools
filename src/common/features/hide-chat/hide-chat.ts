@@ -24,7 +24,7 @@ async function showButton(settingsPanel: HTMLElement | null = null) {
 
 	if (!settingsPanel) return;
 
-	const checkbox = createCheckbox({ description: "Hide chats with TornTools.", class: "tt-hide-chat-option" });
+	const checkbox = createCheckbox({ description: "Hide chats with The Rising.", class: "tt-hide-chat-option" });
 	checkbox.setChecked(settings.pages.chat.hideChat);
 	checkbox.onChange(() => {
 		const checked = checkbox.isChecked();

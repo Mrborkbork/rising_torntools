@@ -286,7 +286,7 @@ export function getNotificationSound(type: string, allowDefault = false): string
 
 export function newNotification(title: string, message: string, link?: string): TTFullNotification {
 	return {
-		title: `TornTools - ${title}`,
+		title: `The Rising - ${title}`,
 		message,
 		url: link,
 		date: Date.now(),

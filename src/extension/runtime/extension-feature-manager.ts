@@ -92,9 +92,9 @@ export class ExtensionFeatureManager implements FeatureManager {
 		logger.force
 			.withoutPrefix()
 			.info(
-				"%cTorn%cTools %cis running.",
-				"font-size: 30px; font-weight: 600; color: green;",
-				"font-size: 30px; font-weight: 600; color: #000;",
+				"%cThe %cRising %cis running.",
+				"font-size: 30px; font-weight: 600; color: #d6a94f;",
+				"font-size: 30px; font-weight: 600; color: #b3241a;",
 				"font-size: 30px;",
 			);
 	}
@@ -464,7 +464,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 									children: [PHBoldCopy()],
 									events: {
 										click: () => {
-											toClipboard(`TornTools ${findElement("#tt-page-status .error-messages").innerText}`);
+											toClipboard(`The Rising ${findElement("#tt-page-status .error-messages").innerText}`);
 										},
 									},
 								}),

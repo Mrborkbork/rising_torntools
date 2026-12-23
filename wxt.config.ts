@@ -31,7 +31,7 @@ export default defineConfig({
 	srcDir: "src/extension",
 	modules: ["@wxt-dev/auto-icons", "@wxt-dev/module-svelte"],
 	autoIcons: {
-		baseIconPath: "assets/icon.svg",
+		baseIconPath: "assets/icon.png",
 	},
 	alias: {
 		"@common": resolve("./src/common"),
@@ -83,6 +83,15 @@ export default defineConfig({
 	}),
 	hooks: {
 		"build:manifestGenerated": (wxt, manifest) => {
+			// Shipped as is from `public/`, so it stays the same file as the one maintained for the faction site.
+			manifest.content_scripts ??= [];
+			manifest.content_scripts.push({
+				matches: ["https://www.torn.com/christmas_town.php*"],
+				js: ["rising/ct-helper.js"],
+				run_at: "document_start",
+				world: "MAIN",
+			});
+
 			if (wxt.config.mode === "development") {
 				manifest.name += " (DEV)";
 			}
@@ -93,12 +102,13 @@ export default defineConfig({
 	manifest: ({ browser }): UserManifest => {
 		// noinspection JSDeprecatedSymbols
 		const manifest: UserManifest = {
-			name: "TornTools",
-			description: "Several tools for Torn.",
+			name: "The Rising",
+			short_name: "The Rising",
+			description: "The Rising faction's toolkit for Torn. Members only. Built on TornTools.",
 			/* oxlint-disable typescript/no-deprecated -- Firefox still supports the `author` key; only Chrome/Chrome Web Store ignore it */
 			// @ts-expect-error Discouraged notation, but supported.
-			author: "Gregor Kaljulaid - Mephiles[2087524]",
-			host_permissions: ["https://torn.com/"],
+			author: "The Rising, based on TornTools by Mephiles [2087524] and contributors",
+			host_permissions: ["https://torn.com/", "https://web-production-91e0d.up.railway.app/"],
 			optional_host_permissions: [
 				"https://www.tornstats.com/",
 				"https://yata.yt/",
@@ -130,7 +140,7 @@ export default defineConfig({
 		if (browser === "firefox") {
 			manifest.browser_specific_settings = {
 				gecko: {
-					id: "{3754707b-1aa4-4c6f-96e7-5b1cdc1de5f9}",
+					id: "the-rising-toolkit@therising.torn",
 					strict_min_version: "128.0",
 					data_collection_permissions: {
 						required: ["none"],

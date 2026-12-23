@@ -14,7 +14,7 @@ async function executeFeature() {
 	showContainer();
 
 	function showContainer() {
-		const { options } = createContainer("TornTools - Settings", { id: "tt-settings-container", defaultPosition: true, onlyHeader: true, class: "mt10" });
+		const { options } = createContainer("The Rising - Settings", { id: "tt-settings-container", defaultPosition: true, onlyHeader: true, class: "mt10" });
 
 		options.appendChild(
 			elementBuilder({
@@ -64,7 +64,7 @@ async function executeFeature() {
 					connectButton.removeAttribute("href");
 					connectButton.setAttribute("title", "Connect using the default key.");
 				} else {
-					connectButton.href = "preferences.php?torntools=connect#tab=api?&step=addNewKey&title=TornTools&type=3";
+					connectButton.href = "preferences.php?torntools=connect#tab=api?&step=addNewKey&title=The%20Rising&type=3";
 					connectButton.setAttribute("title", "Connect with a newly generated API key.");
 				}
 			});

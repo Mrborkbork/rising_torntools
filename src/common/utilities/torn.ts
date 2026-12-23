@@ -7,7 +7,7 @@ import { elementBuilder, findParent, getSearchParameters } from "@common/utiliti
 import { findAllElements, findElement, findElementWithText } from "@common/utilities/dom/find-elements";
 import { requireCondition, requireElement } from "@common/utilities/dom/requires";
 import { convertToNumber, formatNumber } from "@common/utilities/formatting";
-import { torntools } from "@common/utilities/icons/torntools";
+import { rising } from "@common/utilities/icons/rising";
 import { settings, torndata, userdata } from "@common/utilities/storage/database";
 import { getCookie, isIntNumber, TO_MILLIS } from "@common/utilities/utilities";
 import type { TornCalendarActivity, TornCalendarResponse, UserLastActionStatusEnum, UserStock } from "tornapi-typescript";
@@ -1470,7 +1470,7 @@ export function createMessageBox(content: string, partialOptions: Partial<Messag
 			elementBuilder({
 				type: "div",
 				class: "tt-message-icon-wrap",
-				children: [elementBuilder({ type: "div", class: "tt-message-icon", children: [torntools()] })],
+				children: [elementBuilder({ type: "div", class: "tt-message-icon", children: [rising()] })],
 			}),
 			elementBuilder({
 				type: "div",

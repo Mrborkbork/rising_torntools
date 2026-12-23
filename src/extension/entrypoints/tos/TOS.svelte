@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { exposeDebugObjects } from "@common/utilities/pages-debug";
-	import { TORNTOOLS_PRIVACY_POLICY } from "@common/utilities/torn";
 	import { initializeDatabaseStore, settingsStore } from "@extension/entrypoints/tos/stores/database-store.svelte";
 	import * as Table from "@svelte/components/ui/table";
 	import { ModeWatcher, setMode } from "mode-watcher";
@@ -51,8 +50,8 @@
 			<h2 class="text-lg font-bold">Data Collection</h2>
 
 			<p class="text-muted-foreground text-sm">
-				TornTools stores data locally by default. External services might require your API key and store the data differently. All external services are
-				opt in, and we'll list the terms of service for each service when opting in.
+				The extension stores data locally by default. External services might require your API key and store the data differently. All external services
+				are opt in, and we'll list the terms of service for each service when opting in.
 			</p>
 
 			<div class="bg-card mt-1 rounded-sm border">
@@ -85,32 +84,15 @@
 				</Table.Root>
 			</div>
 
-			<h3 class="mt-3 text-base font-bold">Remote Logging (opt-in)</h3>
+			<h3 class="mt-3 text-base font-bold">Faction membership</h3>
 
 			<p class="text-muted-foreground text-sm">
-				Remote logging is off by default and only runs while you have an active session. When enabled, TornTools sends warning and error logs to our
-				self-hosted GlitchTip instance at <code class="bg-muted rounded px-1">logs.torntools.tornplayground.eu</code>. Sessions run for 72 hours and can
-				be extended or revoked at any time.
+				This extension only works for members of The Rising. Linking stores a random token in this browser. About once an hour the extension sends that
+				token, and nothing else, to The Rising's faction site to check that you are still a member. Your Torn API key and game data are not sent there.
 			</p>
 			<br />
 
-			<p class="text-muted-foreground text-sm">
-				Each installation gets a random install ID, and each session gets a random session ID. Events include the install and session ID, extension
-				version, browser and operating system, the Torn page URL with its query and hash navigation parameters (sensitive values such as API keys and
-				request tokens are redacted, while page identifiers such as player, faction or forum IDs remain), the log level and message, stack traces, and
-				any additional data attached to the log call. We do not attach your IP address, API key, cookies, local storage, or request bodies.
-			</p>
-			<br />
-
-			<p class="text-muted-foreground text-sm">
-				Revoking remote logging stops future events, but does not delete events GlitchTip already received. Received events are kept for up to 30 days.
-			</p>
-			<br />
-
-			<p class="text-muted-foreground text-sm">
-				Our privacy policy can be found
-				<a class="text-primary hover:underline" href={TORNTOOLS_PRIVACY_POLICY} target="_blank" rel="noreferrer">here</a>.
-			</p>
+			<p class="text-muted-foreground text-sm">Unlinking, here or on the faction site, stops those checks and switches the extension off.</p>
 		</div>
 	</section>
 </main>

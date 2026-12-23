@@ -86,7 +86,7 @@ async function addMoneyInputs(event: { target: EventTarget | null }) {
 			type: "div",
 			class: styles.ttMoneyInput,
 			children: [
-				elementBuilder({ type: "span", text: "TornTools money input:" }),
+				elementBuilder({ type: "span", text: "The Rising money input:" }),
 				elementBuilder({
 					type: "input",
 					events: {

@@ -40,7 +40,7 @@ function showWarning() {
 		);
 
 		requireElement(".editor-content.mce-content-body", { parent }).then((input) => {
-			const text = "I'm currently posting this with TornTools enabled.";
+			const text = "I'm currently posting this with The Rising enabled.";
 			if (!input.innerText.includes(text)) {
 				input.innerHTML = `${text}<br>${input.innerHTML}`;
 			}
@@ -53,12 +53,12 @@ function showWarning() {
 			type: "div",
 			id: "ttBugWarning",
 			children: [
-				elementBuilder({ type: "span", text: "Please try disabling TornTools to make sure if the issue persists." }),
+				elementBuilder({ type: "span", text: "Please try disabling The Rising to make sure if the issue persists." }),
 				elementBuilder("br"),
 				elementBuilder({
 					type: "span",
 					class: "bug-help",
-					text: "If the issues are caused by TornTools, contact the team: here.",
+					text: "If the issues are caused by The Rising, contact the team: here.",
 					events: { click: showPopup },
 				}),
 			],
@@ -131,11 +131,11 @@ function handleDisabledPost(event: MouseEvent) {
 			elementBuilder({
 				type: "span",
 				class: "warning-text",
-				text: "Please make sure this issue is not caused by TornTools before posting in this forum.",
+				text: "Please make sure this issue is not caused by The Rising before posting in this forum.",
 			}),
 			elementBuilder("br"),
 			elementBuilder("br"),
-			elementBuilder({ type: "span", text: "If you can not replicate it without TornTools enabled, please report it to us instead of Torn!" }),
+			elementBuilder({ type: "span", text: "If you can not replicate it without The Rising enabled, please report it to us instead of Torn!" }),
 			elementBuilder("br"),
 			elementBuilder("br"),
 			elementBuilder({

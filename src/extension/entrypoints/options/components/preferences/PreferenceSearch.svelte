@@ -45,7 +45,7 @@
 	<Dialog.Content class="rounded-xl p-0">
 		<Dialog.Header class="sr-only">
 			<Dialog.Title>Search preferences</Dialog.Title>
-			<Dialog.Description>Search through the TornTools preferences.</Dialog.Description>
+			<Dialog.Description>Search through the The Rising preferences.</Dialog.Description>
 		</Dialog.Header>
 
 		<Command.Root filter={preferenceSearchFilter}>

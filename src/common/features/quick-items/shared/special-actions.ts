@@ -129,7 +129,7 @@ async function executeMedicalHospitalAction(options: MedicalActionOptions) {
 	if (!medicalLoaded) {
 		await loadMedicalItems(options.source, true)
 			.then(() => customError(options.responseWrap, "Loaded your medical items to find the best fit. Click again to continue."))
-			.catch(() => customError(options.responseWrap, "Failed to load your medical items. Try again or report this issue to the TornTools developers."));
+			.catch(() => customError(options.responseWrap, "Failed to load your medical items. Try again or report this issue to The Rising leadership."));
 		return;
 	}
 
@@ -145,7 +145,7 @@ async function executeMedicalHospitalAction(options: MedicalActionOptions) {
 
 	const currentCooldown = await getMedicalCooldown();
 	if (!currentCooldown) {
-		customError(options.responseWrap, "Failed to get your current cooldown timer. Report this to the TornTools developers.");
+		customError(options.responseWrap, "Failed to get your current cooldown timer. Report this to The Rising leadership.");
 		return;
 	}
 
@@ -170,7 +170,7 @@ async function executeMedicalLifeAction(options: MedicalActionOptions) {
 	if (!medicalLoaded) {
 		await loadMedicalItems(options.source, true)
 			.then(() => customError(options.responseWrap, "Loaded your medical items to find the best fit. Click again to continue."))
-			.catch(() => customError(options.responseWrap, "Failed to load your medical items. Try again or report this issue to the TornTools developers."));
+			.catch(() => customError(options.responseWrap, "Failed to load your medical items. Try again or report this issue to The Rising leadership."));
 		return;
 	}
 

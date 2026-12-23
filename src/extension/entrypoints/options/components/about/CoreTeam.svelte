@@ -7,9 +7,10 @@
 </script>
 
 <section class="border-border bg-card rounded-lg border px-3 py-2">
-	<h2 class="text-lg font-bold">Team</h2>
+	<h2 class="text-lg font-bold">The TornTools team</h2>
 	<p class="text-muted-foreground text-sm">
-		TornTools is free to use but if you feel like giving back to the developers then feel free to donate in-game or via one of the donation links.
+		These people built TornTools, which this extension is based on. If you feel like giving back to the developers, feel free to donate in-game or via one
+		of the donation links.
 	</p>
 
 	<div class="my-2">

@@ -294,6 +294,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	 * QoL
 	 */
 	// Section: information
+	{
+		path: "settings.pages.christmasTown.helper",
+		label: "Christmas Town helper",
+		group: "qol",
+		section: "information",
+		keywords: ["minigames", "map", "loot"],
+	},
 	{ path: "settings.pages.home.effectiveStats", label: "Show effective battle stats on the homepage", group: "qol", section: "information" },
 	{ path: "settings.pages.city.items", label: "Highlight items on the city map", group: "qol", section: "information" },
 	{ path: "settings.pages.city.combineDuplicates", label: "Combine duplicate city map items", group: "qol", section: "information" },

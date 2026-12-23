@@ -13,6 +13,7 @@ import { updateStakeouts } from "@extension/entrypoints/background/updates/stake
 import { updateStocks } from "@extension/entrypoints/background/updates/stockdata";
 import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/background/updates/torndata";
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
+import { refreshMembership } from "@/membership/membership-storage";
 
 let lockTimedUpdates = false;
 
@@ -23,6 +24,8 @@ export async function timedUpdates() {
 
 	const updatePromises: Promise<unknown>[] = [];
 	try {
+		if (!(await refreshMembership())) return;
+
 		await initializeDatabase();
 
 		if (api.torn.key) {

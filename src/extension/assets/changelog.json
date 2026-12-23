@@ -15,7 +15,9 @@
 					"contributor": "DeKleineKobini"
 				},
 				{ "message": "Collect stock dividends by clicking the dividend tab, without opening the panel.", "contributor": "DeKleineKobini" },
-				{ "message": "Show directors a reminder when company stocks are below a set minimum.", "contributor": "Silverdark" }
+				{ "message": "Show directors a reminder when company stocks are below a set minimum.", "contributor": "Silverdark" },
+				{ "message": "The Rising edition: faction branding, and only for members who link it on the faction site.", "contributor": "The Rising" },
+				{ "message": "Christmas Town helper: map highlights, minigame help, a big map and loot counts.", "contributor": "The Rising" }
 			],
 			"fixes": [
 				{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" },

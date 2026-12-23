@@ -1,3 +1,18 @@
+# The Rising
+
+The Torn extension of the faction **The Rising**, for members only. It is a modified version of [TornTools](https://github.com/Mephiles/torntools_extension) by
+Mephiles, DeKleineKobini and contributors, under the same [GNU GPL v3 licence](LICENSE.md). It is not affiliated with or supported by the TornTools team.
+
+What's different (since December 2026):
+
+- It stays off until a member links it on the faction site, and switches itself off when they leave the faction.
+- It includes the faction's Christmas Town helper (`public/rising/ct-helper.js`, MIT licence, credits in the file).
+- It has the faction's name, icon and colours, and doesn't send error logs to the TornTools team.
+
+Build it with `bun install` and `bun run zip:chrome`. The rest of this file is the original TornTools readme.
+
+---
+
 <div style="display:inline-block;vertical-align:top;">
     <img align="left" alt="icon" src="public/images/icon_48.png">
 </div>

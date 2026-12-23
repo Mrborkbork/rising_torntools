@@ -1,4 +1,5 @@
 {
+	"ignorePatterns": ["public/rising/**"],
 	"options": {
 		"typeAware": true
 	},

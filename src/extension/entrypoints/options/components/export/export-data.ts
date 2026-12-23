@@ -95,7 +95,7 @@ function sanitizeExport(database: ExportDatabasePayload) {
 
 export async function importExportData(data: ExportData) {
 	if (!isExportData(data)) {
-		throw new Error("Imported data is not a valid TornTools export.");
+		throw new Error("Imported data is not a valid The Rising export.");
 	}
 
 	await ttStorage.change(data.database);

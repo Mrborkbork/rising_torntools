@@ -19,7 +19,7 @@ const ROW_BUTTON = "button[class*='commitButton']";
 const APPLY_DELAY = 300;
 
 // The tooltip has to live on the button's section: the button itself is pointer-events: none, so it never gets hovered.
-const TOOLTIP = (minChance: number) => `Disabled by TornTools: below your minimum chance of ${minChance}%.`;
+const TOOLTIP = (minChance: number) => `Disabled by The Rising: below your minimum chance of ${minChance}%.`;
 
 let controls: ReturnType<typeof createTextbox> | undefined;
 let observer: MutationObserver | undefined;

@@ -22,6 +22,16 @@
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 
+	<PreferenceSectionCard title="Christmas Town">
+		<PreferenceSettingGroup>
+			<StorageSwitch
+				path="settings.pages.christmasTown.helper"
+				label="Christmas Town helper"
+				description="Map highlights, minigame help, a big map and loot counts. It never moves, clicks or types for you."
+			/>
+		</PreferenceSettingGroup>
+	</PreferenceSectionCard>
+
 	<PreferenceSectionCard title="Last Action">
 		<PreferenceSettingGroup>
 			<StorageSwitch path="settings.scripts.lastAction.factionMember" label="Faction members" />

@@ -32,7 +32,7 @@ export async function updateStocks() {
 				})} (alert: ${formatNumber(alerts.priceFalls, { currency: true })})!`;
 
 				await dispatchNotification({
-					title: "TornTools -  Stock Alerts",
+					title: "The Rising -  Stock Alerts",
 					message,
 					url: LINKS.stocks,
 					date: Date.now(),
@@ -43,7 +43,7 @@ export async function updateStocks() {
 				})} (alert: ${formatNumber(alerts.priceReaches, { currency: true })})!`;
 
 				await dispatchNotification({
-					title: "TornTools -  Stock Alerts",
+					title: "The Rising -  Stock Alerts",
 					message,
 					url: LINKS.stocks,
 					date: Date.now(),
