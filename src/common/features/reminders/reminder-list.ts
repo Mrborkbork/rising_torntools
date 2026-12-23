@@ -124,7 +124,7 @@ export const REMINDERS: Reminder[] = [
 		name: "Education",
 		url: LINKS.education,
 		enabled: () => settings.apiUsage.user.education && settings.scripts.reminders.types.education,
-		finished: () => !!userdata.education.current || hasFinishedEducation(),
+		finished: () => !!userdata.education?.current || hasFinishedEducation(),
 	},
 	{
 		name: "Company Trains",

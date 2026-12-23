@@ -61,7 +61,7 @@ async function showWarnings() {
 			findElement("[class*='expandable___']", container).insertAdjacentElement("afterend", cooldowns);
 		}
 
-		if (!hasFinishedEducation() || userdata.education.current)
+		if (!hasFinishedEducation() || userdata.education?.current)
 			cooldowns.insertAdjacentElement(
 				"afterend",
 				elementBuilder({
@@ -69,7 +69,7 @@ async function showWarnings() {
 					class: [
 						"cooldown",
 						"education",
-						getDurationClass(userdata.education.current ? userdata.education.current.until - userdata.date / 1000 : 0),
+						getDurationClass(userdata.education?.current ? userdata.education.current.until - userdata.date / 1000 : 0),
 					],
 					text: "Your education course will end before you return!",
 				}),
@@ -96,7 +96,7 @@ async function showWarnings() {
 		if (!hasFinishedEducation())
 			handleClass(
 				findElement(".education", cooldowns.parentElement!, true),
-				userdata.education.current ? userdata.education.current.until - userdata.date / 1000 : 0,
+				userdata.education?.current ? userdata.education.current.until - userdata.date / 1000 : 0,
 			);
 		handleClass(
 			findElement(".investment", cooldowns.parentElement!, true),

@@ -7,7 +7,7 @@ import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 
 async function showEducationFinishTime() {
-	if (!userdata.education.current) return;
+	if (!userdata.education?.current) return;
 
 	const msg = await requireElement(".msg .bold");
 	const overDate = new Date(userdata.education.current.until * 1000).getTime();
