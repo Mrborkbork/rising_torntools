@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import type { Browser } from "@wxt-dev/browser";
 import { defineConfig } from "wxt";
 import type { UserManifest } from "wxt";
+import { RISING_RELEASE } from "./src/extension/membership/release";
 
 const APPEND_COMMIT_HASH_ENV = "APPEND_COMMIT_HASH";
 const ENVIRONMENT_ENV = "TT_ENV";
@@ -22,7 +23,7 @@ function appendCommitHashToVersion(manifest: Browser.runtime.Manifest) {
 	const commitHash = spawnSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).stdout.trim();
 	if (!commitHash) return;
 
-	manifest.version_name = `${manifest.version}+${commitHash}`;
+	manifest.version_name += `, ${commitHash}`;
 }
 
 // See https://wxt.dev/api/config.html
@@ -96,6 +97,7 @@ export default defineConfig({
 				manifest.name += " (DEV)";
 			}
 
+			manifest.version_name = `Rising ${RISING_RELEASE} (TornTools ${manifest.version})`;
 			appendCommitHashToVersion(manifest);
 		},
 	},

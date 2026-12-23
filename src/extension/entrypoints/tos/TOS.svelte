@@ -87,8 +87,9 @@
 			<h3 class="mt-3 text-base font-bold">Faction membership</h3>
 
 			<p class="text-muted-foreground text-sm">
-				This extension only works for members of The Rising. Linking stores a random token in this browser. About once an hour the extension sends that
-				token, and nothing else, to The Rising's faction site to check that you are still a member. Your Torn API key and game data are not sent there.
+				This extension only works for members of The Rising. Linking stores a random token in this browser. The extension sends that token to The
+				Rising's faction site to check that you are still a member, and to fetch the war and chain bar, your to-do list, chain targets and your bank
+				requests. When you ask the bank for money, the amount and note you type are sent too. Your Torn API key and game data are never sent there.
 			</p>
 			<br />
 

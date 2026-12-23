@@ -1,0 +1,63 @@
+.bank {
+	padding: 10px;
+	font-size: 13px;
+	line-height: 18px;
+
+	p {
+		margin: 0 0 8px;
+	}
+
+	form {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	input {
+		box-sizing: border-box;
+		height: 28px;
+		padding: 0 8px;
+		border: 1px solid #8a7a6f;
+		border-radius: 4px;
+		background: transparent;
+		color: inherit;
+		font-size: 13px;
+
+		&[name="amount"] {
+			width: 135px;
+		}
+
+		&[name="note"] {
+			flex: 1 1 160px;
+		}
+	}
+}
+
+.message {
+	margin-top: 8px !important;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.pending {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin-top: 8px;
+
+	&:empty {
+		display: none;
+	}
+
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+}

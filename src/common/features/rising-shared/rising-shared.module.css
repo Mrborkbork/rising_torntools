@@ -1,0 +1,20 @@
+.button {
+	padding: 4px 12px;
+	border: 0;
+	border-radius: 4px;
+	background: #d6a94f;
+	color: #1c120e;
+	font:
+		bold 12px/18px Arial,
+		sans-serif;
+	cursor: pointer;
+
+	&:hover {
+		background: #e3bd68;
+	}
+
+	&:disabled {
+		opacity: 0.7;
+		cursor: default;
+	}
+}

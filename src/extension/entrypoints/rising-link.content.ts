@@ -25,7 +25,7 @@ export default defineContentScript({
 			}
 
 			const now = Date.now();
-			await setMembershipLink({ token, id: answer.id, name: answer.name, confirmedAt: now, attemptedAt: now });
+			await setMembershipLink({ token, id: answer.id, name: answer.name, release: answer.release, confirmedAt: now, attemptedAt: now });
 		}
 
 		window.addEventListener("message", (event) => {

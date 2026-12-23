@@ -18,6 +18,8 @@ import { updateStocks } from "@extension/entrypoints/background/updates/stockdat
 import { updateTorndata } from "@extension/entrypoints/background/updates/torndata";
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
 import type { Browser } from "@wxt-dev/browser";
+import { askFactionSite } from "@/membership/faction-site";
+import type { SiteAnswer, SitePath } from "@/membership/faction-site";
 import { enqueueRemoteLog } from "@/runtime/remote-logging";
 
 type Alarm = Browser.alarms.Alarm;
@@ -67,6 +69,10 @@ export class BackgroundService {
 
 	fetchRelay<R = any>(location: FetchLocation, options: Partial<FetchOptions> = {}): Promise<R> {
 		return fetchData<R>(location, options);
+	}
+
+	askFactionSite(path: SitePath, body?: Record<string, unknown>): Promise<SiteAnswer<unknown>> {
+		return askFactionSite(path, body);
 	}
 
 	async remoteLog(entry: SerializedLogEntry): Promise<void> {

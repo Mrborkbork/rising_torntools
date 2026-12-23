@@ -488,6 +488,9 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	{ path: "settings.pages.travel.fastHunting", label: "Faster hunting", group: "qol", section: "travel" },
 
 	// Section: faction
+	{ path: "settings.pages.rising.bar", label: "The Rising: War and chain bar", group: "qol", section: "faction", keywords: ["hit next", "score"] },
+	{ path: "settings.pages.rising.box", label: "The Rising: Sidebar box", group: "qol", section: "faction", keywords: ["to do", "hit next"] },
+	{ path: "settings.pages.rising.bank", label: "The Rising: Bank requests", group: "qol", section: "faction", keywords: ["vault", "money"] },
 	{ path: "settings.pages.faction.idBesideFactionName", label: "Reformat faction names as FACTIONNAME [ID]", group: "qol", section: "faction" },
 	{ path: "settings.pages.faction.clickableBalances", label: "Clickable balances", group: "qol", section: "faction" },
 	{ path: "settings.pages.faction.balanceWarning", label: "Balance warning", group: "qol", section: "faction" },

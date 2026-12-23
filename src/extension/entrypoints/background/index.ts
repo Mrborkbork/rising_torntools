@@ -18,6 +18,7 @@ import { getSourceService } from "@extension/services/SourceService";
 import { registerService } from "@webext-core/proxy-service";
 import { browser } from "wxt/browser";
 import type { Browser } from "wxt/browser";
+import { UPDATE_NOTIFICATION_ID } from "@/entrypoints/background/updates/rising-update";
 import { RISING_LINK_PAGE } from "@/membership/membership";
 import { BackgroundService } from "@/services/BackgroundService";
 
@@ -162,6 +163,11 @@ export async function resetAlarms() {
 }
 
 function onNotificationClicked(id: string) {
+	if (id === UPDATE_NOTIFICATION_ID) {
+		void browser.tabs.create({ url: RISING_LINK_PAGE });
+		return;
+	}
+
 	const relation = ttCache.get<NotificationRelation>("notification-relations", id);
 	if (!relation?.link) return;
 

@@ -51,6 +51,14 @@
 </script>
 
 <div class="space-y-2">
+	<PreferenceSectionCard title="The Rising">
+		<PreferenceSettingGroup>
+			<StorageSwitch path="settings.pages.rising.bar" label="War and chain bar" description="Shows on every page while a chain or ranked war is on." />
+			<StorageSwitch path="settings.pages.rising.box" label="Rising box in the sidebar" description="What still needs doing, and the Hit next button." />
+			<StorageSwitch path="settings.pages.rising.bank" label="Bank requests on the faction page" />
+		</PreferenceSettingGroup>
+	</PreferenceSectionCard>
+
 	<PreferenceSectionCard title="Faction">
 		<PreferenceSettingGroup>
 			<StorageSwitch path="settings.pages.faction.idBesideFactionName" label="Reformat faction names as 'FACTIONNAME [ID]'" />

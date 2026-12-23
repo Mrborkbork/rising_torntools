@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { applyAnswer, hasAccess, isCheckDue, readAnswer } from "./membership";
+import { applyAnswer, hasAccess, isCheckDue, isUpdateAvailable, readAnswer } from "./membership";
 import type { MembershipLink } from "./membership";
+import { RISING_RELEASE } from "./release";
 
 const HOUR = 60 * 60 * 1000;
 const NOW = 1_800_000_000_000;
@@ -50,12 +51,20 @@ describe("applyAnswer", () => {
 		expect(applyAnswer(link(5), { type: "unreachable" }, NOW)).toEqual({ ...link(5), attemptedAt: NOW });
 	});
 	test("renews the confirmation and the name", () => {
-		expect(applyAnswer(link(5), { type: "member", id: 1, name: "Reaper" }, NOW)).toEqual({
+		expect(applyAnswer(link(5), { type: "member", id: 1, name: "Reaper", release: 7 }, NOW)).toEqual({
 			token: "token",
 			id: 1,
 			name: "Reaper",
+			release: 7,
 			confirmedAt: NOW,
 			attemptedAt: NOW,
 		});
 	});
+});
+
+test("isUpdateAvailable compares with our own release", () => {
+	expect(isUpdateAvailable(null)).toBe(false);
+	expect(isUpdateAvailable(link(1))).toBe(false);
+	expect(isUpdateAvailable({ ...link(1), release: RISING_RELEASE })).toBe(false);
+	expect(isUpdateAvailable({ ...link(1), release: RISING_RELEASE + 1 })).toBe(true);
 });

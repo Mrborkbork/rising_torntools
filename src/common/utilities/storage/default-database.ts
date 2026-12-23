@@ -191,6 +191,11 @@ export const DEFAULT_STORAGE = {
 		userAlias: new DefaultSetting<UserAlias[]>("array", []),
 		csvDelimiter: new DefaultSetting("string", ";"),
 		pages: {
+			rising: {
+				bar: new DefaultSetting("boolean", true),
+				box: new DefaultSetting("boolean", true),
+				bank: new DefaultSetting("boolean", true),
+			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),
 			},

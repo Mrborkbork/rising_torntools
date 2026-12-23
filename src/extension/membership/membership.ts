@@ -1,4 +1,5 @@
 import { TO_MILLIS } from "@common/utilities/utilities";
+import { RISING_RELEASE } from "./release";
 
 export const RISING_SITE = "https://web-production-91e0d.up.railway.app";
 export const RISING_LINK_PAGE = `${RISING_SITE}/extension`;
@@ -19,9 +20,13 @@ export interface MembershipLink {
 	confirmedAt: number;
 	/** Last time we asked, whether or not we got an answer. */
 	attemptedAt: number;
+	/** Newest release on the faction site. */
+	release?: number;
+	/** Newest release the player got a notification about. */
+	notifiedRelease?: number;
 }
 
-export type MembershipAnswer = { type: "member"; id: number; name: string } | { type: "rejected" } | { type: "unreachable" };
+export type MembershipAnswer = { type: "member"; id: number; name: string; release?: number } | { type: "rejected" } | { type: "unreachable" };
 
 export function hasAccess(link: MembershipLink | null, now: number): boolean {
 	return !!link && now - link.confirmedAt < OFFLINE_GRACE;
@@ -36,17 +41,21 @@ export function readAnswer(status: number, body: unknown): MembershipAnswer {
 	if (status === 401 || status === 403) return { type: "rejected" };
 	if (status !== 200 || !body || typeof body !== "object") return { type: "unreachable" };
 
-	const { id, name } = body as { id?: unknown; name?: unknown };
+	const { id, name, release } = body as { id?: unknown; name?: unknown; release?: unknown };
 	if (typeof id !== "number" || typeof name !== "string") return { type: "unreachable" };
 
-	return { type: "member", id, name };
+	return { type: "member", id, name, ...(typeof release === "number" && { release }) };
 }
 
 export function applyAnswer(link: MembershipLink, answer: MembershipAnswer, now: number): MembershipLink | null {
 	if (answer.type === "rejected") return null;
 	if (answer.type === "unreachable") return { ...link, attemptedAt: now };
 
-	return { ...link, id: answer.id, name: answer.name, confirmedAt: now, attemptedAt: now };
+	return { ...link, id: answer.id, name: answer.name, release: answer.release ?? link.release, confirmedAt: now, attemptedAt: now };
+}
+
+export function isUpdateAvailable(link: MembershipLink | null): boolean {
+	return (link?.release ?? 0) > RISING_RELEASE;
 }
 
 export async function askMembership(token: string): Promise<MembershipAnswer> {
