@@ -9,6 +9,7 @@ import type { DatabaseUserdata } from "@common/utilities/storage/database";
 import type { NotificationMap, StoredUserdata } from "@common/utilities/storage/default-database";
 import { getNextChainBonus, hasFinishedEducation, LINKS, MAX_MISSIONS } from "@common/utilities/torn";
 import { getUTCTodayAtTime, hasTimePassed, TO_MILLIS } from "@common/utilities/utilities";
+import { hasCourseEnded } from "@extension/entrypoints/background/updates-helper";
 import { showIconBars } from "@extension/entrypoints/background/updates/icon-bars";
 import type {
 	AttacksResponse,
@@ -480,8 +481,7 @@ export async function updateUserdata(forceUpdate = false) {
 			!settings.apiUsage.user.education ||
 			!settings.notifications.types.global ||
 			!settings.notifications.types.education ||
-			!oldUserdata.education.current ||
-			newUserdata.education.current
+			!hasCourseEnded(oldUserdata, newUserdata)
 		)
 			return;
 

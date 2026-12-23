@@ -10,3 +10,12 @@ export function calculateOC(crimes: FactionV1Crimes, user: number) {
 			.find((time) => !!time) ?? -1
 	);
 }
+
+interface EducationState {
+	education?: { current?: unknown };
+}
+
+/** The first update after setting an API key has no earlier education data to compare with. */
+export function hasCourseEnded(before: EducationState, after: EducationState): boolean {
+	return !!before.education?.current && !after.education?.current;
+}
