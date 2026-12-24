@@ -221,7 +221,11 @@ import ReviveRequestFeature from "@features/revive-request/revive-request";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature from "@features/rising-box/rising-box";
+import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
+import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
+import RisingMemberFeature from "@features/rising-member/rising-member";
+import RisingReviveFeature from "@features/rising-revive/rising-revive";
 import RWTimerFeature from "@features/rw-timer/rw-timer";
 import SearchChatFeature from "@features/search-chat/search-chat";
 import SearchForCashChanceFilterFeature from "@features/search-for-cash-chance-filter/search-for-cash-chance-filter";
@@ -310,6 +314,7 @@ export async function scriptManager() {
 	if (!isRecaptcha(page)) {
 		FEATURE_MANAGER.registerFeature(new RisingBarFeature());
 		FEATURE_MANAGER.registerFeature(new RisingBoxFeature());
+		FEATURE_MANAGER.registerFeature(new RisingReviveFeature());
 		FEATURE_MANAGER.registerFeature(new PointsValueFeature());
 		FEATURE_MANAGER.registerFeature(new RWTimerFeature());
 		FEATURE_MANAGER.registerFeature(new ReviveRequestFeature());
@@ -443,6 +448,8 @@ export async function scriptManager() {
 		setupFactionsPage().catch(logger.debug);
 		FEATURE_MANAGER.registerFeature(new RisingBankFeature());
 		FEATURE_MANAGER.registerFeature(new RisingDeskFeature());
+		FEATURE_MANAGER.registerFeature(new RisingLeadershipFeature());
+		FEATURE_MANAGER.registerFeature(new RisingCrimesFeature());
 		FEATURE_MANAGER.registerFeature(new AbroadEnergyWarningFeature());
 		FEATURE_MANAGER.registerFeature(new EnergyWarningFeature());
 		FEATURE_MANAGER.registerFeature(new MedicalLifeFeature());
@@ -538,6 +545,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new StatsEstimateUserlistFeature());
 		FEATURE_MANAGER.registerFeature(new UserAliasUserlistFeature());
 	} else if (page === "profiles") {
+		FEATURE_MANAGER.registerFeature(new RisingMemberFeature());
 		FEATURE_MANAGER.registerFeature(new StatsEstimateProfileFeature());
 		FEATURE_MANAGER.registerFeature(new CreatorsFeature());
 		FEATURE_MANAGER.registerFeature(new AgeToWordsFeature());

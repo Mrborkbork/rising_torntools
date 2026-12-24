@@ -20,7 +20,10 @@ import { executeScript } from "@common/utilities/dom/dom";
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import { torndata } from "@common/utilities/storage/database";
 import { SCRIPT_TYPE } from "@common/utilities/utilities";
+import { setRisingHost } from "@features/rising-shared/site";
+import type { RisingHost } from "@features/rising-shared/site";
 import { browser } from "wxt/browser";
+import { getMembershipLink, needsManualUpdate } from "@/membership/membership-storage";
 import { ExtensionEventHandler } from "@/runtime/extension-event-handler";
 import { ExtensionFeatureManager } from "@/runtime/extension-feature-manager";
 import { ExtensionInformationRetriever } from "@/runtime/extension-information-retriever";
@@ -36,6 +39,7 @@ export function registerExtensionContext() {
 		setFeatureManager(new ExtensionFeatureManager());
 		setScriptInjector(ExtensionScriptInjector);
 	}
+	setRisingHost(ExtensionRisingHost);
 	setInformationRetriever(ExtensionInformationRetriever);
 	setEventHandler(ExtensionEventHandler);
 	setRuntimeInformation(ExtensionRuntimeInformation);
@@ -49,6 +53,15 @@ export function registerExtensionInjectedScriptContext() {
 	setEventHandler(ExtensionEventHandler);
 	setRuntimeInformation(ExtensionRuntimeInformation);
 }
+
+const ExtensionRisingHost: RisingHost = {
+	// Through the background: a page can't reach the faction site, and the link token stays out of it.
+	ask: (path, body) => BACKGROUND_SERVICE.askFactionSite(path, body),
+	copy: (text) => navigator.clipboard.writeText(text),
+	updateNotice: async () =>
+		needsManualUpdate(await getMembershipLink()) ? { text: "A new version of this extension is ready", action: "Download it" } : null,
+	device: () => (usingFirefox() ? "Firefox" : navigator.userAgent.includes("Edg/") ? "Edge" : "Chrome"),
+};
 
 const ExtensionScriptInjector: ScriptInjector & { injectedFetch: boolean; injectedXHR: boolean; injectedCityItemsMap: boolean } = {
 	injectedFetch: false,

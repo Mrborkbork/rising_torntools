@@ -24,6 +24,8 @@ import "./extension-feature-manager.css";
 import { ExecutionTiming } from "@features/feature";
 import type { Feature } from "@features/feature";
 import type { FeatureManager } from "@features/feature-manager";
+import { noteProblem } from "@features/rising-shared/problem-log";
+import { sendProblem } from "@features/rising-shared/site-client";
 
 const logger = _logger.withSection("FeatureManager");
 
@@ -117,6 +119,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 				.then((messages) => messages.classList.add("show"));
 		}
 
+		noteProblem(info, error);
 		const message = this.generateErrorMessage(info, error);
 
 		Promise.resolve(remoteContext)
@@ -465,6 +468,22 @@ export class ExtensionFeatureManager implements FeatureManager {
 									events: {
 										click: () => {
 											toClipboard(`The Rising ${findElement("#tt-page-status .error-messages").innerText}`);
+										},
+									},
+								}),
+								elementBuilder({
+									type: "button",
+									class: "report",
+									text: "Send to The Rising's leadership",
+									attributes: { type: "button" },
+									events: {
+										click: (event) => {
+											const button = event.currentTarget as HTMLButtonElement;
+											button.disabled = true;
+											void sendProblem("").then((answer) => {
+												button.textContent = answer.ok ? answer.data.message : answer.error;
+												button.disabled = answer.ok;
+											});
 										},
 									},
 								}),

@@ -1,16 +1,22 @@
-import type { BankSummary, Desk, LiveState, Need, SiteAnswer } from "@/membership/faction-site";
-import { RISING_SITE } from "@/membership/membership";
-import { BACKGROUND_SERVICE } from "@/services/proxy-services";
+import { hideKey } from "./hide-key";
+import { seenProblems } from "./problem-log";
+import { RISING_HOST, RISING_SITE } from "./site";
+import type { BankSummary, CrimeSlots, Desk, LeadershipBox, LiveState, MemberFile, Need, ReviveBox, SiteAnswer } from "./site";
 
-export const getLiveState = () => BACKGROUND_SERVICE.askFactionSite("live") as Promise<SiteAnswer<LiveState>>;
-export const getNeeds = () => BACKGROUND_SERVICE.askFactionSite("needs") as Promise<SiteAnswer<{ needs: Need[] }>>;
-export const getBank = () => BACKGROUND_SERVICE.askFactionSite("bank") as Promise<SiteAnswer<BankSummary>>;
-export const postBank = (body: { amount: string; note: string } | { cancel: number }) =>
-	BACKGROUND_SERVICE.askFactionSite("bank", body) as Promise<SiteAnswer<BankSummary>>;
-export const getDesk = () => BACKGROUND_SERVICE.askFactionSite("desk") as Promise<SiteAnswer<Desk | { banker: false }>>;
-export const decideRequest = (id: number, status: "sent" | "declined") =>
-	BACKGROUND_SERVICE.askFactionSite("desk", { id, status }) as Promise<SiteAnswer<Desk>>;
-const takeTarget = () => BACKGROUND_SERVICE.askFactionSite("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
+export const getLiveState = () => RISING_HOST.ask("live") as Promise<SiteAnswer<LiveState>>;
+export const getNeeds = () => RISING_HOST.ask("needs") as Promise<SiteAnswer<{ needs: Need[] }>>;
+export const getBank = () => RISING_HOST.ask("bank") as Promise<SiteAnswer<BankSummary>>;
+export const postBank = (body: { amount: string; note: string } | { cancel: number }) => RISING_HOST.ask("bank", body) as Promise<SiteAnswer<BankSummary>>;
+export const getDesk = () => RISING_HOST.ask("desk") as Promise<SiteAnswer<Desk | { banker: false }>>;
+export const decideRequest = (id: number, status: "sent" | "declined") => RISING_HOST.ask("desk", { id, status }) as Promise<SiteAnswer<Desk>>;
+export const getRevives = () => RISING_HOST.ask("revive") as Promise<SiteAnswer<ReviveBox>>;
+export const postRevive = (body: { action: "ask" } | { action: "cancel" | "claim"; id: number }) =>
+	RISING_HOST.ask("revive", body) as Promise<SiteAnswer<ReviveBox>>;
+export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswer<CrimeSlots>>;
+export const getMemberFile = (id: number) =>
+	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;
+export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
+const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 
 export const siteUrl = (path: string) => `${RISING_SITE}${path}`;
 
@@ -33,4 +39,16 @@ export async function hitNext(button: HTMLButtonElement): Promise<void> {
 		button.textContent = label;
 		button.disabled = false;
 	}, 3000);
+}
+
+export const profileUrl = (id: number) => `https://www.torn.com/profiles.php?XID=${id}`;
+
+/** Sends what the player typed, plus the errors on this page. Only ever called from their own click. */
+export async function sendProblem(message: string): Promise<SiteAnswer<{ message: string }>> {
+	return RISING_HOST.ask("problem", {
+		message,
+		details: hideKey(seenProblems().join("\n\n")),
+		page: `${location.origin}${location.pathname}`,
+		device: RISING_HOST.device(),
+	}) as Promise<SiteAnswer<{ message: string }>>;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { LiveState } from "@/membership/faction-site";
+import type { LiveState } from "@features/rising-shared/site";
 import { getLiveRows, isChainRunning } from "./live-rows";
 
 const NOW = Date.parse("2026-12-23T20:00:00Z");

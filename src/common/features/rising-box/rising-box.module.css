@@ -36,3 +36,29 @@
 	gap: 5px;
 	margin-top: 8px;
 }
+
+.need a {
+	color: inherit;
+	font-weight: bold;
+}
+
+.report {
+	margin-top: 9px;
+
+	summary {
+		cursor: pointer;
+	}
+
+	textarea {
+		box-sizing: border-box;
+		width: 100%;
+		margin: 6px 0;
+		padding: 5px;
+		border: 1px solid #8a7a6f;
+		border-radius: 4px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		resize: vertical;
+	}
+}

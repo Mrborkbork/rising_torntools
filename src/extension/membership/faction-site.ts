@@ -1,60 +1,25 @@
 import { TO_MILLIS } from "@common/utilities/utilities";
-import { RISING_SITE } from "./membership";
+import { RISING_SITE } from "@features/rising-shared/site";
+import type { SiteAnswer, SitePath } from "@features/rising-shared/site";
+import { recentErrors } from "./background-errors";
 import { getMembershipLink, setMembershipLink } from "./membership-storage";
-
-export type SitePath = "live" | "needs" | "next" | "bank" | "desk" | "desk/waiting";
-export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
-
-export interface LiveState {
-	chain: { title: string; hits: number | null; maxLength: number | null; timeout: number | null; checkedAt: string | null; startsAt: string | null } | null;
-	war: { enemy: string; ours: number; theirs: number; target: number | null; startsAt: string; live: boolean } | null;
-}
-
-export interface Need {
-	id: string;
-	tone: "bad" | "warn" | "info";
-	text: string;
-	href: string;
-	action: string;
-}
-
-export interface BankSummary {
-	balance: number | null;
-	pending: { id: number; text: string }[];
-	message?: string;
-}
-
-export interface DeskRequest {
-	id: number;
-	memberId: number;
-	name: string;
-	kind: "money" | "item";
-	text: string;
-	amount: number | null;
-	note: string | null;
-	at: string;
-	balance: number | null;
-	over: boolean;
-}
-
-export interface Desk {
-	banker: true;
-	requests: DeskRequest[];
-	vault: { money: number | null; held: number; updatedAt: string | null; balances: { id: number; name: string; money: number }[] };
-	message?: string;
-}
-
-export interface Waiting {
-	banker: boolean;
-	waiting: { id: number; name: string; text: string }[];
-}
+import { RISING_RELEASE } from "./release";
 
 /** Tabs share these answers, so ten open Torn tabs ask the faction site as often as one. */
-const SHARED_FOR: Partial<Record<SitePath, number>> = { live: TO_MILLIS.SECONDS * 15, needs: TO_MILLIS.MINUTES };
+const SHARED_FOR: Partial<Record<SitePath, number>> = {
+	live: TO_MILLIS.SECONDS * 15,
+	needs: TO_MILLIS.MINUTES,
+	attention: TO_MILLIS.MINUTES,
+	crime: TO_MILLIS.SECONDS * 30,
+};
 const shared = new Map<SitePath, { at: number; answer: Promise<SiteAnswer<unknown>> }>();
 
 /** Background only: content scripts can't reach the faction site, and the link token stays out of the Torn page. */
 export function askFactionSite(path: SitePath, body?: Record<string, unknown>): Promise<SiteAnswer<unknown>> {
+	// Errors in the background never show on a page, so they travel with the report.
+	if (path === "problem" && body)
+		return recentErrors().then((errors) => request(path, { ...body, details: [body.details, ...errors].filter(Boolean).join("\n\n") }));
+
 	const lifetime = body ? undefined : SHARED_FOR[path];
 	if (!lifetime) return request(path, body);
 
@@ -73,7 +38,7 @@ async function request(path: SitePath, body?: Record<string, unknown>): Promise<
 	try {
 		const response = await fetch(`${RISING_SITE}/api/extension/${path}`, {
 			method: body ? "POST" : "GET",
-			headers: { Authorization: `Bearer ${link.token}`, ...(body && { "Content-Type": "application/json" }) },
+			headers: { Authorization: `Bearer ${link.token}`, "X-Rising-Release": String(RISING_RELEASE), ...(body && { "Content-Type": "application/json" }) },
 			body: body && JSON.stringify(body),
 			credentials: "omit",
 			cache: "no-store",

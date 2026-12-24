@@ -1,4 +1,4 @@
-import type { LiveState } from "@/membership/faction-site";
+import type { LiveState } from "@features/rising-shared/site";
 
 export interface LiveRow {
 	id: "chain" | "war";

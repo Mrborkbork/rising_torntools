@@ -1,19 +1,20 @@
 import { createContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder, findParent } from "@common/utilities/dom/dom";
 import { findElement, findElementWithText } from "@common/utilities/dom/find-elements";
-import { requireSidebar } from "@common/utilities/dom/requires";
+import { requireContent, requireSidebar } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
 import { isPageWithSidebar } from "@common/utilities/torn";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
-import { getNeeds, hitNext, siteUrl } from "@features/rising-shared/site-client";
-import type { Need } from "@/membership/faction-site";
-import { getMembershipLink, needsManualUpdate } from "@/membership/membership-storage";
+import { RISING_HOST } from "@features/rising-shared/site";
+import type { Need } from "@features/rising-shared/site";
+import { getNeeds, getRevives, hitNext, postRevive, profileUrl, sendProblem, siteUrl } from "@features/rising-shared/site-client";
 import styles from "./rising-box.module.css";
 import sharedStyles from "@features/rising-shared/rising-shared.module.css";
 
 const REFRESH = TO_MILLIS.MINUTES * 5;
 
+let anywhere = false;
 let ticker: ReturnType<typeof setInterval> | undefined;
 
 function buildNeed({ tone, text, href, action }: Omit<Need, "id">) {
@@ -27,17 +28,103 @@ function buildNeed({ tone, text, href, action }: Omit<Need, "id">) {
 	});
 }
 
+/** Also shows the box where there is no sidebar, on top of the page. Call it before the feature starts. */
+export function allowBoxAnywhere() {
+	anywhere = true;
+}
+
+/** Who needs a revive, for members who said they can give one. */
+async function buildRevives(): Promise<HTMLElement[]> {
+	const answer = await getRevives();
+	if (!answer.ok) return [];
+
+	return answer.data.others
+		.filter(({ reviver, yours }) => !reviver || yours)
+		.map(({ id, memberId, name, yours }) => {
+			const row = elementBuilder({
+				type: "div",
+				class: styles.need,
+				dataset: { tone: "bad" },
+				children: [elementBuilder({ type: "a", href: profileUrl(memberId), text: name }), yours ? " is waiting for your revive" : " needs a revive "],
+			});
+			if (!yours) {
+				const take: HTMLButtonElement = elementBuilder({
+					type: "button",
+					class: sharedStyles.link,
+					text: "I'll do it",
+					attributes: { type: "button" },
+					events: {
+						click: async () => {
+							take.disabled = true;
+							const taken = await postRevive({ action: "claim", id });
+							row.lastChild!.previousSibling!.textContent = ": ";
+							take.replaceWith(taken.ok ? (taken.data.message ?? "") : taken.error);
+						},
+					},
+				});
+				row.appendChild(take);
+			}
+			return row;
+		});
+}
+
+function buildReport() {
+	const text = elementBuilder({
+		type: "textarea",
+		attributes: { rows: "3", maxlength: "1000", "aria-label": "What went wrong?", placeholder: "What went wrong?" },
+	});
+	const status = elementBuilder({
+		type: "p",
+		class: styles.quiet,
+		text: "Goes to leadership, with this page's address and any errors we noticed.",
+		attributes: { role: "status" },
+	});
+	const send: HTMLButtonElement = elementBuilder({
+		type: "button",
+		class: sharedStyles.button,
+		text: "Send",
+		attributes: { type: "button" },
+		events: {
+			click: async () => {
+				if (!text.value.trim()) {
+					status.textContent = "Say what went wrong first.";
+					return;
+				}
+				send.disabled = true;
+				status.textContent = "Sending…";
+				const answer = await sendProblem(text.value);
+				status.textContent = answer.ok ? answer.data.message : answer.error;
+				if (answer.ok) text.value = "";
+				send.disabled = false;
+			},
+		},
+	});
+
+	return elementBuilder({
+		type: "details",
+		class: styles.report,
+		children: [elementBuilder({ type: "summary", text: "Report a problem" }), text, status, send],
+	});
+}
+
 async function showBox() {
-	await requireSidebar();
+	// Phones have no sidebar, so the box goes on top of the page there.
+	const { hasSidebar } = await checkDevice();
+	const page = anywhere && !hasSidebar ? await requireContent() : null;
+	if (!page) await requireSidebar();
 
 	const { content } = createContainer("The Rising", {
 		id: "risingBox",
-		applyRounding: false,
-		contentBackground: false,
-		compact: true,
-		previousElement:
-			findParent(findElementWithText("h2", "Information", true), { partialClass: "sidebar-block_" }) ??
-			findElement("#sidebar [class*='accountLinksWrap___']"),
+		...(page
+			? { nextElement: page.firstElementChild!, spacer: true }
+			: {
+					applyRounding: false,
+					contentBackground: false,
+					compact: true,
+					previousElement:
+						findParent(findElementWithText("h2", "Information", true), { partialClass: "sidebar-block_" }) ??
+						findElement("#sidebar [class*='accountLinksWrap___']"),
+				}),
 	});
 
 	const needs = elementBuilder({ type: "div", children: [elementBuilder({ type: "p", class: styles.quiet, text: "Loading…" })] });
@@ -52,7 +139,7 @@ async function showBox() {
 		elementBuilder({
 			type: "div",
 			class: styles.box,
-			children: [needs, elementBuilder({ type: "div", class: styles.actions, children: [hitButton] })],
+			children: [needs, elementBuilder({ type: "div", class: styles.actions, children: [hitButton] }), buildReport()],
 		}),
 	);
 
@@ -64,14 +151,15 @@ async function showBox() {
 }
 
 async function refresh(needs: HTMLElement) {
-	const [answer, link] = await Promise.all([getNeeds(), getMembershipLink()]);
+	const [answer, notice] = await Promise.all([getNeeds(), RISING_HOST.updateNotice()]);
 
 	const lines: HTMLElement[] = [];
-	if (needsManualUpdate(link)) {
-		lines.push(buildNeed({ tone: "warn", text: "A new version of this extension is ready", href: "/extension", action: "Download it" }));
-	}
-	if (answer.ok) lines.push(...answer.data.needs.map(buildNeed));
-	else lines.push(elementBuilder({ type: "p", class: styles.quiet, text: answer.error }));
+	if (notice) lines.push(buildNeed({ tone: "warn", href: "/extension", ...notice }));
+	if (answer.ok) {
+		// The site only says that someone needs a revive; the names come with a button.
+		if (answer.data.needs.some(({ id }) => id === "revive")) lines.push(...(await buildRevives()));
+		lines.push(...answer.data.needs.filter(({ id }) => id !== "revive").map(buildNeed));
+	} else lines.push(elementBuilder({ type: "p", class: styles.quiet, text: answer.error }));
 
 	needs.replaceChildren(...(lines.length ? lines : [elementBuilder({ type: "p", class: styles.quiet, text: "Nothing needs you right now." })]));
 }
@@ -82,11 +170,11 @@ export default class RisingBoxFeature extends Feature {
 	}
 
 	override precondition() {
-		return isPageWithSidebar();
+		return anywhere || isPageWithSidebar();
 	}
 
 	override async requirements() {
-		if (!(await checkDevice()).hasSidebar) return "Not supported on mobiles or tablets!";
+		if (!anywhere && !(await checkDevice()).hasSidebar) return "Not supported on mobiles or tablets!";
 
 		return true;
 	}

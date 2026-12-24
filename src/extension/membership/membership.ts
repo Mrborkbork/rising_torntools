@@ -1,7 +1,8 @@
 import { TO_MILLIS } from "@common/utilities/utilities";
+import { RISING_SITE } from "@features/rising-shared/site";
 import { RISING_RELEASE } from "./release";
 
-export const RISING_SITE = "https://web-production-91e0d.up.railway.app";
+export { RISING_SITE };
 export const RISING_LINK_PAGE = `${RISING_SITE}/extension`;
 const MEMBERSHIP_ENDPOINT = `${RISING_SITE}/api/extension`;
 
@@ -61,7 +62,7 @@ export function isUpdateAvailable(link: MembershipLink | null): boolean {
 export async function askMembership(token: string): Promise<MembershipAnswer> {
 	try {
 		const response = await fetch(MEMBERSHIP_ENDPOINT, {
-			headers: { Authorization: `Bearer ${token}` },
+			headers: { Authorization: `Bearer ${token}`, "X-Rising-Release": String(RISING_RELEASE) },
 			credentials: "omit",
 			cache: "no-store",
 			signal: AbortSignal.timeout(TO_MILLIS.SECONDS * 15),

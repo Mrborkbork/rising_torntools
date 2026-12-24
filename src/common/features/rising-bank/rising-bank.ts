@@ -5,8 +5,8 @@ import { requireElement } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings } from "@common/utilities/storage/database";
 import { Feature } from "@features/feature";
+import type { BankSummary, SiteAnswer } from "@features/rising-shared/site";
 import { getBank, postBank } from "@features/rising-shared/site-client";
-import type { BankSummary, SiteAnswer } from "@/membership/faction-site";
 import styles from "./rising-bank.module.css";
 import sharedStyles from "@features/rising-shared/rising-shared.module.css";
 

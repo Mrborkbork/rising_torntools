@@ -25,6 +25,11 @@
 					"message": "Bank desk for bankers: waiting requests, the vault, and an alert for new requests on the faction page.",
 					"contributor": "The Rising"
 				},
+				{ "message": "See what is left for the faction and the payouts owed to each member on the Bank desk.", "contributor": "The Rising" },
+				{ "message": "Ask the faction's own revivers for a revive while in hospital.", "contributor": "The Rising" },
+				{ "message": "See which open crime slots suit you on the crimes page.", "contributor": "The Rising" },
+				{ "message": "Leadership tools: a member's file on their profile, and what is waiting on the faction page.", "contributor": "The Rising" },
+				{ "message": "Report a problem to leadership from the Rising box or the error list.", "contributor": "The Rising" },
 				{ "message": "Get told when a new version is ready to download.", "contributor": "The Rising" }
 			],
 			"fixes": [

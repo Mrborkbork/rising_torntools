@@ -1,0 +1,8 @@
+.waiting {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 4px 18px;
+	padding: 10px 10px 4px;
+	font-size: 13px;
+	line-height: 17px;
+}

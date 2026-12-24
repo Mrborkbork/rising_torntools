@@ -15,6 +15,7 @@ import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/ba
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
 import { notifyBankRequests } from "@/entrypoints/background/updates/rising-desk";
 import { notifyUpdate } from "@/entrypoints/background/updates/rising-update";
+import { rememberError } from "@/membership/background-errors";
 import { refreshMembership } from "@/membership/membership-storage";
 
 let lockTimedUpdates = false;
@@ -127,6 +128,7 @@ export async function timedUpdates() {
 				logger.error(`Error while ${message}.`, error);
 			}
 		} else {
+			void rememberError(`while ${message}`, error);
 			logger.error(`Error while ${message}.`, error);
 		}
 	}

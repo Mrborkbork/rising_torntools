@@ -197,6 +197,9 @@ export const DEFAULT_STORAGE = {
 				bank: new DefaultSetting("boolean", true),
 				desk: new DefaultSetting("boolean", true),
 				deskAlerts: new DefaultSetting("boolean", true),
+				revive: new DefaultSetting("boolean", true),
+				crimes: new DefaultSetting("boolean", true),
+				leadership: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),

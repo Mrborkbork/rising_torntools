@@ -62,6 +62,13 @@
 				label="Tell me about new bank requests"
 				description="For bankers: a notification when someone asks."
 			/>
+			<StorageSwitch path="settings.pages.rising.revive" label="Ask our revivers while in hospital" />
+			<StorageSwitch path="settings.pages.rising.crimes" label="Suggest crime slots that suit you" />
+			<StorageSwitch
+				path="settings.pages.rising.leadership"
+				label="Leadership tools on profiles and the faction page"
+				description="For leadership: notes, standards and what is waiting."
+			/>
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 

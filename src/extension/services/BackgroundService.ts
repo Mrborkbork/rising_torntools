@@ -17,9 +17,9 @@ import { updateFactiondata } from "@extension/entrypoints/background/updates/fac
 import { updateStocks } from "@extension/entrypoints/background/updates/stockdata";
 import { updateTorndata } from "@extension/entrypoints/background/updates/torndata";
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
+import type { SiteAnswer, SitePath } from "@features/rising-shared/site";
 import type { Browser } from "@wxt-dev/browser";
 import { askFactionSite } from "@/membership/faction-site";
-import type { SiteAnswer, SitePath } from "@/membership/faction-site";
 import { enqueueRemoteLog } from "@/runtime/remote-logging";
 
 type Alarm = Browser.alarms.Alarm;

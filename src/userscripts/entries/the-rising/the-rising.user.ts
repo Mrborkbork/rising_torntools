@@ -1,0 +1,70 @@
+import { isInternalFaction, setupFactionsPage } from "@common/pages/factions-page";
+import { FEATURE_MANAGER } from "@common/utilities/context";
+import { requireDOMContentLoaded } from "@common/utilities/dom/requires";
+import { getPage } from "@common/utilities/torn";
+import { TO_MILLIS } from "@common/utilities/utilities";
+import type { Feature } from "@features/feature";
+import RisingBankFeature from "@features/rising-bank/rising-bank";
+import RisingBarFeature from "@features/rising-bar/rising-bar";
+import RisingBoxFeature, { allowBoxAnywhere } from "@features/rising-box/rising-box";
+import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
+import RisingDeskFeature from "@features/rising-desk/rising-desk";
+import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
+import RisingMemberFeature from "@features/rising-member/rising-member";
+import RisingReviveFeature from "@features/rising-revive/rising-revive";
+import { noteProblem } from "@features/rising-shared/problem-log";
+import { setRisingHost } from "@features/rising-shared/site";
+import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
+import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
+import { registerInjectorUserscriptContext } from "@userscripts/runtime/context/script-injector-context";
+import { showLinkBox } from "./link-box";
+import { askPhone, getPhoneLink, PhoneHost, setPhoneLink } from "./phone-site";
+import settingsManifest from "./settings-manifest";
+
+/** Each tool on its own, so one that fails doesn't take the others with it. */
+async function run(feature: Feature) {
+	try {
+		if (!(await feature.precondition()) || !feature.isEnabled()) return;
+		if (typeof (await feature.requirements()) === "string") return;
+
+		feature.initialise();
+		await feature.execute();
+	} catch (error) {
+		noteProblem(`"${feature.name}" failed.`, error);
+		FEATURE_MANAGER.logError(`"${feature.name}" failed.`, error);
+	}
+}
+
+async function start() {
+	await requireDOMContentLoaded();
+	registerCoreUserscriptContext();
+	setRisingHost(PhoneHost);
+	await registerDatabaseUserscriptContext("tt_rising", settingsManifest);
+
+	const page = getPage();
+	const ownFaction = page === "factions" && isInternalFaction;
+	const link = await getPhoneLink();
+	if (!link) {
+		if (page === "home" || ownFaction) await showLinkBox();
+		return;
+	}
+
+	allowBoxAnywhere();
+	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature()];
+	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature());
+	if (page === "profiles") features.push(new RisingMemberFeature());
+	if (ownFaction) {
+		registerInjectorUserscriptContext();
+		features.push(new RisingBankFeature(), new RisingDeskFeature(), new RisingLeadershipFeature(), new RisingCrimesFeature());
+		void setupFactionsPage().catch((error) => noteProblem("The faction page failed.", error));
+	}
+	for (const feature of features) void run(feature);
+
+	if (Date.now() - link.checkedAt > TO_MILLIS.HOURS) {
+		const answer = await askPhone(link.token, "");
+		if (answer.ok) await setPhoneLink({ ...link, name: answer.data.name, release: answer.data.release, checkedAt: Date.now() });
+		else if (answer.status === 401) await setPhoneLink(null);
+	}
+}
+
+void start();

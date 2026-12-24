@@ -1,11 +1,11 @@
 import { isMuteActive } from "@common/utilities/notification-mute";
 import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utilities/utilities";
+import type { Waiting } from "@features/rising-shared/site";
 import { browser } from "wxt/browser";
 import { getDeskAlerts } from "@/membership/desk-alerts";
 import type { DeskWatch } from "@/membership/desk-alerts";
 import { askFactionSite } from "@/membership/faction-site";
-import type { Waiting } from "@/membership/faction-site";
 
 export const DESK_NOTIFICATION_PREFIX = "rising-desk-";
 const WATCH_KEY = "risingDeskWatch";

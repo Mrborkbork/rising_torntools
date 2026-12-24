@@ -43,8 +43,9 @@ const minifyGeneratedCode = {
 };
 
 async function buildUserscript(entryName: string, userscript: UserscriptMetadata, fileSuffix: string, beta = false, dev = false) {
-	const name = `TORN: TornTools - ${userscript.name}${beta ? " BETA" : ""}${dev ? " DEV" : ""}`;
-	const namespace = `torntools.${entryName}${beta ? "--beta" : ""}${dev ? "--dev" : ""}`;
+	const own = userscript.standalone;
+	const name = own?.name ?? `TORN: TornTools - ${userscript.name}${beta ? " BETA" : ""}${dev ? " DEV" : ""}`;
+	const namespace = own?.namespace ?? `torntools.${entryName}${beta ? "--beta" : ""}${dev ? "--dev" : ""}`;
 	const version = `${dev ? "dev-" : ""}${userscript.version}${beta ? "-beta" : ""}`;
 
 	await build({
@@ -69,13 +70,17 @@ async function buildUserscript(entryName: string, userscript: UserscriptMetadata
 					namespace,
 					version,
 					description: userscript.description,
-					author,
+					author: own?.author ?? author,
 					license: "GPL-3.0-or-later",
-					icon,
+					icon: own?.icon ?? icon,
 					match: userscript.matches,
 					"run-at": userscript.runAt,
-					supportURL: "https://github.com/Mephiles/torntools_extension/issues",
-					contributionURL: "https://buymeacoffee.com/dekleinekobini",
+					...(own
+						? { supportURL: own.supportURL, downloadURL: own.downloadURL, updateURL: own.downloadURL }
+						: {
+								supportURL: "https://github.com/Mephiles/torntools_extension/issues",
+								contributionURL: "https://buymeacoffee.com/dekleinekobini",
+							}),
 					connect: userscript.connect,
 				},
 				build: {

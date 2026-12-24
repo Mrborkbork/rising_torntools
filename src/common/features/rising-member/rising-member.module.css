@@ -1,0 +1,41 @@
+.file {
+	padding: 10px;
+	font-size: 13px;
+	line-height: 18px;
+
+	p {
+		margin: 0 0 8px;
+	}
+
+	ul {
+		margin: 0 0 10px;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		padding: 3px 0;
+		overflow-wrap: anywhere;
+	}
+
+	small {
+		opacity: 0.75;
+	}
+
+	> a {
+		display: inline-block;
+		text-decoration: none;
+	}
+}
+
+.notable {
+	font-weight: bold;
+}
+
+.file li[data-state="behind"] b {
+	color: #d83500;
+
+	:global(.dark-mode) & {
+		color: #ff8a5c;
+	}
+}

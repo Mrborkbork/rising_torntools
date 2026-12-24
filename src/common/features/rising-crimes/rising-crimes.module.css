@@ -1,0 +1,24 @@
+.crimes {
+	padding: 10px;
+	font-size: 13px;
+	line-height: 18px;
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px 14px;
+		padding: 6px 0;
+	}
+
+	p {
+		margin: 0;
+	}
+}

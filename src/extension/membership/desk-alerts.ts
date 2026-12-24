@@ -1,4 +1,4 @@
-import type { Waiting } from "./faction-site";
+import type { Waiting } from "@features/rising-shared/site";
 
 export interface DeskWatch {
 	banker: boolean;

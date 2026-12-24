@@ -8,8 +8,9 @@ import { settings } from "@common/utilities/storage/database";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import { fillGiveMoney, moneyRootElement } from "@features/clickable-balances/give-money-form";
 import { Feature } from "@features/feature";
-import { decideRequest, getDesk } from "@features/rising-shared/site-client";
-import type { Desk, DeskRequest, SiteAnswer } from "@/membership/faction-site";
+import { RISING_HOST } from "@features/rising-shared/site";
+import type { Desk, DeskRequest, SiteAnswer } from "@features/rising-shared/site";
+import { decideRequest, getDesk, profileUrl } from "@features/rising-shared/site-client";
 import styles from "./rising-desk.module.css";
 import sharedStyles from "@features/rising-shared/rising-shared.module.css";
 
@@ -47,7 +48,10 @@ async function showDesk() {
 				vault,
 				requests,
 				message,
-				elementBuilder({ type: "details", children: [elementBuilder({ type: "summary", text: "Members' vault balances" }), search, balances] }),
+				elementBuilder({
+					type: "details",
+					children: [elementBuilder({ type: "summary", text: "Members' vault balances and payouts owed" }), search, balances],
+				}),
 			],
 		}),
 	);
@@ -67,21 +71,29 @@ async function showDesk() {
 	}
 
 	function show(desk: Desk): Desk {
-		const { money: funds, held, updatedAt } = desk.vault;
+		const { money: funds, held, left, owedTotal, updatedAt } = desk.vault;
 		vault.textContent =
 			funds === null || !updatedAt
 				? "The vault hasn't been read yet. The faction site needs a key with Faction API Access."
-				: `Faction money ${money(funds)} · Members' vault balances ${money(held)} · Checked ${ago(updatedAt)}`;
+				: [
+						`In the vault ${money(funds)}`,
+						`Members' balances ${money(held)}`,
+						left === null ? null : `Left for the faction ${money(left)}`,
+						owedTotal ? `Payouts owed ${money(owedTotal)}` : null,
+						`Checked ${ago(updatedAt)}`,
+					]
+						.filter(Boolean)
+						.join(" · ");
 		requests.replaceChildren(
 			...(desk.requests.length ? desk.requests.map(buildRequest) : [elementBuilder({ type: "li", class: styles.quiet, text: "No requests waiting." })]),
 		);
 		balances.replaceChildren(
-			...desk.vault.balances.map(({ id, name, money: balance }) =>
+			...desk.vault.balances.map(({ id, name, money: balance, owed }) =>
 				elementBuilder({
 					type: "li",
 					children: [
-						elementBuilder({ type: "a", href: `https://www.torn.com/profiles.php?XID=${id}`, text: name }),
-						elementBuilder({ type: "span", text: money(balance) }),
+						elementBuilder({ type: "a", href: profileUrl(id), text: name }),
+						elementBuilder({ type: "span", text: owed ? `${money(balance)} · owed ${money(owed)}` : money(balance) }),
 					],
 				}),
 			),
@@ -96,11 +108,12 @@ async function showDesk() {
 	}
 
 	function buildRequest(request: DeskRequest) {
-		const { id, memberId, name, amount, text, note, at, balance, over } = request;
+		const { id, memberId, name, amount, text, note, at, balance, over, owed } = request;
 
 		const facts = [`asked ${ago(at)}`];
 		if (note) facts.push(`“${note}”`);
 		if (amount !== null) facts.push(balance === null ? "vault balance unknown" : `vault balance ${money(balance)}`);
+		if (owed) facts.push(`also owed ${money(owed)} in payouts`);
 
 		const actions = [
 			...(amount === null
@@ -108,7 +121,7 @@ async function showDesk() {
 				: [
 						button("Fill in", "Put this member and amount in Torn's give money form", () => fill(request, amount), true),
 						button("Copy", "Copy the exact amount", async () => {
-							await navigator.clipboard.writeText(amount.toString());
+							await RISING_HOST.copy(amount.toString());
 							message.textContent = `Copied ${amount}.`;
 						}),
 					]),
@@ -128,7 +141,7 @@ async function showDesk() {
 				elementBuilder({
 					type: "div",
 					children: [
-						elementBuilder({ type: "a", href: `https://www.torn.com/profiles.php?XID=${memberId}`, text: name }),
+						elementBuilder({ type: "a", href: profileUrl(memberId), text: name }),
 						elementBuilder({ type: "b", text: ` ${text}` }),
 						...(over ? [elementBuilder({ type: "span", class: styles.over, text: " More than their balance" })] : []),
 						elementBuilder({ type: "div", class: styles.facts, text: facts.join(" · ") }),
