@@ -56,6 +56,12 @@
 			<StorageSwitch path="settings.pages.rising.bar" label="War and chain bar" description="Shows on every page while a chain or ranked war is on." />
 			<StorageSwitch path="settings.pages.rising.box" label="Rising box in the sidebar" description="What still needs doing, and the Hit next button." />
 			<StorageSwitch path="settings.pages.rising.bank" label="Bank requests on the faction page" />
+			<StorageSwitch path="settings.pages.rising.desk" label="Bank desk on the faction page" description="For bankers: waiting requests and the vault." />
+			<StorageSwitch
+				path="settings.pages.rising.deskAlerts"
+				label="Tell me about new bank requests"
+				description="For bankers: a notification when someone asks."
+			/>
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 

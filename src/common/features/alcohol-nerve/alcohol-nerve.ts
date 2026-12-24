@@ -14,6 +14,9 @@ function initialiseAddGains() {
 }
 
 function addNerveGains() {
+	// Without the perks the numbers would be wrong, so show none until they are loaded.
+	if (!userdata.perks) return;
+
 	const factionPerk = parseInt(userdata.perks.faction.filter((x) => /alcohol/i.test(x)).map((x) => x.replaceAll(/\D+/g, ""))[0]);
 	const companyPerk = parseInt(userdata.perks.job.filter((x) => /alcohol boost|consumable boost/i.test(x)).map((x) => x.replaceAll(/\D+/g, ""))[0]);
 

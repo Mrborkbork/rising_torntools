@@ -38,6 +38,11 @@ async function addWorth() {
 		return;
 	}
 
+	if (!result?.display) {
+		await displayError(!userId, "no display case data");
+		return;
+	}
+
 	const totalValue = result.display.reduce((total, item) => total + item.market_price * item.quantity, 0);
 
 	await displayValue(!userId, totalValue);

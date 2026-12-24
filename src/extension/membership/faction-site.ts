@@ -2,7 +2,7 @@ import { TO_MILLIS } from "@common/utilities/utilities";
 import { RISING_SITE } from "./membership";
 import { getMembershipLink, setMembershipLink } from "./membership-storage";
 
-export type SitePath = "live" | "needs" | "next" | "bank";
+export type SitePath = "live" | "needs" | "next" | "bank" | "desk" | "desk/waiting";
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export interface LiveState {
@@ -22,6 +22,31 @@ export interface BankSummary {
 	balance: number | null;
 	pending: { id: number; text: string }[];
 	message?: string;
+}
+
+export interface DeskRequest {
+	id: number;
+	memberId: number;
+	name: string;
+	kind: "money" | "item";
+	text: string;
+	amount: number | null;
+	note: string | null;
+	at: string;
+	balance: number | null;
+	over: boolean;
+}
+
+export interface Desk {
+	banker: true;
+	requests: DeskRequest[];
+	vault: { money: number | null; held: number; updatedAt: string | null; balances: { id: number; name: string; money: number }[] };
+	message?: string;
+}
+
+export interface Waiting {
+	banker: boolean;
+	waiting: { id: number; name: string; text: string }[];
 }
 
 /** Tabs share these answers, so ten open Torn tabs ask the faction site as often as one. */

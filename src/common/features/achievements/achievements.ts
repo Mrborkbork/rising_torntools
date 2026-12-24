@@ -277,6 +277,9 @@ export default class AchievementsFeature extends Feature {
 		)
 			return "No API access.";
 
+		if (!userdata.personalstats || !userdata.perks || !userdata.medals || !userdata.honors || !torndata?.medals || !torndata.honors)
+			return "No award data yet.";
+
 		return true;
 	}
 

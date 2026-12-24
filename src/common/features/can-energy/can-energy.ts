@@ -14,6 +14,9 @@ function initialiseAddEGains() {
 }
 
 function addEnergyGains() {
+	// Without the perks the numbers would be wrong, so show none until they are loaded.
+	if (!userdata.perks) return;
+
 	const totalPerkMultiplier = Array.of(...userdata.perks.faction, ...userdata.perks.job, ...userdata.perks.book)
 		.filter((x) => /energy drinks/i.test(x) || /consumable gain/i.test(x))
 		.map((x) => x.replaceAll(/\D+/g, ""))

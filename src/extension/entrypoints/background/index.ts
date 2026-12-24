@@ -18,6 +18,7 @@ import { getSourceService } from "@extension/services/SourceService";
 import { registerService } from "@webext-core/proxy-service";
 import { browser } from "wxt/browser";
 import type { Browser } from "wxt/browser";
+import { DESK_NOTIFICATION_PREFIX } from "@/entrypoints/background/updates/rising-desk";
 import { UPDATE_NOTIFICATION_ID } from "@/entrypoints/background/updates/rising-update";
 import { RISING_LINK_PAGE } from "@/membership/membership";
 import { BackgroundService } from "@/services/BackgroundService";
@@ -165,6 +166,11 @@ export async function resetAlarms() {
 function onNotificationClicked(id: string) {
 	if (id === UPDATE_NOTIFICATION_ID) {
 		void browser.tabs.create({ url: RISING_LINK_PAGE });
+		return;
+	}
+
+	if (id.startsWith(DESK_NOTIFICATION_PREFIX)) {
+		void browser.tabs.create({ url: "https://www.torn.com/factions.php?step=your" });
 		return;
 	}
 

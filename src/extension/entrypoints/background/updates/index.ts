@@ -13,6 +13,7 @@ import { updateStakeouts } from "@extension/entrypoints/background/updates/stake
 import { updateStocks } from "@extension/entrypoints/background/updates/stockdata";
 import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/background/updates/torndata";
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
+import { notifyBankRequests } from "@/entrypoints/background/updates/rising-desk";
 import { notifyUpdate } from "@/entrypoints/background/updates/rising-update";
 import { refreshMembership } from "@/membership/membership-storage";
 
@@ -29,6 +30,7 @@ export async function timedUpdates() {
 		await notifyUpdate();
 
 		await initializeDatabase();
+		updatePromises.push(notifyBankRequests().catch((error) => logError("checking bank requests", error)));
 
 		if (api.torn.key) {
 			updatePromises.push(

@@ -221,6 +221,7 @@ import ReviveRequestFeature from "@features/revive-request/revive-request";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature from "@features/rising-box/rising-box";
+import RisingDeskFeature from "@features/rising-desk/rising-desk";
 import RWTimerFeature from "@features/rw-timer/rw-timer";
 import SearchChatFeature from "@features/search-chat/search-chat";
 import SearchForCashChanceFilterFeature from "@features/search-for-cash-chance-filter/search-for-cash-chance-filter";
@@ -441,6 +442,7 @@ export async function scriptManager() {
 	} else if (page === "factions") {
 		setupFactionsPage().catch(logger.debug);
 		FEATURE_MANAGER.registerFeature(new RisingBankFeature());
+		FEATURE_MANAGER.registerFeature(new RisingDeskFeature());
 		FEATURE_MANAGER.registerFeature(new AbroadEnergyWarningFeature());
 		FEATURE_MANAGER.registerFeature(new EnergyWarningFeature());
 		FEATURE_MANAGER.registerFeature(new MedicalLifeFeature());

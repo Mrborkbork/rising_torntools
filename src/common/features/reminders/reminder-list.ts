@@ -8,6 +8,8 @@ export interface Reminder {
 	group?: string;
 	url?: string;
 	enabled: () => boolean;
+	/** What the reminder reads. It is left out while this is undefined, which means Torn hasn't sent it yet. */
+	data?: () => unknown;
 	ignored?: () => boolean;
 	finished: () => boolean;
 	title?: () => string | null;
@@ -19,6 +21,7 @@ export const REMINDERS: Reminder[] = [
 		group: "refills",
 		url: LINKS.points,
 		enabled: () => settings.apiUsage.user.refills && settings.scripts.reminders.types.energyRefill,
+		data: () => userdata.refills,
 		finished: () => userdata.refills.energy,
 	},
 	{
@@ -26,6 +29,7 @@ export const REMINDERS: Reminder[] = [
 		group: "refills",
 		url: LINKS.points,
 		enabled: () => settings.apiUsage.user.refills && settings.scripts.reminders.types.nerveRefill,
+		data: () => userdata.refills,
 		finished: () => userdata.refills.nerve,
 	},
 	{
@@ -33,6 +37,7 @@ export const REMINDERS: Reminder[] = [
 		group: "refills",
 		url: LINKS.points,
 		enabled: () => settings.apiUsage.user.refills && settings.scripts.reminders.types.casinoRefill,
+		data: () => userdata.refills,
 		finished: () => userdata.refills.token,
 	},
 	{
@@ -40,6 +45,7 @@ export const REMINDERS: Reminder[] = [
 		group: "cooldowns",
 		url: LINKS.items_medical,
 		enabled: () => settings.apiUsage.user.cooldowns && settings.scripts.reminders.types.medicalCooldown,
+		data: () => userdata.cooldowns,
 		finished: () => !!userdata.cooldowns.medical,
 	},
 	{
@@ -47,6 +53,7 @@ export const REMINDERS: Reminder[] = [
 		group: "cooldowns",
 		url: LINKS.items_booster,
 		enabled: () => settings.apiUsage.user.cooldowns && settings.scripts.reminders.types.boosterCooldown,
+		data: () => userdata.cooldowns,
 		finished: () => !!userdata.cooldowns.booster,
 	},
 	{
@@ -54,12 +61,14 @@ export const REMINDERS: Reminder[] = [
 		group: "cooldowns",
 		url: LINKS.items_drug,
 		enabled: () => settings.apiUsage.user.cooldowns && settings.scripts.reminders.types.drugCooldown,
+		data: () => userdata.cooldowns,
 		finished: () => !!userdata.cooldowns.drug,
 	},
 	{
 		name: "Bank Investment",
 		url: LINKS.bank,
 		enabled: () => settings.apiUsage.user.money && settings.scripts.reminders.types.bankInvestment,
+		data: () => userdata.money,
 		finished: () => !!userdata.money.city_bank && userdata.money.city_bank.until * 1000 > Date.now(),
 	},
 	{
@@ -73,6 +82,7 @@ export const REMINDERS: Reminder[] = [
 		group: "missions",
 		url: LINKS.missions,
 		enabled: () => settings.apiUsage.user.missions && settings.scripts.reminders.types.missionReward,
+		data: () => userdata.missions,
 		finished: () => userdata.missions.rewards.every((reward) => reward.expires_at * 1000 >= Date.now()),
 	},
 	{
@@ -80,6 +90,7 @@ export const REMINDERS: Reminder[] = [
 		group: "oc",
 		url: LINKS.organizedCrimes,
 		enabled: () => !!userdata.faction && settings.scripts.reminders.types.oc && userdata.faction.position !== "Recruit",
+		data: () => userdata.organizedCrime,
 		finished: () => userdata.organizedCrime !== null && "id" in userdata.organizedCrime,
 	},
 	{
@@ -115,6 +126,7 @@ export const REMINDERS: Reminder[] = [
 		name: "Race",
 		url: LINKS.raceway,
 		enabled: () => settings.apiUsage.user.icons && settings.scripts.reminders.types.race,
+		data: () => userdata.icons && (settings.apiUsage.user.travel ? userdata.travel : true),
 		ignored: () =>
 			settings.apiUsage.user.travel &&
 			(userdata.travel.arrival_at === null || userdata.travel.destination !== "Torn" || userdata.travel.arrival_at * 1000 > Date.now()),

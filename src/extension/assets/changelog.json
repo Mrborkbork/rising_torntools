@@ -21,9 +21,17 @@
 				{ "message": "Live war and chain bar with a Hit next button for chain targets.", "contributor": "The Rising" },
 				{ "message": "Rising box in the sidebar with what still needs doing.", "contributor": "The Rising" },
 				{ "message": "Ask the faction bank for money from the faction page.", "contributor": "The Rising" },
+				{
+					"message": "Bank desk for bankers: waiting requests, the vault, and an alert for new requests on the faction page.",
+					"contributor": "The Rising"
+				},
 				{ "message": "Get told when a new version is ready to download.", "contributor": "The Rising" }
 			],
 			"fixes": [
+				{
+					"message": "Reminders, refill highlights, awards, item gains, bank and display case tools wait for your Torn data instead of failing without it.",
+					"contributor": "The Rising"
+				},
 				{ "message": "Resolve 'Chat Autocomplete' not always functioning when another textarea is present.", "contributor": "DeKleineKobini" },
 				{ "message": "Don't run the features when there is scheduled maintenance.", "contributor": "DeKleineKobini" },
 				{

@@ -1,4 +1,4 @@
-import type { BankSummary, LiveState, Need, SiteAnswer } from "@/membership/faction-site";
+import type { BankSummary, Desk, LiveState, Need, SiteAnswer } from "@/membership/faction-site";
 import { RISING_SITE } from "@/membership/membership";
 import { BACKGROUND_SERVICE } from "@/services/proxy-services";
 
@@ -7,6 +7,9 @@ export const getNeeds = () => BACKGROUND_SERVICE.askFactionSite("needs") as Prom
 export const getBank = () => BACKGROUND_SERVICE.askFactionSite("bank") as Promise<SiteAnswer<BankSummary>>;
 export const postBank = (body: { amount: string; note: string } | { cancel: number }) =>
 	BACKGROUND_SERVICE.askFactionSite("bank", body) as Promise<SiteAnswer<BankSummary>>;
+export const getDesk = () => BACKGROUND_SERVICE.askFactionSite("desk") as Promise<SiteAnswer<Desk | { banker: false }>>;
+export const decideRequest = (id: number, status: "sent" | "declined") =>
+	BACKGROUND_SERVICE.askFactionSite("desk", { id, status }) as Promise<SiteAnswer<Desk>>;
 const takeTarget = () => BACKGROUND_SERVICE.askFactionSite("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 
 export const siteUrl = (path: string) => `${RISING_SITE}${path}`;

@@ -195,6 +195,8 @@ export const DEFAULT_STORAGE = {
 				bar: new DefaultSetting("boolean", true),
 				box: new DefaultSetting("boolean", true),
 				bank: new DefaultSetting("boolean", true),
+				desk: new DefaultSetting("boolean", true),
+				deskAlerts: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),

@@ -21,6 +21,7 @@ export default class HighlightNerveRefillFeature extends Feature {
 
 	override async requirements() {
 		if (!hasAPIData() || !settings.apiUsage.user.refills) return "No API access.";
+		if (!userdata.refills) return "No refill data yet.";
 
 		return true;
 	}

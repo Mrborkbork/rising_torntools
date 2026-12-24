@@ -21,6 +21,7 @@ export interface ResolvedReminder {
 function resolveReminders(): ResolvedReminder[] {
 	return REMINDERS.map<ResolvedReminder | null>((reminder) => {
 		if (!reminder.enabled()) return null;
+		if (reminder.data && reminder.data() === undefined) return null;
 
 		const finished = reminder.finished();
 		if (!settings.scripts.reminders.finished && finished) return null;
