@@ -1,7 +1,7 @@
 import { hideKey } from "./hide-key";
 import { seenProblems } from "./problem-log";
 import { RISING_HOST, RISING_SITE } from "./site";
-import type { BankSummary, CrimeSlots, Desk, LeadershipBox, LiveState, MemberFile, Need, ReviveBox, SiteAnswer } from "./site";
+import type { BankSummary, ChatRoster, CrimeSlots, Desk, LeadershipBox, LiveState, MemberFile, Need, ReviveBox, SiteAnswer } from "./site";
 
 export const getLiveState = () => RISING_HOST.ask("live") as Promise<SiteAnswer<LiveState>>;
 export const getNeeds = () => RISING_HOST.ask("needs") as Promise<SiteAnswer<{ needs: Need[] }>>;
@@ -12,6 +12,7 @@ export const decideRequest = (id: number, status: "sent" | "declined") => RISING
 export const getRevives = () => RISING_HOST.ask("revive") as Promise<SiteAnswer<ReviveBox>>;
 export const postRevive = (body: { action: "ask" } | { action: "cancel" | "claim"; id: number }) =>
 	RISING_HOST.ask("revive", body) as Promise<SiteAnswer<ReviveBox>>;
+export const getChatRoster = () => RISING_HOST.ask("roster") as Promise<SiteAnswer<ChatRoster>>;
 export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswer<CrimeSlots>>;
 export const getMemberFile = (id: number) =>
 	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;

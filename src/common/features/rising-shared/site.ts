@@ -2,12 +2,41 @@
 export const RISING_SITE = "https://web-production-91e0d.up.railway.app";
 export const RISING_FACTION_ID = "54645";
 
-export type SitePath = "live" | "needs" | "next" | "bank" | "desk" | "desk/waiting" | "revive" | "crime" | "attention" | "problem" | `member?id=${number}`;
+export type SitePath =
+	| "live"
+	| "needs"
+	| "next"
+	| "bank"
+	| "desk"
+	| "desk/waiting"
+	| "revive"
+	| "crime"
+	| "attention"
+	| "roster"
+	| "problem"
+	| `member?id=${number}`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export interface LiveState {
 	chain: { title: string; hits: number | null; maxLength: number | null; timeout: number | null; checkedAt: string | null; startsAt: string | null } | null;
 	war: { enemy: string; ours: number; theirs: number; target: number | null; startsAt: string; live: boolean } | null;
+}
+
+export interface ChatMember {
+	id: number;
+	name: string;
+	position: string | null;
+	status: "Online" | "Idle" | "Offline";
+	seen: string | null;
+	state: string;
+	about: string | null;
+}
+
+export interface ChatRoster {
+	you: number;
+	/** When the faction site last checked everyone's status. */
+	checkedAt: string | null;
+	members: ChatMember[];
 }
 
 export interface Need {

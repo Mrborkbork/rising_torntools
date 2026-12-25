@@ -26,6 +26,10 @@
 					"contributor": "The Rising"
 				},
 				{ "message": "See what is left for the faction and the payouts owed to each member on the Bank desk.", "contributor": "The Rising" },
+				{
+					"message": "Better faction chat: who is online, message times, @name suggestions, a bar for mentions and a member list.",
+					"contributor": "The Rising"
+				},
 				{ "message": "Ask the faction's own revivers for a revive while in hospital.", "contributor": "The Rising" },
 				{ "message": "See which open crime slots suit you on the crimes page.", "contributor": "The Rising" },
 				{ "message": "Leadership tools: a member's file on their profile, and what is waiting on the faction page.", "contributor": "The Rising" },

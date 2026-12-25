@@ -88,6 +88,9 @@ const ExtensionScriptInjector: ScriptInjector & { injectedFetch: boolean; inject
 	injectEfficientRehab() {
 		executeScript(browser.runtime.getURL("/efficient-rehab--inject.js"), false, true);
 	},
+	injectChatTimes() {
+		executeScript(browser.runtime.getURL("/chat-times--inject.js"), false, true);
+	},
 };
 
 const ExtensionRuntimeInformation: RuntimeInformation = {

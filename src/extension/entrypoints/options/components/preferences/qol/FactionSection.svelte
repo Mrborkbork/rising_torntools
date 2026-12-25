@@ -72,6 +72,23 @@
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>
 
+	<PreferenceSectionCard title="The Rising faction chat">
+		<PreferenceSettingGroup>
+			<StorageSwitch
+				path="settings.pages.rising.chatStatus"
+				label="Who is online, away or in hospital"
+				description="Marks beside names in faction chat."
+			/>
+			<StorageSwitch path="settings.pages.rising.chatTimes" label="Time of each message" description="In Torn time, in faction chat." />
+			<StorageSwitch
+				path="settings.pages.rising.chatMentions"
+				label="Mentions"
+				description="Suggests names when you type @, and tells you when someone says yours."
+			/>
+			<StorageSwitch path="settings.pages.rising.chatMembers" label="Member list" description="Opens from the number online, above the text box." />
+		</PreferenceSettingGroup>
+	</PreferenceSectionCard>
+
 	<PreferenceSectionCard title="Faction">
 		<PreferenceSettingGroup>
 			<StorageSwitch path="settings.pages.faction.idBesideFactionName" label="Reformat faction names as 'FACTIONNAME [ID]'" />

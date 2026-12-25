@@ -221,6 +221,7 @@ import ReviveRequestFeature from "@features/revive-request/revive-request";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature from "@features/rising-box/rising-box";
+import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
@@ -315,6 +316,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new RisingBarFeature());
 		FEATURE_MANAGER.registerFeature(new RisingBoxFeature());
 		FEATURE_MANAGER.registerFeature(new RisingReviveFeature());
+		FEATURE_MANAGER.registerFeature(new RisingChatFeature());
 		FEATURE_MANAGER.registerFeature(new PointsValueFeature());
 		FEATURE_MANAGER.registerFeature(new RWTimerFeature());
 		FEATURE_MANAGER.registerFeature(new ReviveRequestFeature());

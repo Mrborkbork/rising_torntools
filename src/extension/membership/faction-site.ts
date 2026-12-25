@@ -11,6 +11,7 @@ const SHARED_FOR: Partial<Record<SitePath, number>> = {
 	needs: TO_MILLIS.MINUTES,
 	attention: TO_MILLIS.MINUTES,
 	crime: TO_MILLIS.SECONDS * 30,
+	roster: TO_MILLIS.SECONDS * 50,
 };
 const shared = new Map<SitePath, { at: number; answer: Promise<SiteAnswer<unknown>> }>();
 

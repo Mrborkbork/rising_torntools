@@ -3,6 +3,7 @@ import { injectFetchListeners, injectXhrListeners, RequestListenerInjector } fro
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import { injectCityItemsMapListeners } from "@features/city-items/city-items-map";
 import { injectEfficientRehabListeners } from "@features/efficient-rehab/efficient-rehab-listeners";
+import { injectChatTimes } from "@features/rising-chat/chat-times";
 
 export function registerInjectorUserscriptContext() {
 	setScriptInjector(UserscriptScriptInjector);
@@ -21,6 +22,8 @@ const xhrListenerInjector = new RequestListenerInjector(injectXhrListeners);
 const cityItemsMapListenerInjector = new RequestListenerInjector(injectUserscriptCityItemsMapListeners);
 const efficientRehabInjector = new RequestListenerInjector(injectUserscriptEfficientRehabListeners);
 
+const chatTimesInjector = new RequestListenerInjector(injectChatTimes);
+
 const UserscriptScriptInjector: ScriptInjector = {
 	injectFetch() {
 		fetchListenerInjector.inject();
@@ -33,5 +36,8 @@ const UserscriptScriptInjector: ScriptInjector = {
 	},
 	injectEfficientRehab() {
 		efficientRehabInjector.inject();
+	},
+	injectChatTimes() {
+		chatTimesInjector.inject();
 	},
 };

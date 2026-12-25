@@ -7,6 +7,7 @@ import type { Feature } from "@features/feature";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature, { allowBoxAnywhere } from "@features/rising-box/rising-box";
+import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
@@ -49,12 +50,12 @@ async function start() {
 		return;
 	}
 
+	registerInjectorUserscriptContext();
 	allowBoxAnywhere();
-	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature()];
+	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature()];
 	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature());
 	if (page === "profiles") features.push(new RisingMemberFeature());
 	if (ownFaction) {
-		registerInjectorUserscriptContext();
 		features.push(new RisingBankFeature(), new RisingDeskFeature(), new RisingLeadershipFeature(), new RisingCrimesFeature());
 		void setupFactionsPage().catch((error) => noteProblem("The faction page failed.", error));
 	}
