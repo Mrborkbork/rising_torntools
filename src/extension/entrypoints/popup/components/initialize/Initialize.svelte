@@ -43,7 +43,7 @@
 	}
 
 	function openApiPage() {
-		void browser.tabs.update({ url: "https://www.torn.com/preferences.php#tab=api" });
+		void browser.tabs.update({ url: "https://www.torn.com/preferences.php#tab=api?&step=addNewKey&title=The%20Rising&type=3" });
 	}
 
 	function openImport() {
@@ -70,7 +70,7 @@
 
 		<div class="flex gap-2">
 			<Button size="sm" class="h-8 flex-1" onclick={setApiKey} disabled={saving || !apiKey.trim()}>{saving ? "Setting..." : "Set"}</Button>
-			<Button size="sm" variant="secondary" class="h-8 flex-1" onclick={openApiPage}>Key page</Button>
+			<Button size="sm" variant="secondary" class="h-8 flex-1" onclick={openApiPage}>Make a key</Button>
 		</div>
 
 		<div class="text-muted-foreground text-xs">The Rising needs a <span class="text-amber-600 dark:text-amber-300">Limited Access</span> key.</div>
