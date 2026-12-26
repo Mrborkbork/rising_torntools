@@ -1,6 +1,6 @@
 import { hasAPIData } from "@common/utilities/connections/api";
 import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement, requireSidebar } from "@common/utilities/dom/requires";
+import { requireElement, requireElementOptionally, requireSidebar } from "@common/utilities/dom/requires";
 import { formatNumber } from "@common/utilities/formatting";
 import { settings, userdata } from "@common/utilities/storage/database";
 import { isPageWithSidebar } from "@common/utilities/torn";
@@ -15,16 +15,21 @@ async function addJobPointsTooltip() {
 }
 
 async function tooltipListener() {
-	const jobId = userdata.job?.type === "job" ? userdata.job.name.toLowerCase() : userdata.job!.type_id;
+	// They may have left it since the page loaded.
+	if (!userdata.job) return;
+
+	const jobId = userdata.job.type === "job" ? userdata.job.name.toLowerCase() : userdata.job.type_id;
 	const allJobPoints = getAllJobPoints();
 
 	const jobPoints = jobId in allJobPoints ? allJobPoints[jobId] : 0;
 
 	await sleep(200); // Tooltip transition duration from one icon's tooltip information to another icon's tooltip information
 
-	const tooltipEl = await requireElement("body > div[id][data-floating-ui-portal] [class*='tooltip__']");
+	// The pointer may have moved on: then there is no tooltip, an empty one, or one of another icon.
+	const tooltipEl = await requireElementOptionally("body > div[id][data-floating-ui-portal] [class*='tooltip__']");
+	const tooltipBodyEl = tooltipEl ? findElement("p", tooltipEl, true) : null;
+	if (!tooltipBodyEl) return;
 
-	const tooltipBodyEl = findElement("p", tooltipEl);
 	const tooltipBodyText = tooltipBodyEl.textContent;
 
 	// Race condition
