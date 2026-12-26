@@ -11,6 +11,7 @@ import RisingBoxFeature, { allowBoxAnywhere } from "@features/rising-box/rising-
 import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
+import RisingEventsFeature from "@features/rising-events/rising-events";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMemberFeature from "@features/rising-member/rising-member";
@@ -55,7 +56,7 @@ async function start() {
 	registerInjectorUserscriptContext();
 	allowBoxAnywhere();
 	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature()];
-	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature());
+	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature(), new RisingEventsFeature());
 	if (page === "profiles") features.push(new RisingMemberFeature());
 	if (page === "travel") {
 		features.push(new RisingFlightFeature());

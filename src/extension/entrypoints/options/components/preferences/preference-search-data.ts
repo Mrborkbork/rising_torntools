@@ -537,6 +537,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		section: "travel",
 		keywords: ["oc", "fly"],
 	},
+	{
+		path: "settings.pages.rising.events",
+		label: "The Rising: Coming up in the sidebar",
+		group: "qol",
+		section: "faction",
+		keywords: ["events", "chain", "war", "calendar"],
+	},
 	{ path: "settings.pages.faction.idBesideFactionName", label: "Reformat faction names as FACTIONNAME [ID]", group: "qol", section: "faction" },
 	{ path: "settings.pages.faction.clickableBalances", label: "Clickable balances", group: "qol", section: "faction" },
 	{ path: "settings.pages.faction.balanceWarning", label: "Balance warning", group: "qol", section: "faction" },

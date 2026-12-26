@@ -13,6 +13,7 @@ export type SitePath =
 	| "crime"
 	| "attention"
 	| "roster"
+	| "events"
 	| "problem"
 	| `member?id=${number}`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -20,6 +21,18 @@ export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string }
 export interface LiveState {
 	chain: { title: string; hits: number | null; maxLength: number | null; timeout: number | null; checkedAt: string | null; startsAt: string | null } | null;
 	war: { enemy: string; ours: number; theirs: number; target: number | null; startsAt: string; live: boolean } | null;
+}
+
+export interface ComingUp {
+	id: string;
+	kind: "shift" | "chain" | "event" | "war" | "raffle" | "torn" | "crime" | "giveaway" | "game";
+	title: string;
+	start: string;
+	/** Null for something that happens at one moment, and for a war with no end yet. */
+	end: string | null;
+	/** Theirs to turn up for. */
+	yours: boolean;
+	href: string;
 }
 
 export interface ChatMember {

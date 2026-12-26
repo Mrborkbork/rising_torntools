@@ -224,6 +224,7 @@ import RisingBoxFeature from "@features/rising-box/rising-box";
 import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
+import RisingEventsFeature from "@features/rising-events/rising-events";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMemberFeature from "@features/rising-member/rising-member";
@@ -316,6 +317,7 @@ export async function scriptManager() {
 	if (!isRecaptcha(page)) {
 		FEATURE_MANAGER.registerFeature(new RisingBarFeature());
 		FEATURE_MANAGER.registerFeature(new RisingBoxFeature());
+		FEATURE_MANAGER.registerFeature(new RisingEventsFeature());
 		FEATURE_MANAGER.registerFeature(new RisingReviveFeature());
 		FEATURE_MANAGER.registerFeature(new RisingChatFeature());
 		FEATURE_MANAGER.registerFeature(new PointsValueFeature());

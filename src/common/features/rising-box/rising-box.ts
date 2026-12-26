@@ -33,6 +33,27 @@ export function allowBoxAnywhere() {
 	anywhere = true;
 }
 
+export const allowedAnywhere = () => anywhere;
+
+/** Where our boxes go: in the sidebar, or on top of the page on a phone. Under the box with the given id, if that is there already. */
+export async function boxPlace(under?: string) {
+	const { hasSidebar } = await checkDevice();
+	const page = anywhere && !hasSidebar ? await requireContent() : null;
+	if (!page) await requireSidebar();
+
+	const above = under ? findElement(`#${under}`, true) : null;
+	if (page) return { spacer: true, ...(above ? { previousElement: above } : { nextElement: page.firstElementChild! }) };
+	return {
+		applyRounding: false,
+		contentBackground: false,
+		compact: true,
+		previousElement:
+			above ??
+			findParent(findElementWithText("h2", "Information", true), { partialClass: "sidebar-block_" }) ??
+			findElement("#sidebar [class*='accountLinksWrap___']"),
+	};
+}
+
 /** Who needs a revive, for members who said they can give one. */
 async function buildRevives(): Promise<HTMLElement[]> {
 	const answer = await getRevives();
@@ -108,24 +129,10 @@ function buildReport() {
 }
 
 async function showBox() {
-	// Phones have no sidebar, so the box goes on top of the page there.
-	const { hasSidebar } = await checkDevice();
-	const page = anywhere && !hasSidebar ? await requireContent() : null;
-	if (!page) await requireSidebar();
-
-	const { content } = createContainer("The Rising", {
-		id: "risingBox",
-		...(page
-			? { nextElement: page.firstElementChild!, spacer: true }
-			: {
-					applyRounding: false,
-					contentBackground: false,
-					compact: true,
-					previousElement:
-						findParent(findElementWithText("h2", "Information", true), { partialClass: "sidebar-block_" }) ??
-						findElement("#sidebar [class*='accountLinksWrap___']"),
-				}),
-	});
+	const { container, content } = createContainer("The Rising", { id: "risingBox", ...(await boxPlace()) });
+	// What needs doing comes before what is coming up, whichever was ready first.
+	const events = findElement("#risingEvents", true);
+	if (events) container.after(events);
 
 	const needs = elementBuilder({ type: "div", children: [elementBuilder({ type: "p", class: styles.quiet, text: "Loading…" })] });
 	const hitButton: HTMLButtonElement = elementBuilder({

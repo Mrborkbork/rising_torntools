@@ -210,6 +210,7 @@ export const DEFAULT_STORAGE = {
 				chatAlerts: new DefaultSetting("boolean", true),
 				chatNew: new DefaultSetting("boolean", true),
 				chatLeaders: new DefaultSetting("boolean", true),
+				events: new DefaultSetting("boolean", true),
 				flightWarning: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
