@@ -1,4 +1,5 @@
 import { isInternalFaction, setupFactionsPage } from "@common/pages/factions-page";
+import { setupTravelHomePage } from "@common/pages/travel-home-page";
 import { FEATURE_MANAGER } from "@common/utilities/context";
 import { requireDOMContentLoaded } from "@common/utilities/dom/requires";
 import { getPage } from "@common/utilities/torn";
@@ -10,6 +11,7 @@ import RisingBoxFeature, { allowBoxAnywhere } from "@features/rising-box/rising-
 import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
+import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
@@ -55,6 +57,10 @@ async function start() {
 	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature()];
 	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature());
 	if (page === "profiles") features.push(new RisingMemberFeature());
+	if (page === "travel") {
+		features.push(new RisingFlightFeature());
+		void setupTravelHomePage().catch((error) => noteProblem("The travel page failed.", error));
+	}
 	if (ownFaction) {
 		features.push(new RisingBankFeature(), new RisingDeskFeature(), new RisingLeadershipFeature(), new RisingCrimesFeature());
 		void setupFactionsPage().catch((error) => noteProblem("The faction page failed.", error));

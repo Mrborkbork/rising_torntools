@@ -55,6 +55,13 @@ export function messageId(...parts: (string | number | null)[]): number {
 /** Torn's own clock. Torn already writes the day above the messages. */
 export const tornTime = (at: number): string => new Date(at).toISOString().slice(11, 16);
 
+export function duration(millis: number): string {
+	const minutes = Math.max(1, Math.round(millis / MINUTE));
+	if (minutes < 60) return `${minutes}m`;
+	const hours = Math.floor(minutes / 60);
+	return hours < 24 ? `${hours}h ${minutes % 60}m` : `${Math.floor(hours / 24)}d ${hours % 24}h`;
+}
+
 export function ago(at: number, now: number): string {
 	const minutes = Math.max(0, Math.floor((now - at) / MINUTE));
 	if (minutes < 1) return "just now";

@@ -11,14 +11,17 @@ import {
 	SELECTOR_CHAT_V3__MESSAGE_SENDER,
 	SELECTOR_CHAT_V3__SEND_BUTTON,
 } from "@common/utilities/dom/selectors/chat-selectors";
+import { formatNumber } from "@common/utilities/formatting";
 import { localdata, settings } from "@common/utilities/storage/database";
 import { is2FACheckPage } from "@common/utilities/torn";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import { Feature } from "@features/feature";
+import { tornClock } from "@features/rising-flight/flight-advice";
 import { RISING_HOST } from "@features/rising-shared/site";
 import type { ChatMember, ChatRoster } from "@features/rising-shared/site";
-import { attackUrl, getChatRoster, postBank, postRevive, profileUrl, takeTarget } from "@features/rising-shared/site-client";
-import { ago, byPresence, mentions, messageId, placeOf, presenceOf, suggest, tornTime, typedMention } from "./chat-members";
+import { attackUrl, getBank, getChatRoster, getCrimeSlots, postBank, postRevive, profileUrl, takeTarget } from "@features/rising-shared/site-client";
+import { catchUp, firstNew } from "./chat-catch-up";
+import { ago, byPresence, duration, mentions, messageId, placeOf, presenceOf, suggest, tornTime, typedMention } from "./chat-members";
 import type { Presence } from "./chat-members";
 import { readBankRequest, readShortcut, SHORTCUTS } from "./chat-shortcuts";
 import styles from "./rising-chat.module.css";
@@ -39,6 +42,7 @@ interface Mention {
 interface Strip {
 	element: HTMLElement;
 	count: HTMLButtonElement;
+	fresh: HTMLButtonElement;
 	mentions: HTMLElement;
 	mentionText: HTMLElement;
 	found: Mention[];
@@ -63,7 +67,14 @@ const listening = new WeakSet<HTMLElement>();
 let sending = false;
 
 const wanted = () => settings.pages.rising;
-const needsRoster = () => wanted().chatStatus || wanted().chatMembers || wanted().chatMentions || wanted().chatNotice || wanted().chatReply;
+const needsRoster = () =>
+	wanted().chatStatus ||
+	wanted().chatMembers ||
+	wanted().chatMentions ||
+	wanted().chatNotice ||
+	wanted().chatReply ||
+	wanted().chatShortcuts ||
+	wanted().chatLeaders;
 
 function setMark(element: HTMLElement, name: string, value: string | null) {
 	if (value === null) {
@@ -109,9 +120,10 @@ function refresh() {
 		const everyone = new Map(people().map((person) => [person.id, person]));
 		for (const { sender, senderId } of messages) if (sender) markSender(sender, senderId === null ? undefined : everyone.get(senderId));
 
-		const strip = needsRoster() || wanted().chatShortcuts ? addStrip(chat) : null;
+		const strip = needsRoster() || wanted().chatNew ? addStrip(chat) : null;
 		if (strip) {
 			drawNotice(strip);
+			if (wanted().chatNew) markNew(chat, strip, messages);
 			if (wanted().chatMentions) findMentions(chat, strip, messages);
 			drawStrip(strip);
 		}
@@ -170,8 +182,46 @@ function markSender(sender: HTMLAnchorElement, person: Person | undefined) {
 	const shown = wanted().chatStatus ? person : undefined;
 	setMark(sender, "risingPresence", shown?.presence ?? null);
 	setMark(sender, "risingPlace", shown ? placeOf(shown.state) : null);
+	setMark(sender, "risingLeader", wanted().chatLeaders && person?.leader ? "" : null);
 	const title = shown ? describe(shown) : "";
 	if (sender.title !== title) sender.title = title;
+}
+
+// ---------- New since they left ----------
+
+function markNew(chat: HTMLElement, strip: Strip, messages: Message[]) {
+	const timed = messages.filter(({ time }) => time !== null).sort((a, b) => a.time! - b.time!);
+	const state = localdata.risingChatRead;
+	const next = document.hidden ? state : catchUp(state, timed.at(-1)?.time ?? 0, Date.now());
+	if (next !== state) {
+		// Straight away too, as the next refresh can come before the saving is done.
+		localdata.risingChatRead = next;
+		void ttStorage.change({ localdata: { risingChatRead: next } });
+	}
+
+	const scroller = findElement(SELECTOR_CHAT_V3__BOX_SCROLLER, chat);
+	const first = firstNew(
+		timed.map(({ time }) => time),
+		next.mark,
+		scroller.scrollTop < 5,
+	);
+	for (const { element } of messages) setMark(element, "risingNew", timed[first]?.element === element ? "" : null);
+	strip.fresh.hidden = !next.mark || first !== -1;
+}
+
+/** Torn only has the messages around the ones in view on the page, so this climbs until the line turns up. */
+function jumpToNew(chat: HTMLElement) {
+	const scroller = findElement(SELECTOR_CHAT_V3__BOX_SCROLLER, chat);
+	let steps = 60;
+	const climb = () => {
+		refresh();
+		const line = findElement("[data-rising-new]", chat, true);
+		if (line) return line.scrollIntoView({ block: "center" });
+		if (scroller.scrollTop < 5 || !chat.isConnected || !steps--) return;
+		scroller.scrollTop -= scroller.clientHeight * 0.8;
+		setTimeout(climb, 120);
+	};
+	climb();
 }
 
 // ---------- Mentions ----------
@@ -248,6 +298,8 @@ function addStrip(chat: HTMLElement): Strip | null {
 		attributes: { type: "button", "aria-expanded": "false" },
 		events: { click: () => showMembers(count, findElement<HTMLTextAreaElement>("textarea", chat, true)) },
 	});
+	const fresh = button("New ↑", "Go to the first message since you left", () => jumpToNew(chat));
+	fresh.hidden = true;
 	const mentionText = elementBuilder({ type: "span", attributes: { role: "status" } });
 	const mentionBar = elementBuilder({
 		type: "div",
@@ -260,13 +312,14 @@ function addStrip(chat: HTMLElement): Strip | null {
 		],
 	});
 	const status = elementBuilder({ type: "p", class: styles.status, attributes: { role: "status" } });
-	const row = elementBuilder({ type: "div", class: styles.strip, children: [count, mentionBar] });
+	const row = elementBuilder({ type: "div", class: styles.strip, children: [count, fresh, mentionBar] });
 	const element = elementBuilder({ type: "div", class: "tt-rising-chat", children: [status, row] });
 	const notice = elementBuilder({ type: "div", class: ["tt-rising-notice", styles.notice] });
 	status.hidden = notice.hidden = true;
 	const strip: Strip = {
 		element,
 		count,
+		fresh,
 		mentions: mentionBar,
 		mentionText,
 		found: existing?.found ?? [],
@@ -297,7 +350,7 @@ function drawStrip(strip: Strip) {
 	strip.mentions.hidden = amount === 0;
 	const place = strip.current < amount ? `${strip.current + 1} of ${amount}` : amount === 1 ? "1 mention" : `${amount} mentions`;
 	setText(strip.mentionText, place);
-	strip.row.hidden = strip.count.hidden && strip.mentions.hidden;
+	strip.row.hidden = strip.count.hidden && strip.mentions.hidden && strip.fresh.hidden;
 }
 
 function drawNotice(strip: Strip) {
@@ -384,6 +437,7 @@ function personRow(person: Person, type: "a" | "div", detail: string) {
 	});
 	setMark(row, "risingPresence", person.presence);
 	setMark(row, "risingPlace", placeOf(person.state));
+	setMark(row, "risingLeader", wanted().chatLeaders && person.leader ? "" : null);
 	return row;
 }
 
@@ -552,7 +606,8 @@ function runShortcuts(chat: HTMLElement, input: HTMLTextAreaElement) {
 async function run(strip: Strip, input: HTMLTextAreaElement, name: (typeof SHORTCUTS)[number]["name"], rest: string) {
 	const typed = input.value;
 	sending = true;
-	const done = await { bank: askBank, revive: askRevive, hit: openTarget }[name](strip, rest).finally(() => (sending = false));
+	const actions = { bank: askBank, revive: askRevive, hit: openTarget, balance: tellBalance, oc: tellCrime, who: tellWho };
+	const done = await actions[name](strip, rest).finally(() => (sending = false));
 	// They may have started on something else meanwhile.
 	if (done && input.value === typed) typeInto(input, "", 0);
 }
@@ -609,6 +664,66 @@ async function openTarget(strip: Strip): Promise<boolean> {
 
 	say(strip, answer.ok ? "No free targets. They're all in hospital, taken or too strong right now." : answer.error);
 	return answer.ok;
+}
+
+async function tellBalance(strip: Strip): Promise<boolean> {
+	say(strip, "Checking…");
+	const answer = await getBank();
+	if (!answer.ok) say(strip, answer.error);
+	else {
+		const { balance, pending } = answer.data;
+		const asked = pending.length ? ` Waiting: ${pending.map(({ text }) => text).join(", ")}.` : "";
+		say(
+			strip,
+			(balance === null ? "The faction site doesn't know your balance yet." : `You have ${formatNumber(balance, { currency: true })} in the vault.`) +
+				asked,
+		);
+	}
+	return answer.ok;
+}
+
+async function tellCrime(strip: Strip): Promise<boolean> {
+	say(strip, "Checking…");
+	const answer = await getCrimeSlots();
+	if (!answer.ok) {
+		say(strip, answer.error);
+		return false;
+	}
+
+	const { mine, openSlots } = answer.data;
+	if (!mine) say(strip, `You're not in a crime. ${openSlots === 1 ? "1 slot is" : `${openSlots || "No"} slots are`} open.`);
+	else {
+		const now = Date.now();
+		const ready = mine.readyAt ? Date.parse(mine.readyAt) : null;
+		const when =
+			ready === null
+				? "No time yet."
+				: ready <= now
+					? "It's ready now."
+					: `${mine.open ? `${mine.open} ${mine.open === 1 ? "slot is" : "slots are"} still open, so ${tornClock(ready, now)} at the earliest` : `Ready at ${tornClock(ready, now)}`}, in ${duration(ready - now)}.`;
+		say(strip, `${mine.position} in ${mine.crime} (level ${mine.level}). ${when}`);
+	}
+	return true;
+}
+
+async function tellWho(strip: Strip): Promise<boolean> {
+	if (!roster) {
+		say(strip, trouble ?? "The member list is still loading. Try again in a moment.");
+		return false;
+	}
+
+	const here = people()
+		.filter(({ id, presence, state }) => id !== roster!.you && presence === "online" && placeOf(state) === null)
+		.sort(byPresence)
+		.map(({ name }) => name);
+	const checked = roster.checkedAt ? ` Checked ${ago(Date.parse(roster.checkedAt), Date.now())}.` : "";
+	say(
+		strip,
+		here.length
+			? `${here.length} online and free: ${here.slice(0, 25).join(", ")}${here.length > 25 ? ` and ${here.length - 25} more` : ""}.${checked}`
+			: `Nobody else is online and free right now.${checked}`,
+	);
+	return true;
 }
 
 // ---------- Reply button ----------
@@ -673,7 +788,7 @@ export default class RisingChatFeature extends Feature {
 	}
 
 	override isEnabled() {
-		return needsRoster() || settings.pages.rising.chatTimes || settings.pages.rising.chatShortcuts;
+		return needsRoster() || settings.pages.rising.chatTimes || settings.pages.rising.chatNew || settings.pages.rising.chatShortcuts;
 	}
 
 	override async execute() {

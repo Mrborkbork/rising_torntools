@@ -9,6 +9,7 @@
 <div class="space-y-2">
 	<PreferenceSectionCard title="Travel">
 		<PreferenceSettingGroup>
+			<StorageSwitch path="settings.pages.rising.flightWarning" label="Warn before flights that make you late for your organised crime" />
 			<StorageSwitch path="settings.pages.travel.computer" label="Show a computer link while flying or abroad" />
 			<StorageSwitch
 				path="settings.pages.travel.table"

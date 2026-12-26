@@ -1,0 +1,27 @@
+.advice {
+	margin: 0 0 10px;
+	padding: 10px 12px;
+	border-left: 4px solid var(--rising-flight);
+	border-radius: 5px;
+	background: #241814;
+	color: #f3eadf;
+	font:
+		14px/20px Arial,
+		sans-serif;
+
+	&[data-level="late"] {
+		--rising-flight: #ff5a4a;
+
+		background: #6b1712;
+		color: #fff;
+		font-weight: bold;
+	}
+
+	&[data-level="close"] {
+		--rising-flight: #f0b13c;
+	}
+
+	&[data-level="fine"] {
+		--rising-flight: #7cc94a;
+	}
+}

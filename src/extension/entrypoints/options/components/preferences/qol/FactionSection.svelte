@@ -91,8 +91,14 @@
 				description="A desktop notification when someone says your name while you are elsewhere."
 			/>
 			<StorageSwitch path="settings.pages.rising.chatReply" label="Reply button" description="Shows on a message when you point at it." />
-			<StorageSwitch path="settings.pages.rising.chatShortcuts" label="Shortcuts" description="Type /bank 5m, /revive or /hit instead of a message." />
+			<StorageSwitch
+				path="settings.pages.rising.chatShortcuts"
+				label="Shortcuts"
+				description="Type / to see them: /bank, /revive, /hit, /balance, /oc and /who."
+			/>
 			<StorageSwitch path="settings.pages.rising.chatNotice" label="Pinned notice" description="From leadership, at the top of the chat." />
+			<StorageSwitch path="settings.pages.rising.chatNew" label="New since you left" description="A line above the first message you haven't seen." />
+			<StorageSwitch path="settings.pages.rising.chatLeaders" label="Leaders in gold" description="So their messages stand out." />
 			<StorageSwitch path="settings.pages.rising.chatMembers" label="Member list" description="Opens from the number online, above the text box." />
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>

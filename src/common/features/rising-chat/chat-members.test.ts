@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ago, mentions, messageId, placeOf, presenceOf, suggest, tornTime, typedMention } from "./chat-members";
+import { ago, duration, mentions, messageId, placeOf, presenceOf, suggest, tornTime, typedMention } from "./chat-members";
 
 const NOW = Date.UTC(2026, 11, 25, 18, 30);
 const member = { id: 1, name: "Merlin", position: null, status: "Offline" as const, seen: null, state: "Okay", about: null };
@@ -39,6 +39,7 @@ describe("faction chat", () => {
 		expect(messageId(1, "a", "hi")).not.toBe(messageId(2, "a", "hi"));
 	});
 	test("writes times the short way", () => {
+		expect([0.2, 59, 200, 60 * 50].map((minutes) => duration(minutes * 60_000))).toEqual(["1m", "59m", "3h 20m", "2d 2h"]);
 		expect(tornTime(NOW - 60_000)).toBe("18:29");
 		expect([0, 5, 125, 60 * 50].map((minutes) => ago(NOW - minutes * 60_000, NOW))).toEqual(["just now", "5m ago", "2h ago", "2d ago"]);
 	});

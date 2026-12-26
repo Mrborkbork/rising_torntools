@@ -30,6 +30,8 @@ export interface ChatMember {
 	seen: string | null;
 	state: string;
 	about: string | null;
+	/** Helps run the faction. */
+	leader?: boolean;
 }
 
 export interface ChatRoster {
@@ -100,6 +102,8 @@ export interface ReviveBox {
 export interface CrimeSlots {
 	/** The crime the member is already in. */
 	current: string | null;
+	/** That crime, and the soonest it can run. */
+	mine?: { crime: string; level: number; position: string; open: number; readyAt: string | null } | null;
 	openSlots: number;
 	slots: { crimeId: number; crime: string; level: number; position: string; rate: number; exact: boolean; runs: number }[];
 }

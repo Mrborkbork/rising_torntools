@@ -2,6 +2,9 @@ export const SHORTCUTS = [
 	{ name: "bank", example: "/bank 5m", about: "Ask the bank for money" },
 	{ name: "revive", example: "/revive", about: "Ask our revivers" },
 	{ name: "hit", example: "/hit", about: "Open the best free target" },
+	{ name: "balance", example: "/balance", about: "Your money in the vault" },
+	{ name: "oc", example: "/oc", about: "Your crime and when it's ready" },
+	{ name: "who", example: "/who", about: "Who's here and ready to hit" },
 ] as const;
 
 export interface Shortcut {

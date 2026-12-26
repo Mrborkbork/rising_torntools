@@ -72,6 +72,44 @@
 	background: rgb(214 169 79 / 18%);
 }
 
+/* Gold on Torn's dark chat, bronze on the light one. */
+[data-rising-leader] {
+	color: #7a5200 !important;
+
+	:global(body.dark-mode) & {
+		color: #e6bc62 !important;
+	}
+}
+
+/* Sits on the edge above the message, so nothing moves. */
+[data-rising-new] {
+	position: relative;
+	box-shadow: 0 -2px #d6a94f;
+
+	&::before {
+		content: "New since you left";
+		position: absolute;
+		z-index: 1;
+		top: -12px;
+		left: 50%;
+		padding: 0 8px;
+		border-radius: 8px;
+		background: #d6a94f;
+		color: #1c120e;
+		font:
+			bold 10px/16px Arial,
+			sans-serif;
+		white-space: nowrap;
+		transform: translateX(-50%);
+	}
+}
+
+[data-rising-new][data-rising-mention] {
+	box-shadow:
+		0 -2px #d6a94f,
+		inset 3px 0 #d6a94f;
+}
+
 .strip {
 	display: flex;
 	align-items: center;
@@ -89,6 +127,7 @@
 	}
 
 	button {
+		white-space: nowrap;
 		padding: 0 4px;
 		border: 0;
 		background: none;
@@ -211,6 +250,10 @@
 }
 
 .person {
+	&[data-rising-leader] {
+		color: #e6bc62 !important;
+	}
+
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
