@@ -1,5 +1,6 @@
 import { createContainer } from "@common/utilities/dom/containers";
 import { checkDevice, elementBuilder } from "@common/utilities/dom/dom";
+import { findElement } from "@common/utilities/dom/find-elements";
 import { settings } from "@common/utilities/storage/database";
 import { isPageWithSidebar } from "@common/utilities/torn";
 import { TO_MILLIS } from "@common/utilities/utilities";
@@ -39,8 +40,9 @@ function draw(list: HTMLElement, answer: SiteAnswer<{ events: ComingUp[] }>) {
 }
 
 async function showEvents() {
-	const place = await boxPlace("risingBox");
-	const { content } = createContainer("Coming up", { id: "risingEvents", ...place });
+	const { container, content } = createContainer("Coming up", { id: "risingEvents", ...(await boxPlace()) });
+	// Under what needs doing. When that box comes later, it moves this one down itself.
+	findElement("#risingBox", true)?.after(container);
 	const list = elementBuilder({ type: "div", class: styles.events, children: [elementBuilder({ type: "p", text: "Loading…" })] });
 	content.appendChild(list);
 

@@ -35,20 +35,18 @@ export function allowBoxAnywhere() {
 
 export const allowedAnywhere = () => anywhere;
 
-/** Where our boxes go: in the sidebar, or on top of the page on a phone. Under the box with the given id, if that is there already. */
-export async function boxPlace(under?: string) {
+/** Where our boxes go: in the sidebar, or on top of the page on a phone. */
+export async function boxPlace() {
 	const { hasSidebar } = await checkDevice();
 	const page = anywhere && !hasSidebar ? await requireContent() : null;
 	if (!page) await requireSidebar();
 
-	const above = under ? findElement(`#${under}`, true) : null;
-	if (page) return { spacer: true, ...(above ? { previousElement: above } : { nextElement: page.firstElementChild! }) };
+	if (page) return { spacer: true, nextElement: page.firstElementChild! };
 	return {
 		applyRounding: false,
 		contentBackground: false,
 		compact: true,
 		previousElement:
-			above ??
 			findParent(findElementWithText("h2", "Information", true), { partialClass: "sidebar-block_" }) ??
 			findElement("#sidebar [class*='accountLinksWrap___']"),
 	};
