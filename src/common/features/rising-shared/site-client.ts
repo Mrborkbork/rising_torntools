@@ -17,8 +17,9 @@ export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswe
 export const getMemberFile = (id: number) =>
 	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;
 export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
-const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
+export const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 
+export const attackUrl = (id: number) => `https://www.torn.com/page.php?sid=attack&user2ID=${id}`;
 export const siteUrl = (path: string) => `${RISING_SITE}${path}`;
 
 /** Asks the faction site for the best free chain target and opens the attack page. Only ever called from the member's own click. */
@@ -30,7 +31,7 @@ export async function hitNext(button: HTMLButtonElement): Promise<void> {
 	const answer = await takeTarget();
 	if (answer.ok && answer.data.target) {
 		button.textContent = `Opening ${answer.data.target.name}`;
-		location.href = `https://www.torn.com/page.php?sid=attack&user2ID=${answer.data.target.id}`;
+		location.href = attackUrl(answer.data.target.id);
 		return;
 	}
 

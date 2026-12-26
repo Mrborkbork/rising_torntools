@@ -102,6 +102,74 @@
 	}
 }
 
+.status {
+	margin: 0;
+	padding: 4px 6px;
+	background: #241814;
+	color: #f3eadf;
+	font:
+		12px/16px Arial,
+		sans-serif;
+	overflow-wrap: anywhere;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+/* Last in the chat's column, shown first: Torn and other tools find the parts of the chat by their order. */
+.notice {
+	display: flex;
+	order: -1;
+	flex: none;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 5px 4px 5px 8px;
+	border-left: 3px solid #d6a94f;
+	background: #4a2f22;
+	color: #f3eadf;
+	font:
+		bold 12px/16px Arial,
+		sans-serif;
+
+	&[hidden] {
+		display: none;
+	}
+
+	span {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	button {
+		min-width: 24px;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+}
+
+.reply {
+	position: fixed;
+	z-index: 1000000;
+	padding: 2px 8px;
+	border: 0;
+	border-radius: 9px;
+	background: #d6a94f;
+	color: #1c120e;
+	font:
+		bold 11px/14px Arial,
+		sans-serif;
+	cursor: pointer;
+
+	@media (pointer: coarse) {
+		padding: 7px 12px;
+	}
+}
+
 .mentions {
 	display: flex;
 	align-items: center;

@@ -52,12 +52,8 @@ export function messageId(...parts: (string | number | null)[]): number {
 	return hash;
 }
 
-/** Torn's own clock: the time today, with the day in front for anything older. */
-export function tornTime(at: number, now: number): string {
-	const date = new Date(at).toISOString();
-	const time = date.slice(11, 16);
-	return date.slice(0, 10) === new Date(now).toISOString().slice(0, 10) ? time : `${Number(date.slice(8, 10))}/${Number(date.slice(5, 7))} ${time}`;
-}
+/** Torn's own clock. Torn already writes the day above the messages. */
+export const tornTime = (at: number): string => new Date(at).toISOString().slice(11, 16);
 
 export function ago(at: number, now: number): string {
 	const minutes = Math.max(0, Math.floor((now - at) / MINUTE));

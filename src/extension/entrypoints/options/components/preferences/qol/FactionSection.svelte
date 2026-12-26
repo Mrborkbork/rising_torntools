@@ -85,6 +85,14 @@
 				label="Mentions"
 				description="Suggests names when you type @, and tells you when someone says yours."
 			/>
+			<StorageSwitch
+				path="settings.pages.rising.chatAlerts"
+				label="Mention alerts"
+				description="A desktop notification when someone says your name while you are elsewhere."
+			/>
+			<StorageSwitch path="settings.pages.rising.chatReply" label="Reply button" description="Shows on a message when you point at it." />
+			<StorageSwitch path="settings.pages.rising.chatShortcuts" label="Shortcuts" description="Type /bank 5m, /revive or /hit instead of a message." />
+			<StorageSwitch path="settings.pages.rising.chatNotice" label="Pinned notice" description="From leadership, at the top of the chat." />
 			<StorageSwitch path="settings.pages.rising.chatMembers" label="Member list" description="Opens from the number online, above the text box." />
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>

@@ -37,6 +37,8 @@ export interface ChatRoster {
 	/** When the faction site last checked everyone's status. */
 	checkedAt: string | null;
 	members: ChatMember[];
+	/** The line leadership pinned to the chat. */
+	notice?: { id: number; text: string; by: string | null } | null;
 }
 
 export interface Need {
@@ -125,6 +127,8 @@ export interface RisingHost {
 	copy(text: string): Promise<void>;
 	/** A line for the Rising box when the player has to update by hand. */
 	updateNotice(): Promise<{ text: string; action: string } | null>;
+	/** Tells the player they were mentioned, unless another tab says they have seen it. Does nothing where alerts aren't possible. */
+	mention(mention: { id: number; text: string; seen: boolean }): void;
 	/** Named in problem reports. */
 	device(): string;
 }

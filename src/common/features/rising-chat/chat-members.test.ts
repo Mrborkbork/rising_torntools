@@ -39,8 +39,7 @@ describe("faction chat", () => {
 		expect(messageId(1, "a", "hi")).not.toBe(messageId(2, "a", "hi"));
 	});
 	test("writes times the short way", () => {
-		expect(tornTime(NOW - 60_000, NOW)).toBe("18:29");
-		expect(tornTime(Date.UTC(2026, 11, 24, 9, 5), NOW)).toBe("24/12 09:05");
+		expect(tornTime(NOW - 60_000)).toBe("18:29");
 		expect([0, 5, 125, 60 * 50].map((minutes) => ago(NOW - minutes * 60_000, NOW))).toEqual(["just now", "5m ago", "2h ago", "2d ago"]);
 	});
 });

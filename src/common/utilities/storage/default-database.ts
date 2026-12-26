@@ -204,6 +204,10 @@ export const DEFAULT_STORAGE = {
 				chatTimes: new DefaultSetting("boolean", true),
 				chatMentions: new DefaultSetting("boolean", true),
 				chatMembers: new DefaultSetting("boolean", true),
+				chatNotice: new DefaultSetting("boolean", true),
+				chatShortcuts: new DefaultSetting("boolean", true),
+				chatReply: new DefaultSetting("boolean", true),
+				chatAlerts: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),
@@ -983,6 +987,7 @@ export const DEFAULT_STORAGE = {
 		popup: {
 			calculatorItems: new DefaultSetting<{ id: string; amount: number }[]>("array", []),
 		},
+		risingNoticeHidden: new DefaultSetting("number", 0),
 		risingChatDismissed: new DefaultSetting<number[]>("array", []),
 		chatResize: new DefaultSetting<StoredResizableChats>("object", {}),
 		feedHidden: new DefaultSetting<StoredHiddenFeeds>("object", {}),

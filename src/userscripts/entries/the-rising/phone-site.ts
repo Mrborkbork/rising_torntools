@@ -2,7 +2,7 @@ import type { RisingHost, SiteAnswer, SitePath } from "@features/rising-shared/s
 import { RISING_SITE } from "@features/rising-shared/site";
 import { isPDA } from "@userscripts/utils/script-utils";
 
-export const RISING_PHONE_RELEASE = 6;
+export const RISING_PHONE_RELEASE = 7;
 const LINK_KEY = "rising_link";
 const TIMEOUT = 15_000;
 
@@ -91,5 +91,7 @@ export const PhoneHost: RisingHost = {
 			? { text: "A new version of this script is ready. Open it in Torn PDA's user scripts and press Check for Update", action: "How to update" }
 			: null;
 	},
+	// Torn PDA stops the page as soon as you leave it, so there is never anything to alert about.
+	mention: () => undefined,
 	device: () => (isPDA() ? "Torn PDA" : "Userscript"),
 };

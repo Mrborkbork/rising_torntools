@@ -6,7 +6,7 @@ const metadata: UserscriptMetadata = {
 	name: "The Rising",
 	description: "The Rising's faction tools for Torn PDA. Members only. A modified part of TornTools, not made or supported by its team.",
 	// The first number is the release: keep it equal to RISING_PHONE_RELEASE. Torn PDA only reads versions of exactly three numbers.
-	version: "6.0.0",
+	version: "7.0.0",
 	// Torn PDA doesn't know wildcards in the middle: "*.torn.com" would never match there.
 	matches: ["https://www.torn.com/*"],
 	runAt: "document-end",

@@ -19,11 +19,12 @@ import type { RuntimeInformation, RuntimeStorage, TTWindow } from "@common/utili
 import { executeScript } from "@common/utilities/dom/dom";
 import type { ScriptInjector } from "@common/utilities/dom/injecting/script-injector";
 import { torndata } from "@common/utilities/storage/database";
-import { SCRIPT_TYPE } from "@common/utilities/utilities";
+import { noop, SCRIPT_TYPE } from "@common/utilities/utilities";
 import { setRisingHost } from "@features/rising-shared/site";
 import type { RisingHost } from "@features/rising-shared/site";
 import { browser } from "wxt/browser";
 import { getMembershipLink, needsManualUpdate } from "@/membership/membership-storage";
+import { MENTION_MESSAGE } from "@/membership/mention-message";
 import { ExtensionEventHandler } from "@/runtime/extension-event-handler";
 import { ExtensionFeatureManager } from "@/runtime/extension-feature-manager";
 import { ExtensionInformationRetriever } from "@/runtime/extension-information-retriever";
@@ -60,6 +61,8 @@ const ExtensionRisingHost: RisingHost = {
 	copy: (text) => navigator.clipboard.writeText(text),
 	updateNotice: async () =>
 		needsManualUpdate(await getMembershipLink()) ? { text: "A new version of this extension is ready", action: "Download it" } : null,
+	// Not through the background service: only a plain message says which tab to go back to.
+	mention: ({ id, text, seen }) => void browser.runtime.sendMessage({ id, type: MENTION_MESSAGE, timestamp: Date.now(), data: { text, seen } }).catch(noop),
 	device: () => (usingFirefox() ? "Firefox" : navigator.userAgent.includes("Edg/") ? "Edge" : "Chrome"),
 };
 

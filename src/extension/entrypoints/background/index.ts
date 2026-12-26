@@ -18,6 +18,7 @@ import { getSourceService } from "@extension/services/SourceService";
 import { registerService } from "@webext-core/proxy-service";
 import { browser } from "wxt/browser";
 import type { Browser } from "wxt/browser";
+import { onMentionMessage, openMention } from "@/entrypoints/background/rising-mentions";
 import { DESK_NOTIFICATION_PREFIX } from "@/entrypoints/background/updates/rising-desk";
 import { UPDATE_NOTIFICATION_ID } from "@/entrypoints/background/updates/rising-update";
 import { RISING_LINK_PAGE } from "@/membership/membership";
@@ -174,6 +175,8 @@ function onNotificationClicked(id: string) {
 		return;
 	}
 
+	if (openMention(id)) return;
+
 	const relation = ttCache.get<NotificationRelation>("notification-relations", id);
 	if (!relation?.link) return;
 
@@ -187,6 +190,7 @@ export default defineBackground(() => {
 	browser.runtime.onStartup.addListener(onStartup);
 	browser.alarms.onAlarm.addListener(onAlarm);
 	browser.notifications.onClicked.addListener(onNotificationClicked);
+	browser.runtime.onMessage.addListener(onMentionMessage);
 
 	const backgroundService = new BackgroundService();
 	registerService(BACKGROUND_SERVICE_KEY, backgroundService);
