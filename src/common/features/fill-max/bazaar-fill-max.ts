@@ -31,7 +31,9 @@ async function maxBuyListener(clickEvent: any = null) {
 		});
 	} else {
 		if (!clickEvent?.target.closest("[class*='controlPanelButton___']")) return;
-		requireElement("[class*='buyMenu__']").then(() => addButtonAndListener(findElement("[class*='buyMenu__']")));
+		// Not every control panel click opens a buy menu (closing it, for one), so a missing menu is expected here.
+		const buyMenu = await requireElement("[class*='buyMenu__']").catch(() => null);
+		if (buyMenu) addButtonAndListener(buyMenu);
 	}
 
 	function addButtonAndListener(parent: Element) {
