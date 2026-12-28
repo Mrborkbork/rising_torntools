@@ -14,7 +14,7 @@ import { createTextbox } from "@common/utilities/dom/elements/textbox/textbox";
 import type { TextboxWithoutDescriptionFilter } from "@common/utilities/dom/elements/textbox/textbox";
 import { createFilterPresets } from "@common/utilities/dom/filter-presets";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
+import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { camelCase } from "@common/utilities/formatting";
 import { PHFillFunnel, PHFillFunnelX } from "@common/utilities/icons/phosphor-icons";
 import { logger } from "@common/utilities/logging/logger";
@@ -889,7 +889,8 @@ export function createFilter<State extends object & { enabled: boolean } = Recor
 	}
 
 	async function run() {
-		await requireElement(rowSelector);
+		// A tab with nothing listed (an empty crimes tab, say) has nothing to filter.
+		if (!(await requireElementOptionally(rowSelector))) return;
 
 		sections.sort((a, b) => a.priority - b.priority);
 

@@ -3,7 +3,7 @@ import { hasOC1Data } from "@common/utilities/connections/api";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { elementBuilder } from "@common/utilities/dom/dom";
 import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
+import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { capitalizeText, formatNumber } from "@common/utilities/formatting";
 import { ttCache } from "@common/utilities/storage/cache";
@@ -19,7 +19,9 @@ function initialiseListeners() {
 }
 
 async function displayScenarioWeights() {
-	const [weights, list] = await Promise.all([fetchWeights(), requireElement(".tt-oc2-list:has([data-oc-id])")]);
+	const [weights, list] = await Promise.all([fetchWeights(), requireElementOptionally(".tt-oc2-list:has([data-oc-id])")]);
+	// A crimes tab with no crimes listed has nothing to add weights to.
+	if (!list) return;
 
 	findAllElements(":scope > [data-oc-id]:not([data-tt-weights])", list).forEach((row) => {
 		row.dataset.ttWeights = "true";
