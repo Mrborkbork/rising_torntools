@@ -67,6 +67,11 @@
 				label="Tell me about new bank requests"
 				description="For bankers: a notification when someone asks."
 			/>
+			<StorageSwitch
+				path="settings.pages.rising.fairFight"
+				label="Fair Fight from our own fights"
+				description="On profiles and attack pages: what our wins against a player say about their stats. Sends the player's ID to the faction site."
+			/>
 			<StorageSwitch path="settings.pages.rising.revive" label="Ask our revivers while in hospital" />
 			<StorageSwitch path="settings.pages.rising.crimes" label="Suggest crime slots that suit you" />
 			<StorageSwitch

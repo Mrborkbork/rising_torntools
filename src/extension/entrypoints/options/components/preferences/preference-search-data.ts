@@ -538,6 +538,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		keywords: ["oc", "fly"],
 	},
 	{
+		path: "settings.pages.rising.fairFight",
+		label: "The Rising: Fair Fight from our own fights",
+		group: "qol",
+		section: "faction",
+		keywords: ["ff", "stats", "attack", "estimate"],
+	},
+	{
 		path: "settings.pages.rising.events",
 		label: "The Rising: Coming up in the sidebar",
 		group: "qol",

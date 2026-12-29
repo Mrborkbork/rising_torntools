@@ -12,6 +12,7 @@ import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
 import RisingEventsFeature from "@features/rising-events/rising-events";
+import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMemberFeature from "@features/rising-member/rising-member";
@@ -57,7 +58,8 @@ async function start() {
 	allowBoxAnywhere();
 	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature()];
 	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature(), new RisingEventsFeature());
-	if (page === "profiles") features.push(new RisingMemberFeature());
+	if (page === "profiles") features.push(new RisingMemberFeature(), new RisingFFFeature());
+	if (page === "attack") features.push(new RisingFFFeature());
 	if (page === "travel") {
 		features.push(new RisingFlightFeature());
 		void setupTravelHomePage().catch((error) => noteProblem("The travel page failed.", error));

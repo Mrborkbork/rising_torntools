@@ -15,7 +15,8 @@ export type SitePath =
 	| "roster"
 	| "events"
 	| "problem"
-	| `member?id=${number}`;
+	| `member?id=${number}`
+	| `ff?ids=${number}`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export interface LiveState {
@@ -130,6 +131,16 @@ export interface MemberFile {
 	warnings: number;
 	standards: { label: string; detail: string; state: "on_track" | "behind" | "in_progress" | "waiting" | "exempt" }[];
 	notes: { kind: string; body: string; author: string | null; at: string }[];
+}
+
+/** What our own fights say about a player's battle stats, and the Fair Fight the asking member would get. */
+export interface FFEstimate {
+	id: number;
+	total: number;
+	kind: "estimate" | "atleast";
+	samples: number;
+	fairFight: number | null;
+	updated: number;
 }
 
 export interface LeadershipBox {

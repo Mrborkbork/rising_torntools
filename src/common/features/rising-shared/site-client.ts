@@ -1,7 +1,20 @@
 import { hideKey } from "./hide-key";
 import { seenProblems } from "./problem-log";
 import { RISING_HOST, RISING_SITE } from "./site";
-import type { BankSummary, ChatRoster, ComingUp, CrimeSlots, Desk, LeadershipBox, LiveState, MemberFile, Need, ReviveBox, SiteAnswer } from "./site";
+import type {
+	BankSummary,
+	FFEstimate,
+	ChatRoster,
+	ComingUp,
+	CrimeSlots,
+	Desk,
+	LeadershipBox,
+	LiveState,
+	MemberFile,
+	Need,
+	ReviveBox,
+	SiteAnswer,
+} from "./site";
 
 export const getLiveState = () => RISING_HOST.ask("live") as Promise<SiteAnswer<LiveState>>;
 export const getNeeds = () => RISING_HOST.ask("needs") as Promise<SiteAnswer<{ needs: Need[] }>>;
@@ -17,6 +30,7 @@ export const getComingUp = () => RISING_HOST.ask("events") as Promise<SiteAnswer
 export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswer<CrimeSlots>>;
 export const getMemberFile = (id: number) =>
 	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;
+export const getFF = (id: number) => RISING_HOST.ask(`ff?ids=${id}`) as Promise<SiteAnswer<{ players: FFEstimate[] }>>;
 export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
 export const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 

@@ -225,6 +225,7 @@ import RisingChatFeature from "@features/rising-chat/rising-chat";
 import RisingCrimesFeature from "@features/rising-crimes/rising-crimes";
 import RisingDeskFeature from "@features/rising-desk/rising-desk";
 import RisingEventsFeature from "@features/rising-events/rising-events";
+import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMemberFeature from "@features/rising-member/rising-member";
@@ -552,6 +553,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new UserAliasUserlistFeature());
 	} else if (page === "profiles") {
 		FEATURE_MANAGER.registerFeature(new RisingMemberFeature());
+		FEATURE_MANAGER.registerFeature(new RisingFFFeature());
 		FEATURE_MANAGER.registerFeature(new StatsEstimateProfileFeature());
 		FEATURE_MANAGER.registerFeature(new CreatorsFeature());
 		FEATURE_MANAGER.registerFeature(new AgeToWordsFeature());
@@ -572,6 +574,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new PreventJoinAttacksFeature());
 		FEATURE_MANAGER.registerFeature(new FairAttackFeature());
 		FEATURE_MANAGER.registerFeature(new FFScouterAttackFeature());
+		FEATURE_MANAGER.registerFeature(new RisingFFFeature());
 		FEATURE_MANAGER.registerFeature(new PageTitleFeature());
 		FEATURE_MANAGER.registerFeature(new WeaponExperienceFeature());
 	} else if (page === "attacklog") {

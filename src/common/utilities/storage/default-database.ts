@@ -212,6 +212,7 @@ export const DEFAULT_STORAGE = {
 				chatLeaders: new DefaultSetting("boolean", true),
 				events: new DefaultSetting("boolean", true),
 				flightWarning: new DefaultSetting("boolean", true),
+				fairFight: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),
