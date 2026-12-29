@@ -77,7 +77,7 @@ describe("ffBadge", () => {
 	test("a rough guess is nudged towards caution", () => {
 		const base = { id: 1, total: 1, samples: 0, fairFight: 2, updated: 0, mine: 100_000, kind: "model", typical: 1.7 } as const;
 		expect(ffOutlook({ ...base, score: 60_000 })).toBe("blue");
-		expect(ffOutlook({ ...base, score: 20_000 })).toBe("green");
+		expect(ffOutlook({ ...base, score: 30_000 })).toBe("green");
 		expect(ffOutlook({ ...base, score: 5_000 })).toBe("gray");
 	});
 	test("a score from fights is only a minimum, so never green or gray", () => {
