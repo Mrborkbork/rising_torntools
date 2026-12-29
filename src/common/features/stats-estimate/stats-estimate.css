@@ -107,3 +107,8 @@ body[data-page="enemies"] .tt-stats-estimate {
 .tt-rising-gray {
 	background: #aaa;
 }
+
+.tt-rising-unsure {
+	background: #fff;
+	border-style: dashed;
+}

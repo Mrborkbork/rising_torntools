@@ -43,6 +43,11 @@ export function ffLine(player: FFEstimate): string {
 	if (player.kind === "model") {
 		const off = player.typical && player.typical > 1 ? `, typically off by ×${player.typical.toFixed(1)}` : "";
 		const stats = `a guess of ${shortStats(player.total)}+ battle stats${score ? ` (score ~${shortScore(score)}${off})` : ""}`;
+		if (player.rough)
+			return [
+				"The Rising",
+				`at least ${shortStats(player.total)} battle stats, but we have learned from few players like this one, so they are probably much stronger`,
+			].join(": ");
 		return ["The Rising", [stats, fairFight(true, false)].filter(Boolean).join(" · ")].join(": ");
 	}
 	const stats = `${player.kind === "atleast" ? "at least " : "about "}${shortStats(player.total)} battle stats${score ? ` (score ${shortScore(score)})` : ""}`;
@@ -64,6 +69,7 @@ export function ffInline(player: FFEstimate): string {
 	const ff = player.fairFight === null ? "" : ` · FF ${player.kind === "model" ? "~" : ""}${player.fairFight.toFixed(1)}`;
 	const withScore = score ? ` (score ${player.kind === "model" ? "~" : ""}${shortScore(score)})` : "";
 	if (player.kind === "spy") return `The Rising spy: ${shortStats(player.total)}${withScore}${ff}`;
+	if (player.kind === "model" && player.rough) return `The Rising: at least ${shortStats(player.total)}, few like them to learn from${ff}`;
 	if (player.kind === "model") return `The Rising guess: ${shortStats(player.total)}+${withScore}${ff}`;
 	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
 }
@@ -97,8 +103,11 @@ export function ffOutlook(player: FFEstimate): Outlook | null {
 }
 
 /** A small box in the style of the big stat scripts: just the battle score, coloured by whether you can beat them. */
-export function ffBadge(player: FFEstimate): { text: string; title: string; kind: Outlook | "none" } | null {
+export function ffBadge(player: FFEstimate): { text: string; title: string; kind: Outlook | "unsure" | "none" } | null {
 	if (typeof player.score !== "number" || player.score <= 0) return null;
+	if (player.kind === "model" && player.rough) {
+		return { text: `${shortScore(player.score)}+`, title: `${ffInline(player)}. Treat this as a floor, not an estimate.`, kind: "unsure" };
+	}
 	const mark = player.kind === "model" ? "~" : player.kind === "atleast" || player.kind === "estimate" ? "≥" : "";
 	const outlook = ffOutlook(player);
 	return {

@@ -90,3 +90,12 @@ describe("ffBadge", () => {
 		expect(ffBadge({ id: 1, total: 1_000_000_000, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })).toBeNull();
 	});
 });
+
+describe("rough guesses", () => {
+	const rough = { id: 1, total: 55_200_000, score: 14_900, kind: "model", samples: 0, fairFight: 1.4, updated: 0, typical: 1.8, rough: true } as const;
+	test("are shown as a floor, not an estimate", () => {
+		expect(ffBadge(rough)).toMatchObject({ text: "14.9k+", kind: "unsure" });
+		expect(ffInline(rough)).toContain("few like them");
+		expect(ffLine(rough)).toContain("probably much stronger");
+	});
+});

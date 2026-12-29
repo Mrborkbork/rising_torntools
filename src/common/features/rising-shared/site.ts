@@ -150,6 +150,8 @@ export interface FFEstimate {
 	spiedOn?: string;
 	/** model: how far off it is typically, as a ratio. */
 	typical?: number;
+	/** model: few players like this one were learned from, so the guess is more of a floor than an estimate. */
+	rough?: boolean;
 }
 
 export interface LeadershipBox {
