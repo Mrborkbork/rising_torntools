@@ -74,31 +74,31 @@ export function ffInline(player: FFEstimate): string {
 	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
 }
 
-export type Outlook = "red" | "orange" | "blue" | "green" | "gray";
+export type Outlook = "red" | "orange" | "blue" | "green" | "white" | "gray";
 
 const OUTLOOK_WORDS: Record<Outlook, string> = {
 	red: "Far stronger than you.",
 	orange: "Stronger than you.",
 	blue: "Tough, but you can take them.",
 	green: "Good Fair Fight and beatable.",
-	gray: "Weak: little respect for a win.",
+	white: "Weaker than you.",
+	gray: "Far weaker than you: little respect for a win.",
 };
 
 /**
- * Colours, as on the big stat scripts: red far above you, orange above you, blue tough but doable,
- * green a good Fair Fight you can beat, gray too weak to be worth much respect.
- * A rough guess is nudged towards caution, and a score worked out from fights is only a minimum so it is never green or gray.
+ * Colours, using the same steps as the big stat scripts do for battle score against yours:
+ * under 30% gray, under 70% white, under 90% green (a good Fair Fight you can beat), under 105% blue (tough but doable),
+ * under 115% orange, above that red. A rough guess is nudged towards caution, and a score worked out from fights is only a minimum,
+ * so it is never gray, white or green.
  */
 export function ffOutlook(player: FFEstimate): Outlook | null {
 	if (typeof player.score !== "number" || !player.mine || player.mine <= 0) return null;
 	const ratio = player.score / player.mine;
-	let colour: Outlook = ratio > 1.5 ? "red" : ratio > 1 ? "orange" : ratio >= 0.65 ? "blue" : ratio >= 0.28 ? "green" : "gray";
-	if (player.kind === "atleast" || player.kind === "estimate") {
-		if (colour === "green" || colour === "gray") colour = "blue";
-	} else if (player.kind === "model") {
-		const spread = Math.max(1, player.typical ?? 1.7);
-		if ((colour === "green" || colour === "gray") && ratio * spread >= 1) colour = "blue";
-	}
+	const pick = (r: number): Outlook => (r < 0.3 ? "gray" : r < 0.7 ? "white" : r < 0.9 ? "green" : r < 1.05 ? "blue" : r < 1.15 ? "orange" : "red");
+	let colour = pick(ratio);
+	const easy = colour === "gray" || colour === "white" || colour === "green";
+	if (easy && (player.kind === "atleast" || player.kind === "estimate")) colour = "blue";
+	else if (easy && player.kind === "model" && ratio * Math.max(1, player.typical ?? 1.7) >= 1.05) colour = "blue";
 	return colour;
 }
 

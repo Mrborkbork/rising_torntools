@@ -68,22 +68,23 @@ describe("ffBadge", () => {
 	test("colours by whether you can beat them", () => {
 		const base = { id: 1, total: 1, samples: 1, fairFight: 2, updated: 0, mine: 100_000 } as const;
 		expect(ffOutlook({ ...base, kind: "spy", score: 200_000 })).toBe("red");
-		expect(ffOutlook({ ...base, kind: "spy", score: 120_000 })).toBe("orange");
-		expect(ffOutlook({ ...base, kind: "spy", score: 80_000 })).toBe("blue");
-		expect(ffOutlook({ ...base, kind: "spy", score: 40_000 })).toBe("green");
+		expect(ffOutlook({ ...base, kind: "spy", score: 110_000 })).toBe("orange");
+		expect(ffOutlook({ ...base, kind: "spy", score: 100_000 })).toBe("blue");
+		expect(ffOutlook({ ...base, kind: "spy", score: 80_000 })).toBe("green");
+		expect(ffOutlook({ ...base, kind: "spy", score: 50_000 })).toBe("white");
 		expect(ffOutlook({ ...base, kind: "spy", score: 10_000 })).toBe("gray");
 		expect(ffOutlook({ ...base, mine: undefined, kind: "spy", score: 10_000 })).toBeNull();
 	});
 	test("a rough guess is nudged towards caution", () => {
 		const base = { id: 1, total: 1, samples: 0, fairFight: 2, updated: 0, mine: 100_000, kind: "model", typical: 1.7 } as const;
-		expect(ffOutlook({ ...base, score: 60_000 })).toBe("blue");
-		expect(ffOutlook({ ...base, score: 30_000 })).toBe("green");
+		expect(ffOutlook({ ...base, score: 65_000 })).toBe("blue");
+		expect(ffOutlook({ ...base, score: 40_000 })).toBe("white");
 		expect(ffOutlook({ ...base, score: 5_000 })).toBe("gray");
 	});
-	test("a score from fights is only a minimum, so never green or gray", () => {
+	test("a score from fights is only a minimum, so never gray, white or green", () => {
 		const base = { id: 1, total: 1, samples: 2, fairFight: 3, updated: 0, mine: 100_000, kind: "atleast" } as const;
 		expect(ffOutlook({ ...base, score: 10_000 })).toBe("blue");
-		expect(ffOutlook({ ...base, score: 150_000 })).toBe("orange");
+		expect(ffOutlook({ ...base, score: 110_000 })).toBe("orange");
 		expect(ffOutlook({ ...base, score: 300_000 })).toBe("red");
 	});
 	test("has nothing to show without a score", () => {
@@ -103,7 +104,7 @@ describe("rough guesses", () => {
 describe("ffCells", () => {
 	test("gives the box on a profile its cells", () => {
 		const spy = { id: 1, total: 2e9, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0, mine: 100_000, spiedOn: "2026-12-03" } as const;
-		expect(ffCells(spy)).toMatchObject({ score: "80k", you: "80%", ff: "2.40", source: "Spy report", when: "3 Dec 2026", kind: "blue" });
+		expect(ffCells(spy)).toMatchObject({ score: "80k", you: "80%", ff: "2.40", source: "Spy report", when: "3 Dec 2026", kind: "green" });
 		const model = { id: 1, total: 1e8, score: 20_000, kind: "model", samples: 0, fairFight: 1.5, updated: 0, mine: 100_000, typical: 1.8 } as const;
 		expect(ffCells(model)).toMatchObject({ score: "~20k", you: "20%", ff: "~1.50", source: "Guess", when: "off by ×1.8", kind: "gray" });
 	});

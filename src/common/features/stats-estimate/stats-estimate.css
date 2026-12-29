@@ -66,25 +66,30 @@ body[data-page="enemies"] .tt-stats-estimate {
 	font-weight: 600;
 }
 
-.tt-rising-host {
+.tt-rising-holder {
+	position: absolute;
 	display: inline-block;
-	vertical-align: middle;
+}
+
+.tt-rising-box {
+	position: absolute;
+	z-index: 100;
 }
 
 .tt-rising-badge {
-	display: inline-block;
-	vertical-align: middle;
+	position: relative;
 	box-sizing: border-box;
-	min-width: 40px;
-	margin-right: 4px;
-	padding: 0 4px;
+	height: 20px;
+	min-width: 32px;
+	padding: 0 2px;
 	border: 1px solid #000;
 	font-family: "Times New Roman", Times, serif;
-	font-size: 14px;
+	font-size: 12px;
 	font-weight: 700;
 	line-height: 18px;
 	text-align: center;
-	background: #bbb;
+	white-space: nowrap;
+	background: #949494;
 	color: #000;
 }
 
@@ -93,19 +98,23 @@ body[data-page="enemies"] .tt-stats-estimate {
 }
 
 .tt-rising-orange {
-	background: #ffa500;
+	background: #ffb30f;
 }
 
 .tt-rising-blue {
-	background: #3ea0ff;
+	background: #47a6ff;
 }
 
 .tt-rising-green {
-	background: #6ee75e;
+	background: #73df5d;
+}
+
+.tt-rising-white {
+	background: #fff;
 }
 
 .tt-rising-gray {
-	background: #aaa;
+	background: #949494;
 }
 
 .tt-rising-unsure {

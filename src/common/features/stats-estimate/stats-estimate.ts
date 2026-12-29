@@ -28,17 +28,27 @@ function applyRising() {
 		const row = rowOfField.get(field);
 		const badge = ffBadge(player);
 		if (row && badge && !findElement(".tt-rising-badge", row, true)) {
-			const tag = elementBuilder({
-				type: "span",
-				class: `tt-rising-badge tt-rising-${badge.kind}`,
-				text: badge.text,
-				attributes: { title: badge.title },
-			});
-			// The banner is the link (or a wrapper around it): put the box in front and put both on one line.
+			// Placed the way the big stat scripts do it: a zero-size holder just before the banner, with the box floating over its corner.
 			const banner = findElement("[class*='honorWrap___'], .user.name", row, true);
-			if (banner) {
-				banner.classList.add("tt-rising-host");
-				banner.insertAdjacentElement("beforebegin", tag);
+			if (banner?.parentElement) {
+				const inList = banner.matches(".user.name") && !!banner.closest(".user-info-list-wrap");
+				const holder = elementBuilder({ type: "div", class: "tt-rising-holder" });
+				holder.appendChild(
+					elementBuilder({
+						type: "div",
+						class: "tt-rising-box",
+						attributes: { style: `margin: ${inList ? "6px 3px" : "-10px -9px"}` },
+						children: [
+							elementBuilder({
+								type: "div",
+								class: `tt-rising-badge tt-rising-${badge.kind}`,
+								text: badge.text,
+								attributes: { title: badge.title },
+							}),
+						],
+					}),
+				);
+				banner.parentElement.insertBefore(holder, banner);
 			}
 		}
 

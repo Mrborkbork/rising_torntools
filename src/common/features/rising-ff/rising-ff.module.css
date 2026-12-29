@@ -43,24 +43,28 @@
 	color: #000;
 }
 
+.white {
+	background: #fff !important;
+}
+
 .red {
 	background: #f00 !important;
 }
 
 .orange {
-	background: #ffa500 !important;
+	background: #ffb30f !important;
 }
 
 .blue {
-	background: #3ea0ff !important;
+	background: #47a6ff !important;
 }
 
 .green {
-	background: #6ee75e !important;
+	background: #73df5d !important;
 }
 
 .gray {
-	background: #aaa !important;
+	background: #949494 !important;
 }
 
 .unsure {
