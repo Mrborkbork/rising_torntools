@@ -7,22 +7,39 @@ import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
 import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn";
 import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities";
-import { ffInline } from "@features/rising-ff/ff-line";
+import { ffBadge, ffInline } from "@features/rising-ff/ff-line";
+import type { FFEstimate } from "@features/rising-shared/site";
 import { getFFMany } from "@features/rising-shared/site-client";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";
 
 const ESTIMATE_INSTANCES: { [name: string]: StatsEstimate } = {};
 
 /** What the faction site knows about each player on the page (a spy, our fights or its guess), shown after the estimate. */
-const risingText = new Map<number, string>();
+const risingPlayers = new Map<number, FFEstimate>();
 const risingAsked = new Set<number>();
+const rowOfField = new WeakMap<HTMLElement, HTMLElement>();
 
 function applyRising() {
 	for (const field of findAllElements("[data-rising-id]")) {
-		const text = risingText.get(Number(field.dataset.risingId));
-		if (!text || !field.textContent.startsWith("Stats Estimate") || findElement(".tt-rising-guess", field, true)) continue;
+		const player = risingPlayers.get(Number(field.dataset.risingId));
+		if (!player) continue;
 
-		field.appendChild(elementBuilder({ type: "span", class: "tt-rising-guess", text: ` · ${text}` }));
+		// The score goes beside the player's name banner, as soon as we know it.
+		const row = rowOfField.get(field);
+		const badge = ffBadge(player);
+		if (row && badge && !findElement(".tt-rising-badge", row, true)) {
+			const anchor = findElement("[class*='honorWrap___'], .user.name", row, true);
+			if (anchor) {
+				anchor.insertAdjacentElement(
+					"afterend",
+					elementBuilder({ type: "span", class: `tt-rising-badge tt-rising-${badge.kind}`, text: badge.text, attributes: { title: badge.title } }),
+				);
+			}
+		}
+
+		if (!field.textContent.startsWith("Stats Estimate") || findElement(".tt-rising-guess", field, true)) continue;
+
+		field.appendChild(elementBuilder({ type: "span", class: "tt-rising-guess", text: ` · ${ffInline(player)}` }));
 	}
 }
 
@@ -35,7 +52,7 @@ async function loadRising(ids: number[]) {
 	for (let i = 0; i < todo.length; i += 100) {
 		const answer = await getFFMany(todo.slice(i, i + 100)).catch(() => null);
 		if (!answer?.ok) continue;
-		for (const player of answer.data.players) risingText.set(player.id, ffInline(player));
+		for (const player of answer.data.players) risingPlayers.set(player.id, player);
 	}
 	applyRising();
 }
@@ -103,6 +120,7 @@ export class StatsEstimate {
 				const { section, field } = options.generator();
 				if (this.isList) {
 					field.dataset.risingId = String(id);
+					rowOfField.set(field, row);
 					listed.push(id);
 				}
 

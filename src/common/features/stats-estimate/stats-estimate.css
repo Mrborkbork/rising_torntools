@@ -65,3 +65,31 @@ body[data-page="enemies"] .tt-stats-estimate {
 .tt-rising-guess {
 	font-weight: 600;
 }
+
+.tt-rising-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 8px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 16px;
+	vertical-align: middle;
+	background: #3a3a3a;
+	color: #ddd;
+}
+
+.tt-rising-spy {
+	background: #2f6b3a;
+	color: #fff;
+}
+
+.tt-rising-atleast {
+	background: #7a5a1c;
+	color: #fff;
+}
+
+.tt-rising-model {
+	background: #34506e;
+	color: #fff;
+}

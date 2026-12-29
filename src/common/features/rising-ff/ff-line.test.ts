@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ffInline, ffLine, shortScore, shortStats } from "./ff-line";
+import { ffBadge, ffInline, ffLine, shortScore, shortStats } from "./ff-line";
 
 describe("shortStats", () => {
 	test("shortens big numbers", () => {
@@ -56,5 +56,16 @@ describe("ffInline", () => {
 			"The Rising spy: 2b (score 80k) · FF 2.4",
 		);
 		expect(ffInline({ id: 1, total: 1_500_000_000, kind: "atleast", samples: 1, fairFight: null, updated: 0 })).toBe("The Rising: at least 1.5b");
+	});
+});
+
+describe("ffBadge", () => {
+	test("shows just the score, marked by how sure we are", () => {
+		expect(ffBadge({ id: 1, total: 800_000_000, score: 63_200, kind: "model", samples: 0, fairFight: 2.1, updated: 0 })?.text).toBe("~63.2k");
+		expect(ffBadge({ id: 1, total: 2_000_000_000, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0 })?.text).toBe("80k");
+		expect(ffBadge({ id: 1, total: 1_000_000_000, score: 54_772, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })?.text).toBe("≥54.8k");
+	});
+	test("has nothing to show without a score", () => {
+		expect(ffBadge({ id: 1, total: 1_000_000_000, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })).toBeNull();
 	});
 });

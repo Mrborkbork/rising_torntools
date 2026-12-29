@@ -67,3 +67,14 @@ export function ffInline(player: FFEstimate): string {
 	if (player.kind === "model") return `The Rising guess: ${shortStats(player.total)}+${withScore}${ff}`;
 	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
 }
+
+/** A small tag to sit beside a player's name banner: just the battle score, with a mark for how sure we are. */
+export function ffBadge(player: FFEstimate): { text: string; title: string; kind: "spy" | "model" | "atleast" } | null {
+	if (typeof player.score !== "number" || player.score <= 0) return null;
+	const mark = player.kind === "model" ? "~" : player.kind === "atleast" || player.kind === "estimate" ? "≥" : "";
+	return {
+		text: `${mark}${shortScore(player.score)}`,
+		title: `${ffInline(player)}. Battle score ${mark}${shortScore(player.score)}.`,
+		kind: player.kind === "spy" ? "spy" : player.kind === "model" ? "model" : "atleast",
+	};
+}
