@@ -68,36 +68,42 @@ export function ffInline(player: FFEstimate): string {
 	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
 }
 
+export type Outlook = "red" | "orange" | "blue" | "green" | "gray";
+
+const OUTLOOK_WORDS: Record<Outlook, string> = {
+	red: "Far stronger than you.",
+	orange: "Stronger than you.",
+	blue: "Tough, but you can take them.",
+	green: "Good Fair Fight and beatable.",
+	gray: "Weak: little respect for a win.",
+};
+
 /**
- * Can the viewer beat this player? "easy" when even the worst case of our guess is well below the viewer's score,
- * "hard" when even the best case is above it, "close" otherwise. A score worked out from fights is only a minimum, so it can never be "easy".
+ * Colours, as on the big stat scripts: red far above you, orange above you, blue tough but doable,
+ * green a good Fair Fight you can beat, gray too weak to be worth much respect.
+ * A rough guess is nudged towards caution, and a score worked out from fights is only a minimum so it is never green or gray.
  */
-export function ffOutlook(player: FFEstimate): "easy" | "close" | "hard" | null {
+export function ffOutlook(player: FFEstimate): Outlook | null {
 	if (typeof player.score !== "number" || !player.mine || player.mine <= 0) return null;
 	const ratio = player.score / player.mine;
-	const spread = player.kind === "model" ? Math.max(1, player.typical ?? 1.7) : 1;
-	if (player.kind === "atleast" || player.kind === "estimate") return ratio > 1 ? "hard" : "close";
-	if (ratio / spread > 1) return "hard";
-	if (ratio * spread < 0.85) return "easy";
-	return "close";
+	let colour: Outlook = ratio > 1.5 ? "red" : ratio > 1 ? "orange" : ratio >= 0.65 ? "blue" : ratio >= 0.28 ? "green" : "gray";
+	if (player.kind === "atleast" || player.kind === "estimate") {
+		if (colour === "green" || colour === "gray") colour = "blue";
+	} else if (player.kind === "model") {
+		const spread = Math.max(1, player.typical ?? 1.7);
+		if ((colour === "green" || colour === "gray") && ratio * spread >= 1) colour = "blue";
+	}
+	return colour;
 }
 
-/** A small tag to sit on a player's name banner: just the battle score, coloured by whether you can beat them. */
-export function ffBadge(player: FFEstimate): { text: string; title: string; kind: "easy" | "close" | "hard" | "none" } | null {
+/** A small box in the style of the big stat scripts: just the battle score, coloured by whether you can beat them. */
+export function ffBadge(player: FFEstimate): { text: string; title: string; kind: Outlook | "none" } | null {
 	if (typeof player.score !== "number" || player.score <= 0) return null;
 	const mark = player.kind === "model" ? "~" : player.kind === "atleast" || player.kind === "estimate" ? "≥" : "";
 	const outlook = ffOutlook(player);
-	const words =
-		outlook === "easy"
-			? "You should beat them."
-			: outlook === "hard"
-				? "They are likely stronger than you."
-				: outlook === "close"
-					? "Too close to call."
-					: "";
 	return {
 		text: `${mark}${shortScore(player.score)}`,
-		title: `${ffInline(player)}. Battle score ${mark}${shortScore(player.score)}. ${words}`.trim(),
+		title: `${ffInline(player)}. Battle score ${mark}${shortScore(player.score)}. ${outlook ? OUTLOOK_WORDS[outlook] : ""}`.trim(),
 		kind: outlook ?? "none",
 	};
 }

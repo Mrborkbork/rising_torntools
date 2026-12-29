@@ -67,15 +67,24 @@ describe("ffBadge", () => {
 	});
 	test("colours by whether you can beat them", () => {
 		const base = { id: 1, total: 1, samples: 1, fairFight: 2, updated: 0, mine: 100_000 } as const;
-		expect(ffOutlook({ ...base, kind: "spy", score: 40_000 })).toBe("easy");
-		expect(ffOutlook({ ...base, kind: "spy", score: 120_000 })).toBe("hard");
-		expect(ffOutlook({ ...base, kind: "spy", score: 90_000 })).toBe("close");
-		// a rough guess needs more room before it is called easy or hard
-		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 40_000 })).toBe("close");
-		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 20_000 })).toBe("easy");
-		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 200_000 })).toBe("hard");
-		expect(ffOutlook({ ...base, kind: "atleast", score: 10_000 })).toBe("close");
+		expect(ffOutlook({ ...base, kind: "spy", score: 200_000 })).toBe("red");
+		expect(ffOutlook({ ...base, kind: "spy", score: 120_000 })).toBe("orange");
+		expect(ffOutlook({ ...base, kind: "spy", score: 80_000 })).toBe("blue");
+		expect(ffOutlook({ ...base, kind: "spy", score: 40_000 })).toBe("green");
+		expect(ffOutlook({ ...base, kind: "spy", score: 10_000 })).toBe("gray");
 		expect(ffOutlook({ ...base, mine: undefined, kind: "spy", score: 10_000 })).toBeNull();
+	});
+	test("a rough guess is nudged towards caution", () => {
+		const base = { id: 1, total: 1, samples: 0, fairFight: 2, updated: 0, mine: 100_000, kind: "model", typical: 1.7 } as const;
+		expect(ffOutlook({ ...base, score: 60_000 })).toBe("blue");
+		expect(ffOutlook({ ...base, score: 20_000 })).toBe("green");
+		expect(ffOutlook({ ...base, score: 5_000 })).toBe("gray");
+	});
+	test("a score from fights is only a minimum, so never green or gray", () => {
+		const base = { id: 1, total: 1, samples: 2, fairFight: 3, updated: 0, mine: 100_000, kind: "atleast" } as const;
+		expect(ffOutlook({ ...base, score: 10_000 })).toBe("blue");
+		expect(ffOutlook({ ...base, score: 150_000 })).toBe("orange");
+		expect(ffOutlook({ ...base, score: 300_000 })).toBe("red");
 	});
 	test("has nothing to show without a score", () => {
 		expect(ffBadge({ id: 1, total: 1_000_000_000, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })).toBeNull();
