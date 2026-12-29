@@ -68,13 +68,36 @@ export function ffInline(player: FFEstimate): string {
 	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
 }
 
-/** A small tag to sit beside a player's name banner: just the battle score, with a mark for how sure we are. */
-export function ffBadge(player: FFEstimate): { text: string; title: string; kind: "spy" | "model" | "atleast" } | null {
+/**
+ * Can the viewer beat this player? "easy" when even the worst case of our guess is well below the viewer's score,
+ * "hard" when even the best case is above it, "close" otherwise. A score worked out from fights is only a minimum, so it can never be "easy".
+ */
+export function ffOutlook(player: FFEstimate): "easy" | "close" | "hard" | null {
+	if (typeof player.score !== "number" || !player.mine || player.mine <= 0) return null;
+	const ratio = player.score / player.mine;
+	const spread = player.kind === "model" ? Math.max(1, player.typical ?? 1.7) : 1;
+	if (player.kind === "atleast" || player.kind === "estimate") return ratio > 1 ? "hard" : "close";
+	if (ratio / spread > 1) return "hard";
+	if (ratio * spread < 0.85) return "easy";
+	return "close";
+}
+
+/** A small tag to sit on a player's name banner: just the battle score, coloured by whether you can beat them. */
+export function ffBadge(player: FFEstimate): { text: string; title: string; kind: "easy" | "close" | "hard" | "none" } | null {
 	if (typeof player.score !== "number" || player.score <= 0) return null;
 	const mark = player.kind === "model" ? "~" : player.kind === "atleast" || player.kind === "estimate" ? "≥" : "";
+	const outlook = ffOutlook(player);
+	const words =
+		outlook === "easy"
+			? "You should beat them."
+			: outlook === "hard"
+				? "They are likely stronger than you."
+				: outlook === "close"
+					? "Too close to call."
+					: "";
 	return {
 		text: `${mark}${shortScore(player.score)}`,
-		title: `${ffInline(player)}. Battle score ${mark}${shortScore(player.score)}.`,
-		kind: player.kind === "spy" ? "spy" : player.kind === "model" ? "model" : "atleast",
+		title: `${ffInline(player)}. Battle score ${mark}${shortScore(player.score)}. ${words}`.trim(),
+		kind: outlook ?? "none",
 	};
 }

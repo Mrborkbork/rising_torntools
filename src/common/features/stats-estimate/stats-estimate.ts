@@ -28,12 +28,20 @@ function applyRising() {
 		const row = rowOfField.get(field);
 		const badge = ffBadge(player);
 		if (row && badge && !findElement(".tt-rising-badge", row, true)) {
-			const anchor = findElement("[class*='honorWrap___'], .user.name", row, true);
-			if (anchor) {
-				anchor.insertAdjacentElement(
-					"afterend",
-					elementBuilder({ type: "span", class: `tt-rising-badge tt-rising-${badge.kind}`, text: badge.text, attributes: { title: badge.title } }),
-				);
+			const wrap = findElement("[class*='honorWrap___']", row, true);
+			const tag = elementBuilder({
+				type: "span",
+				class: `tt-rising-badge tt-rising-${badge.kind}`,
+				text: badge.text,
+				attributes: { title: badge.title },
+			});
+			if (wrap) {
+				// Sits on the banner itself, so it never pushes the row taller.
+				wrap.classList.add("tt-rising-host");
+				wrap.appendChild(tag);
+			} else {
+				const anchor = findElement(".user.name", row, true);
+				if (anchor) anchor.insertAdjacentElement("afterend", tag);
 			}
 		}
 

@@ -143,6 +143,8 @@ export interface FFEstimate {
 	kind: "estimate" | "atleast" | "spy" | "model";
 	samples: number;
 	fairFight: number | null;
+	/** The viewer's own battle score, when the site knows it. */
+	mine?: number;
 	updated: number;
 	/** spy: the day it was taken, YYYY-MM-DD. */
 	spiedOn?: string;

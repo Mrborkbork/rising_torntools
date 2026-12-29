@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ffBadge, ffInline, ffLine, shortScore, shortStats } from "./ff-line";
+import { ffBadge, ffOutlook, ffInline, ffLine, shortScore, shortStats } from "./ff-line";
 
 describe("shortStats", () => {
 	test("shortens big numbers", () => {
@@ -64,6 +64,18 @@ describe("ffBadge", () => {
 		expect(ffBadge({ id: 1, total: 800_000_000, score: 63_200, kind: "model", samples: 0, fairFight: 2.1, updated: 0 })?.text).toBe("~63.2k");
 		expect(ffBadge({ id: 1, total: 2_000_000_000, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0 })?.text).toBe("80k");
 		expect(ffBadge({ id: 1, total: 1_000_000_000, score: 54_772, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })?.text).toBe("≥54.8k");
+	});
+	test("colours by whether you can beat them", () => {
+		const base = { id: 1, total: 1, samples: 1, fairFight: 2, updated: 0, mine: 100_000 } as const;
+		expect(ffOutlook({ ...base, kind: "spy", score: 40_000 })).toBe("easy");
+		expect(ffOutlook({ ...base, kind: "spy", score: 120_000 })).toBe("hard");
+		expect(ffOutlook({ ...base, kind: "spy", score: 90_000 })).toBe("close");
+		// a rough guess needs more room before it is called easy or hard
+		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 40_000 })).toBe("close");
+		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 20_000 })).toBe("easy");
+		expect(ffOutlook({ ...base, kind: "model", typical: 1.7, score: 200_000 })).toBe("hard");
+		expect(ffOutlook({ ...base, kind: "atleast", score: 10_000 })).toBe("close");
+		expect(ffOutlook({ ...base, mine: undefined, kind: "spy", score: 10_000 })).toBeNull();
 	});
 	test("has nothing to show without a score", () => {
 		expect(ffBadge({ id: 1, total: 1_000_000_000, kind: "atleast", samples: 2, fairFight: 3, updated: 0 })).toBeNull();
