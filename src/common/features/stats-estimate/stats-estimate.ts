@@ -7,7 +7,7 @@ import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
 import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn";
 import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities";
-import { ffBadge, ffInline } from "@features/rising-ff/ff-line";
+import { ffBadge } from "@features/rising-ff/ff-line";
 import type { FFEstimate } from "@features/rising-shared/site";
 import { getFFMany } from "@features/rising-shared/site-client";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";
@@ -51,13 +51,12 @@ function applyRising() {
 				banner.parentElement.insertBefore(holder, banner);
 			}
 		}
-
-		if (!field.textContent.startsWith("Stats Estimate") || findElement(".tt-rising-guess", field, true)) continue;
-
-		field.appendChild(elementBuilder({ type: "span", class: "tt-rising-guess", text: ` · ${ffInline(player)}` }));
 	}
 }
 
+const risingTries = new Map<number, number>();
+
+/** Asks the site about these players. Anyone it has no number for yet (it collects new players as it is asked) is asked again a few seconds later, a few times. */
 async function loadRising(ids: number[]) {
 	if (!settings.pages.rising.fairFight) return;
 
@@ -70,6 +69,14 @@ async function loadRising(ids: number[]) {
 		for (const player of answer.data.players) risingPlayers.set(player.id, player);
 	}
 	applyRising();
+
+	const missing = todo.filter((id) => !risingPlayers.has(id) && (risingTries.get(id) ?? 0) < 3);
+	if (!missing.length) return;
+	for (const id of missing) {
+		risingTries.set(id, (risingTries.get(id) ?? 0) + 1);
+		risingAsked.delete(id);
+	}
+	setTimeout(() => void loadRising(missing), 8000);
 }
 
 interface EstimateQueue {
