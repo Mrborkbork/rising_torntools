@@ -16,7 +16,7 @@ export type SitePath =
 	| "events"
 	| "problem"
 	| `member?id=${number}`
-	| `ff?ids=${number}&v=2`;
+	| `ff?ids=${string}&v=2`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export interface LiveState {

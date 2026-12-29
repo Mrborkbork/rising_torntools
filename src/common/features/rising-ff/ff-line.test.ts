@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ffLine, shortScore, shortStats } from "./ff-line";
+import { ffInline, ffLine, shortScore, shortStats } from "./ff-line";
 
 describe("shortStats", () => {
 	test("shortens big numbers", () => {
@@ -44,5 +44,17 @@ describe("ffLine", () => {
 		expect(ffLine({ id: 1, total: 800_000_000, score: 63_200, kind: "model", samples: 0, fairFight: 2.1, updated: 0, typical: 1.84 })).toBe(
 			"The Rising: a guess of 800m+ battle stats (score ~63.2k, typically off by ×1.8) · Fair Fight ~2.10 for you",
 		);
+	});
+});
+
+describe("ffInline", () => {
+	test("is short, and marks a guess", () => {
+		expect(ffInline({ id: 1, total: 800_000_000, score: 63_200, kind: "model", samples: 0, fairFight: 2.14, updated: 0 })).toBe(
+			"The Rising guess: 800m+ (score ~63.2k) · FF ~2.1",
+		);
+		expect(ffInline({ id: 1, total: 2_000_000_000, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0 })).toBe(
+			"The Rising spy: 2b (score 80k) · FF 2.4",
+		);
+		expect(ffInline({ id: 1, total: 1_500_000_000, kind: "atleast", samples: 1, fairFight: null, updated: 0 })).toBe("The Rising: at least 1.5b");
 	});
 });

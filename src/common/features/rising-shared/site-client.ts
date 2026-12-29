@@ -31,6 +31,8 @@ export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswe
 export const getMemberFile = (id: number) =>
 	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;
 export const getFF = (id: number) => RISING_HOST.ask(`ff?ids=${id}&v=2`) as Promise<SiteAnswer<{ players: FFEstimate[] }>>;
+/** Many players at once (a list page): at most 100. Ones the site knows nothing about are queued to be collected, and show on a later visit. */
+export const getFFMany = (ids: number[]) => RISING_HOST.ask(`ff?ids=${ids.slice(0, 100).join(",")}&v=2`) as Promise<SiteAnswer<{ players: FFEstimate[] }>>;
 export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
 export const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 

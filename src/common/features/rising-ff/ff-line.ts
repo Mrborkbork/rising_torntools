@@ -57,3 +57,13 @@ export function ffExplanation(player: FFEstimate): string {
 		return "The faction site's guess from this player's public numbers (Xanax, refills, age and so on), learned from players whose stats we know. It is the least their total could be if their stats were evenly spread, so treat it as a rough guide.";
 	return "Worked out from the Fair Fight Torn recorded on our own wins against them. Only players we have beaten show up.";
 }
+
+/** The short form for a row in a list: "The Rising guess: 800m+ (score ~63.2k) · FF ~2.1". */
+export function ffInline(player: FFEstimate): string {
+	const score = typeof player.score === "number" && player.score > 0 ? player.score : null;
+	const ff = player.fairFight === null ? "" : ` · FF ${player.kind === "model" ? "~" : ""}${player.fairFight.toFixed(1)}`;
+	const withScore = score ? ` (score ${player.kind === "model" ? "~" : ""}${shortScore(score)})` : "";
+	if (player.kind === "spy") return `The Rising spy: ${shortStats(player.total)}${withScore}${ff}`;
+	if (player.kind === "model") return `The Rising guess: ${shortStats(player.total)}+${withScore}${ff}`;
+	return `The Rising: ${player.kind === "atleast" ? "at least " : ""}${shortStats(player.total)}${withScore}${ff}`;
+}

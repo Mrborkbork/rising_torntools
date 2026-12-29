@@ -61,3 +61,7 @@ body.dark-mode .bounties-list .tt-stats-estimate {
 body[data-page="enemies"] .tt-stats-estimate {
 	background: var(--default-bg-panel-color);
 }
+
+.tt-rising-guess {
+	font-weight: 600;
+}

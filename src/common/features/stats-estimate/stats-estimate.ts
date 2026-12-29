@@ -1,15 +1,44 @@
 import "./stats-estimate.css";
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { elementBuilder, showLoadingPlaceholder } from "@common/utilities/dom/dom";
-import { findAllElements } from "@common/utilities/dom/find-elements";
+import { findAllElements, findElement } from "@common/utilities/dom/find-elements";
 import { EVENT_CHANNELS, triggerCustomListener } from "@common/utilities/events";
 import { ttCache } from "@common/utilities/storage/cache";
 import { settings } from "@common/utilities/storage/database";
 import { RANK_TRIGGERS, RANKS } from "@common/utilities/torn";
 import { sleep, TO_MILLIS, noop } from "@common/utilities/utilities";
+import { ffInline } from "@features/rising-ff/ff-line";
+import { getFFMany } from "@features/rising-shared/site-client";
 import type { UserPersonalStatsPopular, UserProfileResponse } from "tornapi-typescript";
 
 const ESTIMATE_INSTANCES: { [name: string]: StatsEstimate } = {};
+
+/** What the faction site knows about each player on the page (a spy, our fights or its guess), shown after the estimate. */
+const risingText = new Map<number, string>();
+const risingAsked = new Set<number>();
+
+function applyRising() {
+	for (const field of findAllElements("[data-rising-id]")) {
+		const text = risingText.get(Number(field.dataset.risingId));
+		if (!text || !field.textContent.startsWith("Stats Estimate") || findElement(".tt-rising-guess", field, true)) continue;
+
+		field.appendChild(elementBuilder({ type: "span", class: "tt-rising-guess", text: ` · ${text}` }));
+	}
+}
+
+async function loadRising(ids: number[]) {
+	if (!settings.pages.rising.fairFight) return;
+
+	const todo = ids.filter((id) => !risingAsked.has(id));
+	for (const id of todo) risingAsked.add(id);
+
+	for (let i = 0; i < todo.length; i += 100) {
+		const answer = await getFFMany(todo.slice(i, i + 100)).catch(() => null);
+		if (!answer?.ok) continue;
+		for (const player of answer.data.players) risingText.set(player.id, ffInline(player));
+	}
+	applyRising();
+}
 
 interface EstimateQueue {
 	row: HTMLElement;
@@ -60,6 +89,8 @@ export class StatsEstimate {
 			...partialOptions,
 		};
 
+		const listed: number[] = [];
+
 		findAllElements(selector)
 			.filter((row) => !row.classList.contains("tt-estimated") && (!row.classList.contains("tt-hidden") || row.dataset.hideReason === "statsEstimates"))
 			.forEach((row) => {
@@ -70,6 +101,10 @@ export class StatsEstimate {
 				if (level && settings.scripts.statsEstimate.maxLevel && settings.scripts.statsEstimate.maxLevel < level) return;
 
 				const { section, field } = options.generator();
+				if (this.isList) {
+					field.dataset.risingId = String(id);
+					listed.push(id);
+				}
 
 				row.classList.add("tt-estimated");
 				options.placement(row).insertAdjacentElement("afterend", section);
@@ -84,6 +119,7 @@ export class StatsEstimate {
 
 				if (estimate) {
 					field.textContent = `Stats Estimate: ${estimate}`;
+					applyRising();
 					if (options.hasFilter) row.dataset.estimate = estimate;
 
 					showLoadingPlaceholder(field, false);
@@ -103,6 +139,7 @@ export class StatsEstimate {
 				} else this.queue.push({ row, section: field, id, hasFilter: options.hasFilter });
 			});
 
+		if (listed.length) void loadRising(listed);
 		this.runQueue().then(noop);
 	}
 
@@ -124,6 +161,7 @@ export class StatsEstimate {
 				const estimate = await this.fetchEstimate(id);
 
 				section.textContent = `Stats Estimate: ${estimate}`;
+				applyRising();
 				if (hasFilter) {
 					row.dataset.estimate = estimate;
 					triggerCustomListener(EVENT_CHANNELS.STATS_ESTIMATED, { row, estimate });
