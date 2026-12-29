@@ -2,7 +2,7 @@ import { getFactionSubpage, isDestroyed, isInternalFaction } from "@common/pages
 import { hasAPIData } from "@common/utilities/connections/api";
 import { isElement } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utilities/torn";
@@ -46,7 +46,9 @@ function showEstimates() {
 	const list = findElement(".f-war-list:has([class*='warListItem___'][class*='active___'] [class*='rankBox'])", true);
 	if (!list) return;
 
-	requireElement(".faction-war .members-list").then(() => {
+	requireElementOptionally(".faction-war .members-list").then((membersList) => {
+		// The war page can change while we wait (for example when you switch tabs), which is not an error.
+		if (!membersList) return;
 		statsEstimate.clearQueue();
 		statsEstimate.showEstimates(
 			".faction-war .members-list > li.enemy, .faction-war .members-list > li.your",

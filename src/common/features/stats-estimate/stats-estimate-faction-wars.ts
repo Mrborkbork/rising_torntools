@@ -2,7 +2,7 @@ import { isDestroyed, isInternalFaction } from "@common/pages/factions-page";
 import { hasAPIData } from "@common/utilities/connections/api";
 import { getHashParameters, isElement } from "@common/utilities/dom/dom";
 import { findElement } from "@common/utilities/dom/find-elements";
-import { requireElement } from "@common/utilities/dom/requires";
+import { requireElement, requireElementOptionally } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utilities/torn";
@@ -53,7 +53,8 @@ function observeWars() {
 function observeDescription() {
 	showEstimates();
 
-	requireElement(".faction-war .members-list").then((membersList) => {
+	requireElementOptionally(".faction-war .members-list").then((membersList) => {
+		if (!membersList) return;
 		new MutationObserver((mutations) => {
 			let shouldEstimate = false;
 
@@ -79,7 +80,9 @@ function observeDescription() {
 }
 
 function showEstimates() {
-	requireElement(".faction-war .members-list").then(() => {
+	requireElementOptionally(".faction-war .members-list").then((membersList) => {
+		// The war page can change while we wait (for example when you switch tabs), which is not an error.
+		if (!membersList) return;
 		statsEstimate.clearQueue();
 		statsEstimate.showEstimates(".faction-war .members-list > li.enemy, .faction-war .members-list > li.your", (row) => {
 			const anchorMatch = findElement<HTMLAnchorElement>(".user.name, [class*='honorWrap___']", row).href.match(/.*XID=(?<id>\d+)/);
