@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ffBadge, ffOutlook, ffInline, ffLine, shortScore, shortStats } from "./ff-line";
+import { ffBadge, ffCells, ffOutlook, ffInline, ffLine, shortScore, shortStats } from "./ff-line";
 
 describe("shortStats", () => {
 	test("shortens big numbers", () => {
@@ -97,5 +97,14 @@ describe("rough guesses", () => {
 		expect(ffBadge(rough)).toMatchObject({ text: "14.9k+", kind: "unsure" });
 		expect(ffInline(rough)).toContain("few like them");
 		expect(ffLine(rough)).toContain("probably much stronger");
+	});
+});
+
+describe("ffCells", () => {
+	test("gives the box on a profile its cells", () => {
+		const spy = { id: 1, total: 2e9, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0, mine: 100_000, spiedOn: "2026-12-03" } as const;
+		expect(ffCells(spy)).toMatchObject({ score: "80k", you: "80%", ff: "2.40", source: "Spy report", when: "3 Dec 2026", kind: "blue" });
+		const model = { id: 1, total: 1e8, score: 20_000, kind: "model", samples: 0, fairFight: 1.5, updated: 0, mine: 100_000, typical: 1.8 } as const;
+		expect(ffCells(model)).toMatchObject({ score: "~20k", you: "20%", ff: "~1.50", source: "Guess", when: "off by ×1.8", kind: "gray" });
 	});
 });

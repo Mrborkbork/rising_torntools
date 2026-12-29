@@ -116,3 +116,31 @@ export function ffBadge(player: FFEstimate): { text: string; title: string; kind
 		kind: outlook ?? "none",
 	};
 }
+
+/** The cells of the box on a profile: score, how big they are next to you, Fair Fight, where the number came from, and how old it is. */
+export function ffCells(player: FFEstimate): { score: string; you: string; ff: string; source: string; when: string; kind: Outlook | "unsure" | "none" } {
+	const badge = ffBadge(player);
+	const ratio = typeof player.score === "number" && player.mine && player.mine > 0 ? player.score / player.mine : null;
+	const you = ratio === null ? "?" : `${ratio >= 10 ? "999+" : Math.round(ratio * 100)}%`;
+	const mark = player.kind === "model" || player.rough ? "~" : "";
+	const ff = player.fairFight === null ? "?" : `${mark}${player.fairFight.toFixed(2)}`;
+	if (player.kind === "spy")
+		return { score: badge?.text ?? "?", you, ff, source: "Spy report", when: player.spiedOn ? spyDate(player.spiedOn) : "", kind: badge?.kind ?? "none" };
+	if (player.kind === "model")
+		return {
+			score: badge?.text ?? "?",
+			you,
+			ff,
+			source: player.rough ? "Floor only" : "Guess",
+			when: player.rough ? "few like them" : player.typical ? `off by ×${player.typical.toFixed(1)}` : "",
+			kind: badge?.kind ?? "none",
+		};
+	return {
+		score: badge?.text ?? "?",
+		you,
+		ff,
+		source: "Our fights",
+		when: `${player.samples} ${player.samples === 1 ? "fight" : "fights"}`,
+		kind: badge?.kind ?? "none",
+	};
+}

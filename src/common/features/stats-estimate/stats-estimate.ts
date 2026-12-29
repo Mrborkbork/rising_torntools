@@ -34,14 +34,11 @@ function applyRising() {
 				text: badge.text,
 				attributes: { title: badge.title },
 			});
-			const wrap = findElement("[class*='honorWrap___']", row, true);
-			if (wrap) {
-				// Sits just left of the banner, on the same line, like the big stat scripts.
-				wrap.classList.add("tt-rising-host");
-				wrap.insertAdjacentElement("beforebegin", tag);
-			} else {
-				const anchor = findElement(".user.name", row, true);
-				if (anchor) anchor.insertAdjacentElement("afterend", tag);
+			// The banner is the link (or a wrapper around it): put the box in front and put both on one line.
+			const banner = findElement("[class*='honorWrap___'], .user.name", row, true);
+			if (banner) {
+				banner.classList.add("tt-rising-host");
+				banner.insertAdjacentElement("beforebegin", tag);
 			}
 		}
 
