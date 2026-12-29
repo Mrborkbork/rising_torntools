@@ -8,17 +8,52 @@ export function shortStats(total: number): string {
 	return `${Math.round(total / 1e3)}k`;
 }
 
+/** 63245 -> "63.2k". Battle score is a much smaller number than total stats. */
+export function shortScore(score: number): string {
+	if (score >= 1e6) return `${trim(score / 1e6)}m`;
+	if (score >= 1e3) return `${trim(score / 1e3)}k`;
+	return String(Math.round(score));
+}
+
 function trim(value: number): string {
 	return String(Number(value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2)));
 }
 
-/** What our own fights say about one player, in a line. */
+/** "2026-12-03" -> "3 Dec 2026". */
+function spyDate(day: string): string {
+	const [y, m, d] = day.split("-").map(Number);
+	if (!y || !m || !d) return day;
+	return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** What the faction site knows about one player, in a line: a recent spy, our own fights, or the site's guess. */
 export function ffLine(player: FFEstimate): string {
-	const stats = `${player.kind === "atleast" ? "at least " : "about "}${shortStats(player.total)} battle stats`;
-	const fair =
+	const score = typeof player.score === "number" && player.score > 0 ? player.score : null;
+	const fairFight = (approx: boolean, capped: boolean) =>
 		player.fairFight === null
 			? null
-			: `Fair Fight ${player.fairFight.toFixed(2)} for you${player.kind === "atleast" && player.fairFight >= 3 ? " (capped)" : ""}`;
+			: `Fair Fight ${approx ? "~" : ""}${player.fairFight.toFixed(2)} for you${capped && player.fairFight >= 3 ? " (capped)" : ""}`;
+
+	if (player.kind === "spy") {
+		const stats = `spy report: ${shortStats(player.total)} battle stats${score ? ` (score ${shortScore(score)})` : ""}`;
+		return ["The Rising", [stats, fairFight(false, false), player.spiedOn ? `spied ${spyDate(player.spiedOn)}` : null].filter(Boolean).join(" · ")].join(
+			": ",
+		);
+	}
+	if (player.kind === "model") {
+		const off = player.typical && player.typical > 1 ? `, typically off by ×${player.typical.toFixed(1)}` : "";
+		const stats = `a guess of ${shortStats(player.total)}+ battle stats${score ? ` (score ~${shortScore(score)}${off})` : ""}`;
+		return ["The Rising", [stats, fairFight(true, false)].filter(Boolean).join(" · ")].join(": ");
+	}
+	const stats = `${player.kind === "atleast" ? "at least " : "about "}${shortStats(player.total)} battle stats${score ? ` (score ${shortScore(score)})` : ""}`;
 	const fights = `from ${player.samples} of our ${player.samples === 1 ? "fight" : "fights"}`;
-	return ["The Rising", [stats, fair].filter(Boolean).join(" · "), fights].join(": ").replace(": from", " · from");
+	return ["The Rising", [stats, fairFight(false, player.kind === "atleast")].filter(Boolean).join(" · "), fights].join(": ").replace(": from", " · from");
+}
+
+/** The hover text that explains where the line comes from. */
+export function ffExplanation(player: FFEstimate): string {
+	if (player.kind === "spy") return "From a spy report our leadership saved. Spies go out of date as the player trains.";
+	if (player.kind === "model")
+		return "The faction site's guess from this player's public numbers (Xanax, refills, age and so on), learned from players whose stats we know. It is the least their total could be if their stats were evenly spread, so treat it as a rough guide.";
+	return "Worked out from the Fair Fight Torn recorded on our own wins against them. Only players we have beaten show up.";
 }

@@ -6,7 +6,7 @@ import { settings } from "@common/utilities/storage/database";
 import { getPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import { getFF } from "@features/rising-shared/site-client";
-import { ffLine } from "./ff-line";
+import { ffExplanation, ffLine } from "./ff-line";
 import styles from "./rising-ff.module.css";
 
 const ID = "risingFF";
@@ -28,7 +28,7 @@ async function showFF() {
 	if (!player || findElement(`#${ID}`, true)) return;
 
 	const line = elementBuilder({ type: "span", id: ID, class: styles.line, text: ffLine(player) });
-	line.title = "Worked out from the Fair Fight Torn recorded on our own wins against them. Only players we have beaten show up.";
+	line.title = ffExplanation(player);
 
 	if (getPage() === "attack") {
 		const title = await requireElementOptionally("[class*='topSection___']");

@@ -539,10 +539,10 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	},
 	{
 		path: "settings.pages.rising.fairFight",
-		label: "The Rising: Fair Fight from our own fights",
+		label: "The Rising: Stats and Fair Fight from The Rising",
 		group: "qol",
 		section: "faction",
-		keywords: ["ff", "stats", "attack", "estimate"],
+		keywords: ["ff", "stats", "attack", "estimate", "spy", "guess", "battle score"],
 	},
 	{
 		path: "settings.pages.rising.events",

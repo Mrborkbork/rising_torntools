@@ -34,9 +34,12 @@ async function resizeInput(chat: HTMLElement) {
 	const loader = await requireElement("[class*='loader___']", { parent: chat, invert: true }).catch(() => false);
 	if (!loader) return;
 
-	const textarea = await requireElement<HTMLTextAreaElement>("textarea", { parent: chat });
+	// Some chat windows have no message box (for example while Christmas Town is loading), which is not an error.
+	const textarea = await requireElement<HTMLTextAreaElement>("textarea", { parent: chat }).catch(() => null);
+	if (!textarea) return;
 
-	const id = findElement(`${SELECTOR_CHAT_V3__VARIOUS_ROOT}[id]`, chat).id;
+	const id = findElement(`${SELECTOR_CHAT_V3__VARIOUS_ROOT}[id]`, chat, true)?.id;
+	if (!id) return;
 
 	if (id in localdata.chatResize) {
 		textarea.style.height = localdata.chatResize[id];

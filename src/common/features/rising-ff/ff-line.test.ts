@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ffLine, shortStats } from "./ff-line";
+import { ffLine, shortScore, shortStats } from "./ff-line";
 
 describe("shortStats", () => {
 	test("shortens big numbers", () => {
@@ -11,15 +11,38 @@ describe("shortStats", () => {
 	});
 });
 
+describe("shortScore", () => {
+	test("shortens battle scores", () => {
+		expect(shortScore(63_245)).toBe("63.2k");
+		expect(shortScore(950)).toBe("950");
+		expect(shortScore(1_200_000)).toBe("1.2m");
+	});
+});
+
 describe("ffLine", () => {
 	test("says what our fights show and the Fair Fight for the viewer", () => {
 		expect(ffLine({ id: 1, total: 375_000_000, kind: "estimate", samples: 2, fairFight: 1.5, updated: 0 })).toBe(
 			"The Rising: about 375m battle stats · Fair Fight 1.50 for you · from 2 of our fights",
 		);
 	});
-	test("says at least when every hit was capped, and copes with no stats of your own", () => {
-		expect(ffLine({ id: 1, total: 1_500_000_000, kind: "atleast", samples: 1, fairFight: null, updated: 0 })).toBe(
-			"The Rising: at least 1.5b battle stats · from 1 of our fight",
+	test("says at least when every hit was capped, adds the battle score, and copes with no stats of your own", () => {
+		expect(ffLine({ id: 1, total: 1_500_000_000, score: 54_772, kind: "atleast", samples: 1, fairFight: null, updated: 0 })).toBe(
+			"The Rising: at least 1.5b battle stats (score 54.8k) · from 1 of our fight",
+		);
+	});
+	test("marks a capped Fair Fight", () => {
+		expect(ffLine({ id: 1, total: 1_000_000_000, kind: "atleast", samples: 3, fairFight: 3, updated: 0 })).toBe(
+			"The Rising: at least 1b battle stats · Fair Fight 3.00 for you (capped) · from 3 of our fights",
+		);
+	});
+	test("shows a spy report with its date", () => {
+		expect(ffLine({ id: 1, total: 2_000_000_000, score: 80_000, kind: "spy", samples: 1, fairFight: 2.4, updated: 0, spiedOn: "2026-12-03" })).toBe(
+			"The Rising: spy report: 2b battle stats (score 80k) · Fair Fight 2.40 for you · spied 3 Dec 2026",
+		);
+	});
+	test("shows the site's guess as a guess, with how far off it usually is", () => {
+		expect(ffLine({ id: 1, total: 800_000_000, score: 63_200, kind: "model", samples: 0, fairFight: 2.1, updated: 0, typical: 1.84 })).toBe(
+			"The Rising: a guess of 800m+ battle stats (score ~63.2k, typically off by ×1.8) · Fair Fight ~2.10 for you",
 		);
 	});
 });

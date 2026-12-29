@@ -16,7 +16,7 @@ export type SitePath =
 	| "events"
 	| "problem"
 	| `member?id=${number}`
-	| `ff?ids=${number}`;
+	| `ff?ids=${number}&v=2`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
 
 export interface LiveState {
@@ -137,10 +137,17 @@ export interface MemberFile {
 export interface FFEstimate {
 	id: number;
 	total: number;
-	kind: "estimate" | "atleast";
+	/** Battle score (the four stats' square roots added up). Older site versions don't send it. */
+	score?: number;
+	/** "atleast": from our fights. "spy": a recent spy report, exact. "model": the site's guess from public numbers. */
+	kind: "estimate" | "atleast" | "spy" | "model";
 	samples: number;
 	fairFight: number | null;
 	updated: number;
+	/** spy: the day it was taken, YYYY-MM-DD. */
+	spiedOn?: string;
+	/** model: how far off it is typically, as a ratio. */
+	typical?: number;
 }
 
 export interface LeadershipBox {

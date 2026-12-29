@@ -15,17 +15,19 @@ export function setupPropertiesPage() {
 
 	requireElement("#properties-page-wrap").then((wrapper) => {
 		requireElement(".ajax-preloader", { invert: true, parent: wrapper }).then(() => {
-			triggerCustomListener(EVENT_CHANNELS.PROPERTIES__ROUTE, { route: route });
+			if (route) triggerCustomListener(EVENT_CHANNELS.PROPERTIES__ROUTE, { route });
 		});
 
 		window.addEventListener("hashchange", async () => {
 			const oldRoute = route;
 			const newRoute = decidePropertiesRoute();
-			if (!hasRouteChanged(oldRoute, newRoute)) {
+			route = newRoute;
+			// A page we don't handle (such as a single property's details): nothing to do until they come back to one we do.
+			if (!newRoute) return;
+			if (oldRoute && !hasRouteChanged(oldRoute, newRoute)) {
 				return;
 			}
 
-			route = newRoute;
 			await requireElement(ROUTE_ROOT_MAP[newRoute.page]);
 			await requireElement(".ajax-preloader", { invert: true, parent: wrapper });
 
@@ -40,7 +42,7 @@ export function setupPropertiesPage() {
 				await requireElement(".properties-list > li");
 			}
 
-			if (oldRoute.page !== newRoute.page) {
+			if (!oldRoute || oldRoute.page !== newRoute.page) {
 				triggerCustomListener(EVENT_CHANNELS.PROPERTIES__ROUTE, { route: newRoute });
 			} else if (oldRoute.paramStart !== newRoute.paramStart || oldRoute.paramTab !== newRoute.paramTab) {
 				triggerCustomListener(EVENT_CHANNELS.PROPERTIES__ROUTE_PAGE, { route: newRoute });
@@ -57,7 +59,8 @@ export interface PropertiesRoute {
 	paramTab: string | null;
 }
 
-function decidePropertiesRoute(): PropertiesRoute {
+/** The route for the page the hash points at, or null for a page we don't handle (so the extension stays quiet rather than reporting an error). */
+function decidePropertiesRoute(): PropertiesRoute | null {
 	let page: PropertiesPage;
 	let paramStart: number | null = null;
 	let paramTab: string | null = null;
@@ -77,7 +80,7 @@ function decidePropertiesRoute(): PropertiesRoute {
 	} else if (step === "options") {
 		page = "options";
 		paramTab = params.get("tab");
-	} else throw new Error(`Unknown properties route: ${step}`);
+	} else return null;
 
 	return { page, paramStart, paramTab };
 }
