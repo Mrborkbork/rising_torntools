@@ -233,6 +233,9 @@ import RisingMarketListFeature from "@features/rising-market/rising-market-list"
 import RisingMarketTradeFeature from "@features/rising-market/rising-market-trade";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
+import RisingStandingFeature from "@features/rising-standing/rising-standing";
+import RisingStocksFeature from "@features/rising-stocks/rising-stocks";
+import RisingWantedFeature from "@features/rising-wanted/rising-wanted";
 import RWTimerFeature from "@features/rw-timer/rw-timer";
 import SearchChatFeature from "@features/search-chat/search-chat";
 import SearchForCashChanceFilterFeature from "@features/search-for-cash-chance-filter/search-for-cash-chance-filter";
@@ -322,6 +325,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new RisingBarFeature());
 		FEATURE_MANAGER.registerFeature(new RisingBoxFeature());
 		FEATURE_MANAGER.registerFeature(new RisingEventsFeature());
+		FEATURE_MANAGER.registerFeature(new RisingStandingFeature());
 		FEATURE_MANAGER.registerFeature(new RisingReviveFeature());
 		FEATURE_MANAGER.registerFeature(new RisingChatFeature());
 		FEATURE_MANAGER.registerFeature(new PointsValueFeature());
@@ -560,6 +564,7 @@ export async function scriptManager() {
 	} else if (page === "profiles") {
 		FEATURE_MANAGER.registerFeature(new RisingMemberFeature());
 		FEATURE_MANAGER.registerFeature(new RisingFFFeature());
+		FEATURE_MANAGER.registerFeature(new RisingWantedFeature());
 		FEATURE_MANAGER.registerFeature(new StatsEstimateProfileFeature());
 		FEATURE_MANAGER.registerFeature(new CreatorsFeature());
 		FEATURE_MANAGER.registerFeature(new AgeToWordsFeature());
@@ -581,6 +586,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new FairAttackFeature());
 		FEATURE_MANAGER.registerFeature(new FFScouterAttackFeature());
 		FEATURE_MANAGER.registerFeature(new RisingFFFeature());
+		FEATURE_MANAGER.registerFeature(new RisingWantedFeature());
 		FEATURE_MANAGER.registerFeature(new PageTitleFeature());
 		FEATURE_MANAGER.registerFeature(new WeaponExperienceFeature());
 	} else if (page === "attacklog") {
@@ -588,6 +594,7 @@ export async function scriptManager() {
 	} else if (page === "casino") {
 		FEATURE_MANAGER.registerFeature(new HideCasinoGamesFeature());
 	} else if (page === "stocks") {
+		FEATURE_MANAGER.registerFeature(new RisingStocksFeature());
 		FEATURE_MANAGER.registerFeature(new HideStocksFeature());
 		FEATURE_MANAGER.registerFeature(new StockAcronymsFeature());
 		FEATURE_MANAGER.registerFeature(new StocksFilterFeature());

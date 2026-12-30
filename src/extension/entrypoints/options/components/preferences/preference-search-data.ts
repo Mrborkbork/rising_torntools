@@ -552,6 +552,21 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		keywords: ["market", "trade", "sell", "buy", "item"],
 	},
 	{
+		path: "settings.pages.rising.wanted",
+		label: "The Rising: Warn about Most Wanted players",
+		group: "qol",
+		section: "faction",
+		keywords: ["wanted", "banned", "profile"],
+	},
+	{
+		path: "settings.pages.rising.standing",
+		label: "The Rising: Your standing in the sidebar",
+		group: "qol",
+		section: "faction",
+		keywords: ["standards", "season", "leaderboard", "oc"],
+	},
+	{ path: "settings.pages.rising.stocks", label: "The Rising: Stock tips", group: "qol", section: "faction", keywords: ["stocks", "blocks", "shares"] },
+	{
 		path: "settings.pages.rising.marketAlerts",
 		label: "The Rising: Notify me about market offers and deals",
 		group: "qol",

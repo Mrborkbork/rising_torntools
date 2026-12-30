@@ -78,6 +78,21 @@
 				description="Shows what members sell or want on Torn's item market, and checks a trade against the deal you agreed. Sends the item or trading partner's ID to the faction site."
 			/>
 			<StorageSwitch
+				path="settings.pages.rising.wanted"
+				label="Warn me about Most Wanted players"
+				description="On profiles and attack pages: a flag when the player is on the faction's Most Wanted list. Sends the player's ID to the faction site."
+			/>
+			<StorageSwitch
+				path="settings.pages.rising.standing"
+				label="Your standing, in the sidebar"
+				description="Your faction standards, season place, this week's leaderboard places and open crime slots."
+			/>
+			<StorageSwitch
+				path="settings.pages.rising.stocks"
+				label="Stock tips on the stock market"
+				description="The best blocks to buy next and what your shares pay, from the faction site."
+			/>
+			<StorageSwitch
 				path="settings.pages.rising.marketAlerts"
 				label="Tell me about market offers and deals"
 				description="A notification when someone makes an offer on your listing or a deal is agreed."

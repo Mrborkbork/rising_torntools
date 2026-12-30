@@ -1,0 +1,15 @@
+.flag {
+	display: block;
+	margin: 4px 0;
+	padding: 4px 8px;
+	border-left: 3px solid #c0392b;
+	background: rgba(192, 57, 43, 0.12);
+	font-size: 12px;
+	line-height: 16px;
+	overflow-wrap: anywhere;
+}
+
+.flag[data-severity="warned"] {
+	border-left-color: #d68910;
+	background: rgba(214, 137, 16, 0.12);
+}

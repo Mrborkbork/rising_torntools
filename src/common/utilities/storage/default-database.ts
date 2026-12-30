@@ -215,6 +215,9 @@ export const DEFAULT_STORAGE = {
 				fairFight: new DefaultSetting("boolean", true),
 				market: new DefaultSetting("boolean", true),
 				marketAlerts: new DefaultSetting("boolean", true),
+				wanted: new DefaultSetting("boolean", true),
+				standing: new DefaultSetting("boolean", true),
+				stocks: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),

@@ -17,6 +17,9 @@ export type SitePath =
 	| "problem"
 	| `member?id=${number}`
 	| "market"
+	| "standing"
+	| "stocks"
+	| `wanted?ids=${string}`
 	| `market?items=${number}`
 	| `market?trade=${number}`
 	| `ff?ids=${number}`;
@@ -207,4 +210,37 @@ export let RISING_HOST: RisingHost;
 
 export function setRisingHost(host: RisingHost) {
 	RISING_HOST = host;
+}
+
+export interface WantedPlayer {
+	id: number;
+	name: string;
+	severity: string;
+	severityText: string;
+	reason: string;
+	summary: string;
+	owed: string;
+}
+
+export interface StandingSummary {
+	standards: { label: string; detail: string; state: string; stateText: string }[];
+	season: {
+		name: string;
+		state: string;
+		rank: number | null;
+		of: number;
+		points: number;
+		tier: string | null;
+		next: string | null;
+		toNext: number;
+		daysLeft: number;
+		projected: number | null;
+	} | null;
+	boards: { id: string; label: string; emoji: string; place: number; of: number; value: string }[];
+}
+
+export interface StockAdvice {
+	updatedAt: string | null;
+	buys: { acronym: string; name: string; block: number; cost: number; perDay: number; yearly: number; payback: number }[];
+	holdings: { perDay: number; worth: number; rows: { acronym: string; name: string; blocks: number; perDay: number | null; spare: number }[] } | null;
 }

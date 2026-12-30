@@ -17,6 +17,9 @@ import type {
 	Need,
 	ReviveBox,
 	SiteAnswer,
+	StandingSummary,
+	StockAdvice,
+	WantedPlayer,
 } from "./site";
 
 export const getLiveState = () => RISING_HOST.ask("live") as Promise<SiteAnswer<LiveState>>;
@@ -76,3 +79,7 @@ export async function sendProblem(message: string): Promise<SiteAnswer<{ message
 		device: RISING_HOST.device(),
 	}) as Promise<SiteAnswer<{ message: string }>>;
 }
+
+export const getStanding = () => RISING_HOST.ask("standing") as Promise<SiteAnswer<StandingSummary>>;
+export const getStocks = () => RISING_HOST.ask("stocks") as Promise<SiteAnswer<StockAdvice>>;
+export const getWanted = (id: number) => RISING_HOST.ask(`wanted?ids=${id}`) as Promise<SiteAnswer<{ players: WantedPlayer[] }>>;
