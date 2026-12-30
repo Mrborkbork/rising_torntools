@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { MarketDeal } from "@features/rising-shared/site";
 import { checkDeal, dealSentence, readTradeLog } from "./trade-check";
 
-const deal: MarketDeal = { offerId: 1, role: "pay", partner: "Seller", partnerId: 5, item: "Xanax", quantity: 3, price: 900, total: 2700 };
+const deal: MarketDeal = { offerId: 1, role: "pay", partner: "Seller", partnerId: 5, item: "Xanax", quantity: 3, price: 900, total: 2700, canComplete: false };
 
 describe("readTradeLog", () => {
 	test("adds items and money, ignores chat, takes away what is removed", () => {

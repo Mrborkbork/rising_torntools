@@ -16,6 +16,7 @@ import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMarketItemFeature from "@features/rising-market/rising-market-item";
+import RisingMarketListFeature from "@features/rising-market/rising-market-list";
 import RisingMarketTradeFeature from "@features/rising-market/rising-market-trade";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
@@ -64,6 +65,7 @@ async function start() {
 	if (page === "attack") features.push(new RisingFFFeature());
 	if (page === "itemmarket") features.push(new RisingMarketItemFeature());
 	if (page === "trade") features.push(new RisingMarketTradeFeature());
+	if (page === "item") features.push(new RisingMarketListFeature());
 	if (page === "travel") {
 		features.push(new RisingFlightFeature());
 		void setupTravelHomePage().catch((error) => noteProblem("The travel page failed.", error));

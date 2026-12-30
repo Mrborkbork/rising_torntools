@@ -5,7 +5,7 @@ import { settings } from "@common/utilities/storage/database";
 import { getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
 import type { MarketDeal } from "@features/rising-shared/site";
-import { getMarketDeals, siteUrl } from "@features/rising-shared/site-client";
+import { getMarketDeals, markDealDone, siteUrl } from "@features/rising-shared/site-client";
 import { checkDeal, dealSentence, readTradeLog } from "./trade-check";
 import styles from "./rising-market.module.css";
 
@@ -42,7 +42,8 @@ function draw() {
 	box.appendChild(elementBuilder({ type: "p", class: styles.title, text: `Agreed on the faction market with ${deals[0].partner}` }));
 	for (const deal of deals) {
 		box.appendChild(elementBuilder({ type: "p", text: dealSentence(deal) }));
-		for (const check of checkDeal(deal, contents)) {
+		const checks = checkDeal(deal, contents);
+		for (const check of checks) {
 			const mark = check.ok === true ? "✓" : check.ok === false ? "✗" : "…";
 			box.appendChild(
 				elementBuilder({
@@ -52,6 +53,18 @@ function draw() {
 				}),
 			);
 		}
+	}
+	for (const deal of deals.filter((d) => d.canComplete)) {
+		const button = elementBuilder({ type: "button", class: styles.button, text: `Mark ${deal.quantity.toLocaleString("en-GB")} × ${deal.item} as done` });
+		button.title = "Press this after the trade has gone through in Torn. It only updates the faction market.";
+		button.addEventListener("click", async () => {
+			button.disabled = true;
+			const answer = await markDealDone(deal.offerId);
+			button.textContent = answer.ok ? answer.data.message : "Try again";
+			if (answer.ok) deals = deals.filter((d) => d.offerId !== deal.offerId);
+			else button.disabled = false;
+		});
+		box.appendChild(elementBuilder({ type: "p", children: [button] }));
 	}
 	box.appendChild(
 		elementBuilder({

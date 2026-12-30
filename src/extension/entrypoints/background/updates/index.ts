@@ -14,6 +14,7 @@ import { updateStocks } from "@extension/entrypoints/background/updates/stockdat
 import { getTorndataUpdateMode, updateTorndata } from "@extension/entrypoints/background/updates/torndata";
 import { updateUserdata } from "@extension/entrypoints/background/updates/userdata";
 import { notifyBankRequests } from "@/entrypoints/background/updates/rising-desk";
+import { notifyMarket } from "@/entrypoints/background/updates/rising-market";
 import { notifyUpdate } from "@/entrypoints/background/updates/rising-update";
 import { rememberError } from "@/membership/background-errors";
 import { refreshMembership } from "@/membership/membership-storage";
@@ -31,7 +32,10 @@ export async function timedUpdates() {
 		await notifyUpdate();
 
 		await initializeDatabase();
-		updatePromises.push(notifyBankRequests().catch((error) => logError("checking bank requests", error)));
+		updatePromises.push(
+			notifyBankRequests().catch((error) => logError("checking bank requests", error)),
+			notifyMarket().catch((error) => logError("checking market offers", error)),
+		);
 
 		if (api.torn.key) {
 			updatePromises.push(

@@ -16,6 +16,7 @@ export type SitePath =
 	| "events"
 	| "problem"
 	| `member?id=${number}`
+	| "market"
 	| `market?items=${number}`
 	| `market?trade=${number}`
 	| `ff?ids=${number}`;
@@ -51,6 +52,13 @@ export interface MarketDeal {
 	quantity: number;
 	price: number;
 	total: number;
+	/** Only the listing's owner confirms that the trade happened. */
+	canComplete: boolean;
+}
+
+export interface MarketSummary {
+	offers: number;
+	deals: { id: number; text: string }[];
 }
 
 export interface LiveState {

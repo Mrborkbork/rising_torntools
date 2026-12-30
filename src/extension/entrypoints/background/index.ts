@@ -20,6 +20,7 @@ import { browser } from "wxt/browser";
 import type { Browser } from "wxt/browser";
 import { onMentionMessage, openMention } from "@/entrypoints/background/rising-mentions";
 import { DESK_NOTIFICATION_PREFIX } from "@/entrypoints/background/updates/rising-desk";
+import { MARKET_NOTIFICATION_PREFIX } from "@/entrypoints/background/updates/rising-market";
 import { UPDATE_NOTIFICATION_ID } from "@/entrypoints/background/updates/rising-update";
 import { RISING_LINK_PAGE } from "@/membership/membership";
 import { BackgroundService } from "@/services/BackgroundService";
@@ -167,6 +168,11 @@ export async function resetAlarms() {
 function onNotificationClicked(id: string) {
 	if (id === UPDATE_NOTIFICATION_ID) {
 		void browser.tabs.create({ url: RISING_LINK_PAGE });
+		return;
+	}
+
+	if (id.startsWith(MARKET_NOTIFICATION_PREFIX)) {
+		void browser.tabs.create({ url: "https://web-production-91e0d.up.railway.app/market?tab=mine" });
 		return;
 	}
 

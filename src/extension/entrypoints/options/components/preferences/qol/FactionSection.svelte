@@ -77,6 +77,11 @@
 				label="Faction market on item and trade pages"
 				description="Shows what members sell or want on Torn's item market, and checks a trade against the deal you agreed. Sends the item or trading partner's ID to the faction site."
 			/>
+			<StorageSwitch
+				path="settings.pages.rising.marketAlerts"
+				label="Tell me about market offers and deals"
+				description="A notification when someone makes an offer on your listing or a deal is agreed."
+			/>
 			<StorageSwitch path="settings.pages.rising.revive" label="Ask our revivers while in hospital" />
 			<StorageSwitch path="settings.pages.rising.crimes" label="Suggest crime slots that suit you" />
 			<StorageSwitch

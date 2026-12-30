@@ -229,6 +229,7 @@ import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
 import RisingMarketItemFeature from "@features/rising-market/rising-market-item";
+import RisingMarketListFeature from "@features/rising-market/rising-market-list";
 import RisingMarketTradeFeature from "@features/rising-market/rising-market-trade";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
@@ -399,6 +400,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new HideTooManyItemsWarningFeature());
 		FEATURE_MANAGER.registerFeature(new HighlightBloodBagsFeature());
 		FEATURE_MANAGER.registerFeature(new QuickItemsFeature());
+		FEATURE_MANAGER.registerFeature(new RisingMarketListFeature());
 		FEATURE_MANAGER.registerFeature(new NoConfirmItemsFeature());
 		FEATURE_MANAGER.registerFeature(new OpenedSupplyPackValueFeature());
 		FEATURE_MANAGER.registerFeature(new AlcoholNerveFeature());

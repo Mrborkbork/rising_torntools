@@ -12,6 +12,7 @@ import type {
 	LiveState,
 	MarketDeal,
 	MarketItemInfo,
+	MarketSummary,
 	MemberFile,
 	Need,
 	ReviveBox,
@@ -35,6 +36,8 @@ export const getMemberFile = (id: number) =>
 export const getFF = (id: number) => RISING_HOST.ask(`ff?ids=${id}`) as Promise<SiteAnswer<{ players: FFEstimate[] }>>;
 export const getMarketItem = (id: number) => RISING_HOST.ask(`market?items=${id}`) as Promise<SiteAnswer<{ items: MarketItemInfo[] }>>;
 export const getMarketDeals = (partner: number) => RISING_HOST.ask(`market?trade=${partner}`) as Promise<SiteAnswer<{ deals: MarketDeal[] }>>;
+export const getMarketSummary = () => RISING_HOST.ask("market") as Promise<SiteAnswer<MarketSummary>>;
+export const markDealDone = (offer: number) => RISING_HOST.ask("market", { offer }) as Promise<SiteAnswer<{ done: boolean; message: string }>>;
 export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
 export const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 

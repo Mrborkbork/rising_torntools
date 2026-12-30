@@ -552,6 +552,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		keywords: ["market", "trade", "sell", "buy", "item"],
 	},
 	{
+		path: "settings.pages.rising.marketAlerts",
+		label: "The Rising: Notify me about market offers and deals",
+		group: "qol",
+		section: "faction",
+		keywords: ["market", "offer", "deal", "notification"],
+	},
+	{
 		path: "settings.pages.rising.events",
 		label: "The Rising: Coming up in the sidebar",
 		group: "qol",
