@@ -5,9 +5,8 @@ import { requireElementOptionally } from "@common/utilities/dom/requires";
 import { settings } from "@common/utilities/storage/database";
 import { getPage, getPageStatus } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
-import type { FFEstimate } from "@features/rising-shared/site";
 import { getFF } from "@features/rising-shared/site-client";
-import { ffCells, ffExplanation, ffLine } from "./ff-line";
+import { ffLine } from "./ff-line";
 import styles from "./rising-ff.module.css";
 
 const ID = "risingFF";
@@ -17,28 +16,6 @@ function targetId(): number | null {
 	const params = new URL(location.href).searchParams;
 	const id = Number(getPage() === "attack" ? params.get("user2ID") : params.get("XID"));
 	return Number.isInteger(id) && id > 0 ? id : null;
-}
-
-/** A small table under the profile's action buttons, in the style of the big stat scripts. */
-function buildTable(player: FFEstimate, explanation: string): HTMLElement {
-	const c = ffCells(player);
-	const table = elementBuilder({ type: "table", id: ID, class: styles.table });
-	table.title = `${explanation}\n${ffLine(player)}`;
-	const head = elementBuilder({ type: "tr" });
-	for (const h of ["Score", "% You", "FF", "Source", "Info"]) head.appendChild(elementBuilder({ type: "th", text: h }));
-	const row = elementBuilder({ type: "tr" });
-	const colour = styles[c.kind] ?? "";
-	for (const [text, cls] of [
-		[c.score, `${styles.cell} ${colour}`],
-		[c.you, `${styles.cell} ${colour}`],
-		[c.ff, `${styles.cell} ${colour}`],
-		[c.source, ""],
-		[c.when, ""],
-	] as const) {
-		row.appendChild(elementBuilder({ type: "td", class: cls.trim(), text }));
-	}
-	table.append(head, row);
-	return table;
 }
 
 async function showFF() {
@@ -51,15 +28,13 @@ async function showFF() {
 	if (!player || findElement(`#${ID}`, true)) return;
 
 	const line = elementBuilder({ type: "span", id: ID, class: styles.line, text: ffLine(player) });
-	line.title = ffExplanation(player);
+	line.title = "Worked out from the Fair Fight Torn recorded on our own wins against them. Only players we have beaten show up.";
 
 	if (getPage() === "attack") {
 		const title = await requireElementOptionally("[class*='topSection___']");
 		title?.insertAdjacentElement("afterend", line);
 	} else {
-		const buttons = findElement(".profile-right-wrapper > .profile-action .profile-buttons", true);
-		if (buttons) buttons.insertAdjacentElement("afterend", buildTable(player, line.title));
-		else appendToBuildProfileTitleBar(line);
+		appendToBuildProfileTitleBar(line);
 	}
 }
 
