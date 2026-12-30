@@ -228,6 +228,8 @@ import RisingEventsFeature from "@features/rising-events/rising-events";
 import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
+import RisingMarketItemFeature from "@features/rising-market/rising-market-item";
+import RisingMarketTradeFeature from "@features/rising-market/rising-market-trade";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
 import RWTimerFeature from "@features/rw-timer/rw-timer";
@@ -524,6 +526,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new ItemMarketFillMaxFeature());
 		FEATURE_MANAGER.registerFeature(new ItemMarketLeftBarFeature());
 		FEATURE_MANAGER.registerFeature(new BazaarMarketFeature());
+		FEATURE_MANAGER.registerFeature(new RisingMarketItemFeature());
 	} else if (page === "jail") {
 		setupJailPage();
 		FEATURE_MANAGER.registerFeature(new JailFilterFeature());
@@ -546,6 +549,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new NoConfirmTradeFeature());
 		FEATURE_MANAGER.registerFeature(new TradeOpenChatFeature());
 		FEATURE_MANAGER.registerFeature(new TradeValuesFeature());
+		FEATURE_MANAGER.registerFeature(new RisingMarketTradeFeature());
 	} else if (page === "userlist") {
 		setupUserlistPage();
 		FEATURE_MANAGER.registerFeature(new UserlistFilterFeature());

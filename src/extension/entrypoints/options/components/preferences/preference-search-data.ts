@@ -545,6 +545,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		keywords: ["ff", "stats", "attack", "estimate"],
 	},
 	{
+		path: "settings.pages.rising.market",
+		label: "The Rising: Faction market on item and trade pages",
+		group: "qol",
+		section: "faction",
+		keywords: ["market", "trade", "sell", "buy", "item"],
+	},
+	{
 		path: "settings.pages.rising.events",
 		label: "The Rising: Coming up in the sidebar",
 		group: "qol",

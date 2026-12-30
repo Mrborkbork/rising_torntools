@@ -10,6 +10,8 @@ import type {
 	Desk,
 	LeadershipBox,
 	LiveState,
+	MarketDeal,
+	MarketItemInfo,
 	MemberFile,
 	Need,
 	ReviveBox,
@@ -31,6 +33,8 @@ export const getCrimeSlots = () => RISING_HOST.ask("crime") as Promise<SiteAnswe
 export const getMemberFile = (id: number) =>
 	RISING_HOST.ask(`member?id=${id}`) as Promise<SiteAnswer<{ allowed: false } | { allowed: true; file: MemberFile | null }>>;
 export const getFF = (id: number) => RISING_HOST.ask(`ff?ids=${id}`) as Promise<SiteAnswer<{ players: FFEstimate[] }>>;
+export const getMarketItem = (id: number) => RISING_HOST.ask(`market?items=${id}`) as Promise<SiteAnswer<{ items: MarketItemInfo[] }>>;
+export const getMarketDeals = (partner: number) => RISING_HOST.ask(`market?trade=${partner}`) as Promise<SiteAnswer<{ deals: MarketDeal[] }>>;
 export const getLeadershipBox = () => RISING_HOST.ask("attention") as Promise<SiteAnswer<LeadershipBox>>;
 export const takeTarget = () => RISING_HOST.ask("next", {}) as Promise<SiteAnswer<{ target: { id: number; name: string } | null }>>;
 

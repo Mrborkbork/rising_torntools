@@ -213,6 +213,7 @@ export const DEFAULT_STORAGE = {
 				events: new DefaultSetting("boolean", true),
 				flightWarning: new DefaultSetting("boolean", true),
 				fairFight: new DefaultSetting("boolean", true),
+				market: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),

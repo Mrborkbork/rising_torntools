@@ -15,6 +15,8 @@ import RisingEventsFeature from "@features/rising-events/rising-events";
 import RisingFFFeature from "@features/rising-ff/rising-ff";
 import RisingFlightFeature from "@features/rising-flight/rising-flight";
 import RisingLeadershipFeature from "@features/rising-leadership/rising-leadership";
+import RisingMarketItemFeature from "@features/rising-market/rising-market-item";
+import RisingMarketTradeFeature from "@features/rising-market/rising-market-trade";
 import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
 import { noteProblem } from "@features/rising-shared/problem-log";
@@ -60,6 +62,8 @@ async function start() {
 	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature(), new RisingEventsFeature());
 	if (page === "profiles") features.push(new RisingMemberFeature(), new RisingFFFeature());
 	if (page === "attack") features.push(new RisingFFFeature());
+	if (page === "itemmarket") features.push(new RisingMarketItemFeature());
+	if (page === "trade") features.push(new RisingMarketTradeFeature());
 	if (page === "travel") {
 		features.push(new RisingFlightFeature());
 		void setupTravelHomePage().catch((error) => noteProblem("The travel page failed.", error));

@@ -16,8 +16,42 @@ export type SitePath =
 	| "events"
 	| "problem"
 	| `member?id=${number}`
+	| `market?items=${number}`
+	| `market?trade=${number}`
 	| `ff?ids=${number}`;
 export type SiteAnswer<T> = { ok: true; data: T } | { ok: false; error: string };
+
+export interface MarketListing {
+	id: number;
+	kind: "sell" | "buy";
+	seller: string;
+	sellerId: number;
+	quantity: number;
+	/** Each; null means "make an offer". */
+	price: number | null;
+	/** Percent against Torn's market value, negative is cheaper. */
+	vs: number | null;
+	mine: boolean;
+}
+
+export interface MarketItemInfo {
+	id: number;
+	name: string;
+	market: number | null;
+	listings: MarketListing[];
+}
+
+export interface MarketDeal {
+	offerId: number;
+	/** What you do in the trade: pay (you are buying) or send (you are selling). */
+	role: "pay" | "send";
+	partner: string;
+	partnerId: number;
+	item: string;
+	quantity: number;
+	price: number;
+	total: number;
+}
 
 export interface LiveState {
 	chain: { title: string; hits: number | null; maxLength: number | null; timeout: number | null; checkedAt: string | null; startsAt: string | null } | null;
