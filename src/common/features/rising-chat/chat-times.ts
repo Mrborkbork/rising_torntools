@@ -19,7 +19,11 @@ export function timeOf(message: any): number | null {
 
 	for (let depth = 0; node && depth < 6; depth++, node = parentInUse(node)) {
 		const props = node.memoizedProps;
-		const time = props?.message?.time ?? props?.message?.timestamp ?? props?.time ?? props?.timestamp;
+		const m = props?.message;
+		// Chat 3.1 moved off Sendbird, so the field may be named differently from before. Whichever holds a real time wins.
+		const time = [m?.time, m?.timestamp, m?.createdAt, m?.created_at, m?.sentAt, m?.sent_at, props?.time, props?.timestamp, props?.createdAt].find(
+			(v) => typeof v === "number" && v > 1e9,
+		);
 		if (typeof time === "number" && time > 1e9) return time > 1e12 ? time : time * 1000;
 	}
 	return null;

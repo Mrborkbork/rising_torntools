@@ -15,3 +15,8 @@ test("reads the message Torn is showing, not the one that was in that spot befor
 	expect(timeOf({ __reactFiber$x: oldBox, __reactProps$x: shown })).toBe(1_798_000_600_000);
 	expect(timeOf({})).toBeNull();
 });
+
+test("finds the time under another field name", () => {
+	const props = { message: { createdAt: 1_798_000_900_000 } };
+	expect(timeOf({ __reactFiber$x: { memoizedProps: props }, __reactProps$x: props })).toBe(1_798_000_900_000);
+});
