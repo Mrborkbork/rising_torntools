@@ -347,6 +347,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new JobPointsTooltipFeature());
 		FEATURE_MANAGER.registerFeature(new AchievementsFeature());
 		FEATURE_MANAGER.registerFeature(new CompanyAddictionFeature());
+		FEATURE_MANAGER.registerFeature(new RisingAddictionFeature());
 		FEATURE_MANAGER.registerFeature(new CooldownEndTimesFeature());
 		FEATURE_MANAGER.registerFeature(new EasterEggsFeature());
 		FEATURE_MANAGER.registerFeature(new FactionOCTimeFeature());
@@ -379,7 +380,6 @@ export async function scriptManager() {
 		setupTravelHomePage().catch(logger.error);
 		FEATURE_MANAGER.registerFeature(new RisingFlightFeature());
 		FEATURE_MANAGER.registerFeature(new RisingTravelFeature());
-		FEATURE_MANAGER.registerFeature(new RisingAddictionFeature());
 		FEATURE_MANAGER.registerFeature(new TravelTableFeature());
 		FEATURE_MANAGER.registerFeature(new TravelSyncFeature());
 		FEATURE_MANAGER.registerFeature(new AbroadItemsFilterFeature());
