@@ -2,7 +2,7 @@ import type { RisingHost, SiteAnswer, SitePath } from "@features/rising-shared/s
 import { RISING_SITE } from "@features/rising-shared/site";
 import { isPDA } from "@userscripts/utils/script-utils";
 
-export const RISING_PHONE_RELEASE = 27;
+export const RISING_PHONE_RELEASE = 26;
 const LINK_KEY = "rising_link";
 const TIMEOUT = 15_000;
 
