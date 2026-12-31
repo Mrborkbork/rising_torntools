@@ -58,7 +58,7 @@ async function start() {
 	const ownFaction = page === "factions" && isInternalFaction;
 	const link = await getPhoneLink();
 	if (!link) {
-		if (page === "home" || ownFaction) await showLinkBox();
+		if (page === "home" || page === "travel" || ownFaction) await showLinkBox();
 		return;
 	}
 
