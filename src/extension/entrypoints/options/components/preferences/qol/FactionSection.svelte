@@ -93,6 +93,11 @@
 				description="The best blocks to buy next and what your shares pay, from the faction site."
 			/>
 			<StorageSwitch
+				path="settings.pages.rising.travel"
+				label="Best trips on the travel page"
+				description="The three most profitable trips right now, from the faction site's travel planner, using your own settings."
+			/>
+			<StorageSwitch
 				path="settings.pages.rising.marketAlerts"
 				label="Tell me about market offers and deals"
 				description="A notification when someone makes an offer on your listing or a deal is agreed."

@@ -19,6 +19,7 @@ export type SitePath =
 	| "market"
 	| "standing"
 	| "stocks"
+	| "travel"
 	| `wanted?ids=${string}`
 	| `market?items=${number}`
 	| `market?trade=${number}`
@@ -237,6 +238,21 @@ export interface StandingSummary {
 		projected: number | null;
 	} | null;
 	boards: { id: string; label: string; emoji: string; place: number; of: number; value: string }[];
+}
+
+export interface TravelAdvice {
+	updatedAt: string | null;
+	trips: {
+		country: string;
+		place: string;
+		lead: string;
+		items: number;
+		profit: number;
+		perHour: number;
+		roundTripMinutes: number;
+		stock: number;
+		note: string | null;
+	}[];
 }
 
 export interface StockAdvice {

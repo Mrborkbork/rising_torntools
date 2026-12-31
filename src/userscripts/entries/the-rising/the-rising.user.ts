@@ -24,6 +24,7 @@ import { noteProblem } from "@features/rising-shared/problem-log";
 import { setRisingHost } from "@features/rising-shared/site";
 import RisingStandingFeature from "@features/rising-standing/rising-standing";
 import RisingStocksFeature from "@features/rising-stocks/rising-stocks";
+import RisingTravelFeature from "@features/rising-travel/rising-travel";
 import RisingWantedFeature from "@features/rising-wanted/rising-wanted";
 import { registerCoreUserscriptContext } from "@userscripts/runtime/context/script-core-context";
 import { registerDatabaseUserscriptContext } from "@userscripts/runtime/context/script-database-context";
@@ -71,7 +72,7 @@ async function start() {
 	if (page === "trade") features.push(new RisingMarketTradeFeature());
 	if (page === "item") features.push(new RisingMarketListFeature());
 	if (page === "travel") {
-		features.push(new RisingFlightFeature());
+		features.push(new RisingFlightFeature(), new RisingTravelFeature());
 		void setupTravelHomePage().catch((error) => noteProblem("The travel page failed.", error));
 	}
 	if (ownFaction) {

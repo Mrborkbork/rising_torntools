@@ -13,6 +13,7 @@ const SHARED_FOR: Partial<Record<SitePath, number>> = {
 	crime: TO_MILLIS.SECONDS * 30,
 	standing: TO_MILLIS.MINUTES * 2,
 	stocks: TO_MILLIS.MINUTES * 5,
+	travel: TO_MILLIS.MINUTES * 2,
 	roster: TO_MILLIS.SECONDS * 50,
 	events: TO_MILLIS.MINUTES * 4,
 };

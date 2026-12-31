@@ -235,6 +235,7 @@ import RisingMemberFeature from "@features/rising-member/rising-member";
 import RisingReviveFeature from "@features/rising-revive/rising-revive";
 import RisingStandingFeature from "@features/rising-standing/rising-standing";
 import RisingStocksFeature from "@features/rising-stocks/rising-stocks";
+import RisingTravelFeature from "@features/rising-travel/rising-travel";
 import RisingWantedFeature from "@features/rising-wanted/rising-wanted";
 import RWTimerFeature from "@features/rw-timer/rw-timer";
 import SearchChatFeature from "@features/search-chat/search-chat";
@@ -376,6 +377,7 @@ export async function scriptManager() {
 		setupTravelAbroadPage().catch(logger.error);
 		setupTravelHomePage().catch(logger.error);
 		FEATURE_MANAGER.registerFeature(new RisingFlightFeature());
+		FEATURE_MANAGER.registerFeature(new RisingTravelFeature());
 		FEATURE_MANAGER.registerFeature(new TravelTableFeature());
 		FEATURE_MANAGER.registerFeature(new TravelSyncFeature());
 		FEATURE_MANAGER.registerFeature(new AbroadItemsFilterFeature());

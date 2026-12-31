@@ -19,6 +19,7 @@ import type {
 	SiteAnswer,
 	StandingSummary,
 	StockAdvice,
+	TravelAdvice,
 	WantedPlayer,
 } from "./site";
 
@@ -81,5 +82,6 @@ export async function sendProblem(message: string): Promise<SiteAnswer<{ message
 }
 
 export const getStanding = () => RISING_HOST.ask("standing") as Promise<SiteAnswer<StandingSummary>>;
+export const getTravel = () => RISING_HOST.ask("travel") as Promise<SiteAnswer<TravelAdvice>>;
 export const getStocks = () => RISING_HOST.ask("stocks") as Promise<SiteAnswer<StockAdvice>>;
 export const getWanted = (id: number) => RISING_HOST.ask(`wanted?ids=${id}`) as Promise<SiteAnswer<{ players: WantedPlayer[] }>>;

@@ -565,6 +565,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 		section: "faction",
 		keywords: ["standards", "season", "leaderboard", "oc"],
 	},
+	{
+		path: "settings.pages.rising.travel",
+		label: "The Rising: Best trips on the travel page",
+		group: "qol",
+		section: "faction",
+		keywords: ["travel", "flight", "abroad", "profit", "xanax"],
+	},
 	{ path: "settings.pages.rising.stocks", label: "The Rising: Stock tips", group: "qol", section: "faction", keywords: ["stocks", "blocks", "shares"] },
 	{
 		path: "settings.pages.rising.marketAlerts",

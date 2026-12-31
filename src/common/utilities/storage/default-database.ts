@@ -218,6 +218,7 @@ export const DEFAULT_STORAGE = {
 				wanted: new DefaultSetting("boolean", true),
 				standing: new DefaultSetting("boolean", true),
 				stocks: new DefaultSetting("boolean", true),
+				travel: new DefaultSetting("boolean", true),
 			},
 			christmasTown: {
 				helper: new DefaultSetting("boolean", true),
