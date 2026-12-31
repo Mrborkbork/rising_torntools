@@ -5,6 +5,7 @@ import { requireDOMContentLoaded } from "@common/utilities/dom/requires";
 import { getPage } from "@common/utilities/torn";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import type { Feature } from "@features/feature";
+import RisingAddictionFeature from "@features/rising-addiction/rising-addiction";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature, { allowBoxAnywhere } from "@features/rising-box/rising-box";
@@ -63,7 +64,7 @@ async function start() {
 
 	registerInjectorUserscriptContext();
 	allowBoxAnywhere();
-	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature()];
+	const features: Feature[] = [new RisingBarFeature(), new RisingReviveFeature(), new RisingChatFeature(), new RisingAddictionFeature()];
 	if (page === "home" || ownFaction) features.unshift(new RisingBoxFeature(), new RisingEventsFeature(), new RisingStandingFeature());
 	if (page === "profiles") features.push(new RisingMemberFeature(), new RisingFFFeature(), new RisingWantedFeature());
 	if (page === "attack") features.push(new RisingFFFeature(), new RisingWantedFeature());

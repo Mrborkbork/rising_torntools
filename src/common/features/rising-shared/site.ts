@@ -20,6 +20,7 @@ export type SitePath =
 	| "standing"
 	| "stocks"
 	| "travel"
+	| "addiction"
 	| `wanted?ids=${string}`
 	| `market?items=${number}`
 	| `market?trade=${number}`
@@ -238,6 +239,17 @@ export interface StandingSummary {
 		projected: number | null;
 	} | null;
 	boards: { id: string; label: string; emoji: string; place: number; of: number; value: string }[];
+}
+
+export interface AddictionAdvice {
+	known: boolean;
+	ap: number;
+	level: "low" | "watch" | "high" | "risk";
+	risk: number;
+	xanaxLeft: number;
+	daysToClear: number;
+	calibrated: boolean;
+	updatedAt: string | null;
 }
 
 export interface TravelAdvice {

@@ -1,0 +1,7 @@
+.value[data-level="high"] {
+	color: #e0a43a;
+}
+.value[data-level="risk"] {
+	color: #e05a4a;
+	font-weight: bold;
+}

@@ -218,6 +218,7 @@ import RecommendedNNBFeature from "@features/recommended-nnb/recommended-nnb";
 import RemindersFeature from "@features/reminders/reminders.svelte";
 import ResizableChatFeature from "@features/resizable-chat/resizable-chat";
 import ReviveRequestFeature from "@features/revive-request/revive-request";
+import RisingAddictionFeature from "@features/rising-addiction/rising-addiction";
 import RisingBankFeature from "@features/rising-bank/rising-bank";
 import RisingBarFeature from "@features/rising-bar/rising-bar";
 import RisingBoxFeature from "@features/rising-box/rising-box";
@@ -378,6 +379,7 @@ export async function scriptManager() {
 		setupTravelHomePage().catch(logger.error);
 		FEATURE_MANAGER.registerFeature(new RisingFlightFeature());
 		FEATURE_MANAGER.registerFeature(new RisingTravelFeature());
+		FEATURE_MANAGER.registerFeature(new RisingAddictionFeature());
 		FEATURE_MANAGER.registerFeature(new TravelTableFeature());
 		FEATURE_MANAGER.registerFeature(new TravelSyncFeature());
 		FEATURE_MANAGER.registerFeature(new AbroadItemsFilterFeature());

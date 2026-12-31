@@ -98,6 +98,11 @@
 				description="The three most profitable trips right now, from the faction site's travel planner, using your own settings."
 			/>
 			<StorageSwitch
+				path="settings.pages.rising.addiction"
+				label="Addiction estimate in the sidebar"
+				description="Shows your estimated addiction points under Company Addiction, from the faction site."
+			/>
+			<StorageSwitch
 				path="settings.pages.rising.marketAlerts"
 				label="Tell me about market offers and deals"
 				description="A notification when someone makes an offer on your listing or a deal is agreed."
