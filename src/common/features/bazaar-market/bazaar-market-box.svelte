@@ -50,6 +50,8 @@
 					<strong>{formatNumber(result.bazaar_average, { currency: true })}</strong>
 				</span>
 			</div>
+		{:catch}
+			<!-- The error is shown once, under the list. -->
 		{/await}
 	</div>
 	<div class={styles.controls}>
